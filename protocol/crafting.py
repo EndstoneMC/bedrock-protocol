@@ -178,7 +178,13 @@ class CraftingDataPacket:
     clear_recipes: bool
 
 
-@packet(id=199)
+@packet(id=199, until=589)
+class UnlockedRecipesPacket:
+    newly_unlocked: bool
+    unlocked_recipes: list[str]
+
+
+@packet(id=199, since=589)
 class UnlockedRecipesPacket:
     class PacketType(IntEnum, uint32):
         EMPTY = 0

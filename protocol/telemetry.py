@@ -95,8 +95,9 @@ class MinecraftEventing:
         IT_SPREADS = 104
         BIRTHDAY_SONG = 105
         WITH_OUR_POWERS_COMBINED = 106
-        PLANTING_THE_PAST = 107
-        CAREFUL_RESTORATION = 108
+        with value(since=589):
+            PLANTING_THE_PAST = 107
+            CAREFUL_RESTORATION = 108
         REVAULTING = 109
         CRAFTERS_CRAFTING_CRAFTERS = 110
         WHO_NEEDS_ROCKETS = 111
@@ -187,7 +188,7 @@ class LegacyTelemetryEventPacket:
         CODE_BUILDER_SCOREBOARD = 27
         STRIDER_RIDDEN_IN_LAVA_IN_OVERWORLD = 28
         SNEAK_CLOSE_TO_SCULK_SENSOR = 29
-        CAREFUL_RESTORATION = 30
+        CAREFUL_RESTORATION = value(30, since=589)
         ITEM_USED = value(31, since=685)  # TODO: confirm against BDS
 
     class Achievement:
@@ -394,6 +395,25 @@ class ServerTelemetryData:
     owner_id: str
 
 
+@type(until=589)
+class LegacyTextProcessingEventOrigin(IntEnum, int32):
+    UNKNOWN = -1
+    SERVER_CHAT_PUBLIC = 0
+    SERVER_CHAT_WHISPER = 1
+    SIGN_TEXT = 2
+    ANVIL_TEXT = 3
+    BOOK_AND_QUILL_TEXT = 4
+    COMMAND_BLOCK_TEXT = 5
+    BLOCK_ACTOR_DATA_TEXT = 6
+    JOIN_EVENT_TEXT = 7
+    LEAVE_EVENT_TEXT = 8
+    SLASH_COMMAND_CHAT = 9
+    CARTOGRAPHY_TEXT = 10
+    SLASH_COMMAND_NON_CHAT = 11
+    COUNT = sentinel()
+
+
+@type(since=589)
 class TextProcessingEventOrigin(IntEnum, int32):
     UNKNOWN = -1
     SERVER_CHAT_PUBLIC = 0

@@ -1,0 +1,10 @@
+[
+ {
+  "id": "newly_unlocked_stick",
+  "value": {
+   "newly_unlocked": true,
+   "unlocked_recipes": ["minecraft:stick"]
+  },
+  "bytes": "01010f6d696e6563726166743a737469636b"
+ }
+]

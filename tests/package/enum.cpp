@@ -31,6 +31,9 @@ constexpr int above = bp::ProtocolVersion::MAXIMUM_VERSION.getProtocol() + 1;
 
 }  // namespace
 
+static_assert(bp::enum_cast_<582, bp::v582::LegacyTextProcessingEventOrigin>(11) ==
+              bp::v582::LegacyTextProcessingEventOrigin::SlashCommandNonChat);
+static_assert(bp::enum_cast_<589, bp::TextProcessingEventOrigin>(11) == bp::TextProcessingEventOrigin::KickCommand);
 static_assert(carrySound<2225, 2193>(615U) == 614U);
 static_assert(carrySound<2225, 2193>(614U) == 614U);
 static_assert(*bp::enum_integer_<2225>(bp::ContainerType::DiscPress) == 38);

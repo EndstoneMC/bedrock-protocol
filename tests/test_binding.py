@@ -10,6 +10,7 @@ import pytest
 import bedrock_protocol as bp
 from bedrock_protocol import (
     _core,
+    v582,
     v589,
     v594,
     v618,
@@ -67,7 +68,7 @@ def test_a_protocol_holds_only_the_types_it_introduced(protocol):
 
 
 def test_a_packet_names_the_protocol_that_introduced_it_as_its_module():
-    assert v589.MovePlayerPacket.__module__ == "bedrock_protocol.v589"
+    assert v582.MovePlayerPacket.__module__ == "bedrock_protocol.v582"
 
 
 @pytest.mark.parametrize(
@@ -133,7 +134,7 @@ def test_a_keyword_the_schema_does_not_name_is_rejected():
             id="optional-enum",
         ),
         pytest.param(bp.GameRule, "value", True, id="variant-with-monostate"),
-        pytest.param(v589.DataStoreChange, "new_data", 3, id="dynamic-value"),
+        pytest.param(v582.DataStoreChange, "new_data", 3, id="dynamic-value"),
     ],
 )
 def test_a_nullable_field_takes_none(cls, field, value):
@@ -184,12 +185,12 @@ def test_an_enum_argument_also_takes_an_int():
     ("function", "shown"),
     [
         pytest.param(
-            v589.DataStoreChange.__init__,
+            v582.DataStoreChange.__init__,
             "new_data: bool | int | float | str | list[typing.Any] | dict[str, typing.Any] | None = ...",
             id="argument",
         ),
         pytest.param(
-            v589.DataStoreChange.new_data.fget,
+            v582.DataStoreChange.new_data.fget,
             "-> bool | int | float | str | list[typing.Any] | dict[str, typing.Any] | None",
             id="return",
         ),
@@ -300,6 +301,7 @@ TINT_MAP_COLOR_SKELETON_729 = bytes.fromhex("10706572736f6e615f736b656c65746f6e0
 TINT_MAP_COLOR_CO_CO_729 = bytes.fromhex("05636f5f636f00000000")
 TINT_MAP_COLOR_BARE_SKELETON_729 = bytes.fromhex("08736b656c65746f6e00000000")
 PERSONA_PIECE_HANDLE_SKELETON_2168 = bytes.fromhex("0001000000000000000000000000000000000000000000")
+ANIMATE_ENTITY_MOLANG_582 = bytes.fromhex("00000007000000000000000000")
 ANIMATE_ENTITY_MOLANG_594 = bytes.fromhex("00000008000000000000000000")
 ANIMATE_ENTITY_MOLANG_618 = bytes.fromhex("00000009000000000000000000")
 ANIMATE_ENTITY_MOLANG_622 = bytes.fromhex("0000000a000000000000000000")
@@ -313,6 +315,7 @@ COMMAND_REQUEST_LATEST_2168 = bytes.fromhex(
     "072f736179206869106175746f6d6174696f6e706c61796572efcdab89674523011032547698badcfe057265712d31feffffffffffffff01"
     "066c6174657374"
 )
+COMMAND_REQUEST_LATEST_582 = bytes.fromhex("000000000000000000000000000000000000000042")
 COMMAND_REQUEST_LATEST_589 = bytes.fromhex("000000000000000000000000000000000000000044")
 COMMAND_REQUEST_LATEST_594 = bytes.fromhex("000000000000000000000000000000000000000046")
 COMMAND_REQUEST_LATEST_630 = bytes.fromhex("000000000000000000000000000000000000000048")
@@ -385,7 +388,7 @@ def test_a_number_or_name_another_protocol_gives_is_an_unknown_value(version, cl
 )
 def test_a_piece_type_name_another_protocol_gives_is_an_unknown_value(data, message):
     with pytest.raises(bp.DecodeError, match=message):
-        _core.decode(v729.VERSION, v589.TintMapColor, data)
+        _core.decode(v729.VERSION, v582.TintMapColor, data)
 
 
 @pytest.mark.parametrize(
@@ -432,7 +435,7 @@ def test_a_member_a_protocol_lacks_fails_to_encode(version, packet, message):
 
 def test_a_piece_type_a_protocol_lacks_fails_to_encode():
     with pytest.raises(bp.EncodeError, match=r"^SerializedPersonaPieceHandle\.piece_type: unknown value$"):
-        _core.encode(v729.VERSION, v589.SerializedPersonaPieceHandle(piece_type=bp.PieceType.CO_CO))
+        _core.encode(v729.VERSION, v582.SerializedPersonaPieceHandle(piece_type=bp.PieceType.CO_CO))
 
 
 @pytest.mark.parametrize(
@@ -440,7 +443,7 @@ def test_a_piece_type_a_protocol_lacks_fails_to_encode():
     [
         pytest.param(
             v729,
-            v589.TintMapColor(piece_type=bp.PieceType.SKELETON),
+            v582.TintMapColor(piece_type=bp.PieceType.SKELETON),
             TINT_MAP_COLOR_SKELETON_729,
             id="name-at-729",
         ),
@@ -463,7 +466,7 @@ def test_a_piece_type_is_written_as_the_protocol_codes_it(version, value, data):
         pytest.param(bp.DisconnectPacket, bp.DisconnectPacket, id="disconnect"),
         pytest.param(bp.MovementEffectPacket, bp.MovementEffectPacket, id="movement-effect-748"),
         pytest.param(bp.MovementEffectPacket, bp.MovementEffectPacket, id="movement-effect-776"),
-        pytest.param(v589.AnimatePacket, v589.AnimatePacket, id="animate"),
+        pytest.param(v582.AnimatePacket, v582.AnimatePacket, id="animate"),
         pytest.param(bp.SetLastHurtByPacket, bp.SetLastHurtByPacket, id="set-last-hurt-by"),
         pytest.param(bp.CommandRequestPacket, bp.CommandRequestPacket, id="command-request"),
         pytest.param(bp.HurtArmorPacket, bp.HurtArmorPacket, id="hurt-armor"),
@@ -751,12 +754,12 @@ def test_no_cerealized_sub_chunk_pos_exists(protocol):
 
 
 def test_a_cerealized_game_rule_exists_where_the_forms_hold_different_members():
-    assert hasattr(v589, "CerealizedGameRule")
+    assert hasattr(v582, "CerealizedGameRule")
 
 
 @pytest.mark.parametrize("version", [v844, v975, v1001], ids=lambda module: module.__name__)
 def test_no_cerealized_game_rule_exists_where_the_forms_hold_equal_members(version):
-    assert v589.CerealizedGameRule not in _core.modes[version.VERSION]
+    assert v582.CerealizedGameRule not in _core.modes[version.VERSION]
 
 
 @pytest.mark.parametrize("version", [v729, v844, v975], ids=lambda module: module.__name__)
@@ -765,7 +768,7 @@ def test_no_cerealized_inventory_source_exists_where_the_forms_differ_only_in_an
 
 
 def test_a_cerealized_inventory_source_exists_where_the_forms_hold_different_members():
-    assert {v589.InventorySource, bp.InventorySource} <= _core.modes[v1001.VERSION].keys()
+    assert {v582.InventorySource, bp.InventorySource} <= _core.modes[v1001.VERSION].keys()
 
 
 LATE_VERSIONS = [importlib.import_module(f"bedrock_protocol.v{number}") for number in _core.modes if number >= 2168]
@@ -791,7 +794,7 @@ def test_a_class_takes_the_encoding_of_the_version_it_is_read_at():
     assert (
         _core.encodings[v975.VERSION][bp.SubChunkRequestPacket],
         _core.encodings[v1001.VERSION][bp.SubChunkRequestPacket],
-    ) == (589, 1001)
+    ) == (582, 1001)
 
 
 @pytest.mark.parametrize(
@@ -799,7 +802,7 @@ def test_a_class_takes_the_encoding_of_the_version_it_is_read_at():
     [pytest.param(bp.SubChunkPos, 1001, id="sub-chunk-pos"), pytest.param(bp.GameRule, 844, id="game-rule")],
 )
 def test_a_class_with_two_modes_lists_each_with_its_encoding(cls, cereal):
-    assert _core.modes[v1001.VERSION][cls] == {SerializationMode.CEREAL: cereal, SerializationMode.MANUAL: 589}
+    assert _core.modes[v1001.VERSION][cls] == {SerializationMode.CEREAL: cereal, SerializationMode.MANUAL: 582}
 
 
 def test_the_modes_of_a_class_cannot_be_assigned_to():
@@ -819,7 +822,7 @@ def test_a_versions_modes_are_the_ones_the_schema_serves(protocol, served):
 
 
 def test_a_class_with_one_mode_lists_it():
-    assert _core.modes[v729.VERSION][bp.GameRule] == {SerializationMode.MANUAL: 589}
+    assert _core.modes[v729.VERSION][bp.GameRule] == {SerializationMode.MANUAL: 582}
 
 
 def test_a_class_with_two_modes_has_no_default_encoding():
@@ -831,19 +834,19 @@ def test_a_class_after_the_mixed_range_has_its_default_encoding():
 
 
 def test_a_cerealized_class_belongs_to_the_protocol_that_introduced_it():
-    assert v589.CerealizedGameRule.__module__ == "bedrock_protocol.v589"
+    assert v582.CerealizedGameRule.__module__ == "bedrock_protocol.v582"
 
 
 def test_a_nested_enum_is_shared_by_the_cerealized_class_and_the_plain_one():
-    assert bp.InventorySource.InventorySourceFlags is v589.InventorySource.InventorySourceFlags
+    assert bp.InventorySource.InventorySourceFlags is v582.InventorySource.InventorySourceFlags
 
 
 def test_encode_rejects_a_cerealized_class_of_another_version():
     with pytest.raises(
         TypeError,
-        match=r"^value: <class 'bedrock_protocol\.v589\.CerealizedGameRule'> is not a type at protocol 1001$",
+        match=r"^value: <class 'bedrock_protocol\.v582\.CerealizedGameRule'> is not a type at protocol 1001$",
     ):
-        _core.encode(v1001.VERSION, v589.CerealizedGameRule(), mode=SerializationMode.CEREAL)
+        _core.encode(v1001.VERSION, v582.CerealizedGameRule(), mode=SerializationMode.CEREAL)
 
 
 def test_encode_rejects_a_name_the_schema_does_not_hold():
@@ -969,6 +972,12 @@ def test_a_derived_member_keeps_its_own_name():
     ("version", "packet", "data"),
     [
         pytest.param(
+            v582,
+            bp.AnimateEntityPacket(stop_expression_version=bp.MolangVersion.LATEST),
+            ANIMATE_ENTITY_MOLANG_582,
+            id="molang-582",
+        ),
+        pytest.param(
             v589,
             bp.AnimateEntityPacket(stop_expression_version=bp.MolangVersion.LATEST),
             ANIMATE_ENTITY_MOLANG_594,
@@ -1009,6 +1018,12 @@ def test_a_derived_member_keeps_its_own_name():
             bp.AnimateEntityPacket(stop_expression_version=bp.MolangVersion.LATEST),
             ANIMATE_ENTITY_MOLANG_2225,
             id="molang-2225",
+        ),
+        pytest.param(
+            v582,
+            bp.CommandRequestPacket(version=bp.CurrentCmdVersion.LATEST),
+            COMMAND_REQUEST_LATEST_582,
+            id="command-582",
         ),
         pytest.param(
             v589,

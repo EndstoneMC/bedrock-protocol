@@ -9,7 +9,7 @@ from protocol.crafting import RecipeNetId, SerializedRecipeIngredient
 from protocol.inventory import ContainerEnumName, FullContainerName
 from protocol.item import CreativeItemNetId, ItemStackNetId, ItemStackRequestId, SerializedNetworkItemInstanceDescriptor
 from protocol.molang import MolangVersion
-from protocol.telemetry import TextProcessingEventOrigin
+from protocol.telemetry import LegacyTextProcessingEventOrigin, TextProcessingEventOrigin
 from protocol.text import RedactableString
 
 package = "bedrock.protocol"
@@ -596,7 +596,8 @@ class ItemStackRequestData:
         | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
     ] = field(since=712)
     strings_to_filter: list[str]
-    strings_to_filter_origin: TextProcessingEventOrigin = field(type=int32)
+    strings_to_filter_origin: LegacyTextProcessingEventOrigin = field(type=int32, until=589)
+    strings_to_filter_origin: TextProcessingEventOrigin = field(type=int32, since=589)
 
 
 @type(until=712)
