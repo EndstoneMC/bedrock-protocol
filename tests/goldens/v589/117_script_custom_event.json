@@ -1,0 +1,10 @@
+[
+ {
+  "id": "custom_event_payload",
+  "value": {
+   "event_name": "demo:ping",
+   "data": "{\n   \"value\" : 1\n}\n"
+  },
+  "bytes": "0964656d6f3a70696e67137b0a2020202276616c756522203a20310a7d0a"
+ }
+]

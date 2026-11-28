@@ -149,7 +149,8 @@ class ActorFlags(IntEnum, int32):
     DEPRECATED_2 = value(111, deprecated=True)
     DEPRECATED_3 = value(112, deprecated=True)
     SEARCHING = 113
-    CRAWLING = 114
+    with value(since=594):
+        CRAWLING = 114
     with value(since=622):
         TIMER_FLAG_1 = 115
         TIMER_FLAG_2 = 116
@@ -313,7 +314,8 @@ class ActorDataIDs(IntEnum, uint8):
     PLAYER_LAST_DEATH_POS = 127
     PLAYER_LAST_DEATH_DIMENSION = 128
     PLAYER_HAS_DIED = 129
-    COLLISION_BOX = 130
+    with value(since=594):
+        COLLISION_BOX = 130
     with value(since=685):
         VISIBLE_MOB_EFFECTS = 131
     with value(since=776):

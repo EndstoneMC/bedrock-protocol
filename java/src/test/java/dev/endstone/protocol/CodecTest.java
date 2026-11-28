@@ -7,7 +7,7 @@ import static org.junit.jupiter.params.provider.Arguments.argumentSet;
 
 import dev.endstone.protocol.internal.SerializationMode;
 import dev.endstone.protocol.v2168.PlaySoundPacket_v2168;
-import dev.endstone.protocol.v594.ClientboundDebugRendererPacket_v594;
+import dev.endstone.protocol.v589.ClientboundDebugRendererPacket_v589;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufUtil;
 import io.netty.buffer.Unpooled;
@@ -20,7 +20,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 final class CodecTest {
   static Stream<Arguments> unsupported() {
-    return Stream.of(argumentSet("below the oldest", 593), argumentSet("above the newest", 2260));
+    return Stream.of(argumentSet("below the oldest", 588), argumentSet("above the newest", 2260));
   }
 
   @Test
@@ -142,9 +142,9 @@ final class CodecTest {
 
   @Test
   void pre898DebugRendererMarkerEncodesColorAsFourFloats() {
-    ClientboundDebugRendererPacket_v594 packet =
-        ClientboundDebugRendererPacket_v594.newBuilder()
-            .setType(ClientboundDebugRendererPacket_v594.Type.ADD_DEBUG_MARKER_CUBE)
+    ClientboundDebugRendererPacket_v589 packet =
+        ClientboundDebugRendererPacket_v589.newBuilder()
+            .setType(ClientboundDebugRendererPacket_v589.Type.ADD_DEBUG_MARKER_CUBE)
             .setDebugMarkerData(
                 ClientboundDebugRendererPacket.DebugMarkerData.newBuilder()
                     .setText("marker")
@@ -157,11 +157,11 @@ final class CodecTest {
     String expected =
         "02000000066d61726b65720000803f00000040000040400000803f0000003f0000803e0000403fdc05000000000000";
     ByteBuf buf = Unpooled.buffer();
-    ClientboundDebugRendererPacket_v594.codec(859).encode(packet, buf);
+    ClientboundDebugRendererPacket_v589.codec(859).encode(packet, buf);
     assertEquals(expected, ByteBufUtil.hexDump(buf));
     assertEquals(
         packet,
-        ClientboundDebugRendererPacket_v594.codec(859)
+        ClientboundDebugRendererPacket_v589.codec(859)
             .decode(Unpooled.wrappedBuffer(ByteBufUtil.decodeHexDump(expected))));
   }
 

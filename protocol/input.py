@@ -79,9 +79,10 @@ class PlayerActionType(IntEnum, int32):
     START_ITEM_USE_ON = 28
     STOP_ITEM_USE_ON = 29
     HANDLED_TELEPORT = 30
-    MISSED_SWING = 31
-    START_CRAWLING = 32
-    STOP_CRAWLING = 33
+    with value(since=594):
+        MISSED_SWING = 31
+        START_CRAWLING = 32
+        STOP_CRAWLING = 33
     with value(since=618):
         START_FLYING = 34
         STOP_FLYING = 35
@@ -178,9 +179,10 @@ class PlayerAuthInputPacket:
         PERFORM_ITEM_STACK_REQUEST = 36
         HANDLED_TELEPORT = 37
         EMOTING = 38
-        MISSED_SWING = 39
-        START_CRAWLING = 40
-        STOP_CRAWLING = 41
+        with value(since=594):
+            MISSED_SWING = 39
+            START_CRAWLING = 40
+            STOP_CRAWLING = 41
         with value(since=618):
             START_FLYING = 42
             STOP_FLYING = 43

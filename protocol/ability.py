@@ -106,3 +106,8 @@ class SerializedAbilitiesData:
 @packet(id=187)
 class UpdateAbilitiesPacket:
     data: SerializedAbilitiesData
+
+
+@packet(id=197, until=594)
+class ClientCheatAbilityPacket:
+    data: SerializedAbilitiesData

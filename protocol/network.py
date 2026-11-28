@@ -131,6 +131,8 @@ class MinecraftPacketIds(IntEnum, int32):
     SET_LOCAL_PLAYER_AS_INIT = 113
     UPDATE_SOFT_ENUM = 114
     PING = 115
+    with value(until=594):
+        SCRIPT_CUSTOM_EVENT = 117
     SPAWN_PARTICLE_EFFECT = 118
     AVAILABLE_ACTOR_ID_LIST = value(119, cpp_name="AvailableActorIDList")
     with value(until=786):
@@ -213,6 +215,8 @@ class MinecraftPacketIds(IntEnum, int32):
     GAME_TEST_REQUEST_PACKET = 194
     GAME_TEST_RESULTS_PACKET = 195
     PLAYER_CLIENT_INPUT_PERMISSIONS = 196
+    with value(until=594):
+        CLIENT_CHEAT_ABILITY_PACKET = 197
     CAMERA_PRESETS = 198
     UNLOCKED_RECIPES = 199
     TITLE_SPECIFIC_PACKETS_START = 200
@@ -222,7 +226,8 @@ class MinecraftPacketIds(IntEnum, int32):
         COMPRESSED_BIOME_DEFINITION_LIST = 301
     TRIM_DATA = 302
     OPEN_SIGN = 303
-    AGENT_ANIMATION = 304
+    with value(since=594):
+        AGENT_ANIMATION = 304
     with value(since=618):
         REFRESH_ENTITLEMENTS_PACKET = 305
     with value(since=630):

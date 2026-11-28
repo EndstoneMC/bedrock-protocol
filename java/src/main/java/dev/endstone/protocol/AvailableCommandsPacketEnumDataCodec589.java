@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 import org.jetbrains.annotations.NotNull;
 
-final class AvailableCommandsPacketEnumDataCodec594 {
+public final class AvailableCommandsPacketEnumDataCodec589 {
 
-  private AvailableCommandsPacketEnumDataCodec594() {}
+  private AvailableCommandsPacketEnumDataCodec589() {}
 
-  static void encode(
+  public static void encode(
       @NotNull AvailableCommandsPacket.EnumData value, @NotNull ByteBuf buf, long argument) {
     ByteBufCodec.writeString(buf, value.getName());
     ByteBufCodec.writeUnsignedVarInt(buf, value.getValuesCount());
@@ -24,7 +24,8 @@ final class AvailableCommandsPacketEnumDataCodec594 {
     }
   }
 
-  static @NotNull AvailableCommandsPacket.EnumData decode(@NotNull ByteBuf buf, long argument) {
+  public static @NotNull AvailableCommandsPacket.EnumData decode(
+      @NotNull ByteBuf buf, long argument) {
     AvailableCommandsPacket.EnumData.Builder out = AvailableCommandsPacket.EnumData.newBuilder();
     try {
       out.setName(ByteBufCodec.readString(buf));

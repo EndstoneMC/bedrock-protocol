@@ -36,10 +36,12 @@ class AvailableCommandsPacket:
         name: str
         values: list[uint32]
 
+    @type(since=594)
     class ChainedSubcommandRelationship:
         sub_command_first_value: uint32 = field(type=uint16)
         sub_command_second_value: uint32 = field(type=uint16)
 
+    @type(since=594)
     class ChainedSubcommandData:
         name: str
         values: list[ChainedSubcommandRelationship]
@@ -60,7 +62,7 @@ class AvailableCommandsPacket:
         param_options: uint8
 
     class OverloadData:
-        is_chaining: bool
+        is_chaining: bool = field(since=594)
         params: list[ParamData]
 
     class CommandData:
@@ -69,14 +71,14 @@ class AvailableCommandsPacket:
         flags: uint16
         permission: CommandPermissionLevel
         alias_enum: int32
-        chained_subcommand_indexes: list[uint32] = field(type=uint16)
+        chained_subcommand_indexes: list[uint32] = field(type=uint16, since=594)
         overloads: list[OverloadData]
 
     enum_values: list[str]
-    chained_subcommand_values: list[str]
+    chained_subcommand_values: list[str] = field(since=594)
     postfixes: list[str]
     enums: list[EnumData] = field(args=lambda self: len(self.enum_values))
-    chained_subcommands: list[ChainedSubcommandData]
+    chained_subcommands: list[ChainedSubcommandData] = field(since=594)
     commands: list[CommandData]
     soft_enums: list[SoftEnumData]
     constraints: list[ConstrainedValueData]
@@ -272,8 +274,9 @@ class CurrentCmdVersion(IntEnum, int32):
     POSITIONAL_DIMENSION_FILTERING = 33
     COMMAND_SELECTOR_HAS_ITEM_FILTER_NO_LONGER_CALLS_SAME_ITEM_FUNCTION = 34
     AGENT_SWEEPING_BLOCK_TEST = value(34, synonym=True)
-    BLOCK_STATE_EQUALS = 35
-    COMMAND_POSITION_FIX = value(35, synonym=True)
+    with value(since=594):
+        BLOCK_STATE_EQUALS = 35
+        COMMAND_POSITION_FIX = value(35, synonym=True)
     with value(since=618):
         COMMAND_SELECTOR_HAS_ITEM_FILTER_USES_DATA_AS_DAMAGE_FOR_SELECTING_DAMAGEABLE_ITEMS = 36
     with value(since=649):

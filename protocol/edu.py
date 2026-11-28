@@ -75,7 +75,7 @@ class AgentAnimation(IntEnum, uint8):
     SHRUG = 1
 
 
-@packet(id=304)
+@packet(id=304, since=594)
 class AgentAnimationPacket:
     anim: AgentAnimation
     runtime_id: ActorRuntimeID

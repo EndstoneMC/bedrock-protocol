@@ -11,6 +11,12 @@ java_package = "dev.endstone.protocol"
 go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 
 
+@packet(id=117, until=594)
+class ScriptCustomEventPacket:
+    event_name: str
+    data: str
+
+
 @packet(id=177)
 class ScriptMessagePacket:
     message_id: str
