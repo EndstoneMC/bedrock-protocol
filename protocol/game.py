@@ -43,7 +43,7 @@ class StartGamePacket:
     server_block_type_registry_checksum: uint64
     world_template_id: uuid.UUID
     server_enabled_client_side_generation: bool
-    block_network_ids_are_hashes: bool
+    block_network_ids_are_hashes: bool = field(since=582)
     tick_death_systems_enabled: bool = field(since=827, until=898)
     network_permissions: NetworkPermissions = field(since=589)
     is_logging_chat: bool = field(since=1001)

@@ -90,7 +90,8 @@ class ContainerEnumName(IntEnum, uint8):
     BARREL_CONTAINER = 58
     CURSOR_CONTAINER = 59
     CREATED_OUTPUT_CONTAINER = 60
-    SMITHING_TABLE_TEMPLATE_CONTAINER = 61
+    with value(since=582):
+        SMITHING_TABLE_TEMPLATE_CONTAINER = 61
     with value(since=630):
         CRAFTER_LEVEL_ENTITY_CONTAINER = 62
     with value(since=712):

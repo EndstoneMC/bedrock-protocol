@@ -78,7 +78,7 @@ class LecternUpdatePacket:
     drop_book: bool = field(until=662)
 
 
-@packet(id=303)
+@packet(id=303, since=582)
 class OpenSignPacket:
     pos: NetworkBlockPosition = field(until=944)
     pos: BlockPos = field(since=944)

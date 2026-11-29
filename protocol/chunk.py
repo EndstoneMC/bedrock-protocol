@@ -173,7 +173,7 @@ class SubChunkRequestPacket:
 @packet(id=69)
 class RequestChunkRadiusPacket:
     chunk_radius: varint32
-    max_chunk_radius: uint8
+    max_chunk_radius: uint8 = field(since=582)
 
 
 @packet(id=70)

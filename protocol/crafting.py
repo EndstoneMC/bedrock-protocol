@@ -111,7 +111,7 @@ class MultiRecipePayload:
 
 class SmithingTransformRecipePayload:
     recipe_id: str
-    template_ingredient: SerializedRecipeIngredient
+    template_ingredient: SerializedRecipeIngredient = field(since=582)
     base_ingredient: SerializedRecipeIngredient
     addition_ingredient: SerializedRecipeIngredient
     result: SerializedNetworkItemInstanceDescriptor
@@ -119,6 +119,7 @@ class SmithingTransformRecipePayload:
     net_id: RecipeNetId
 
 
+@type(since=582)
 class SmithingTrimRecipePayload:
     recipe_id: str
     template_ingredient: SerializedRecipeIngredient
@@ -234,7 +235,8 @@ class CraftingDataEntryType(IntEnum, int32):
     SHAPELESS_CHEMISTRY_RECIPE = 6
     SHAPED_CHEMISTRY_RECIPE = 7
     SMITHING_TRANSFORM_RECIPE = 8
-    SMITHING_TRIM_RECIPE = 9
+    with value(since=582):
+        SMITHING_TRIM_RECIPE = 9
     COUNT = auto()
 
 
@@ -259,7 +261,7 @@ class CraftingDataEntry:
         when=lambda e: e.entry_type == CraftingDataEntryType.SMITHING_TRANSFORM_RECIPE
     )
     smithing_trim_recipe: SmithingTrimRecipePayload = field(
-        when=lambda e: e.entry_type == CraftingDataEntryType.SMITHING_TRIM_RECIPE
+        since=582, when=lambda e: e.entry_type == CraftingDataEntryType.SMITHING_TRIM_RECIPE
     )
     item_data: varint32 = field(
         when=lambda e: e.entry_type in {CraftingDataEntryType.FURNACE_RECIPE, CraftingDataEntryType.FURNACE_AUX_RECIPE}

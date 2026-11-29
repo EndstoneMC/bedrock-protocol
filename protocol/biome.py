@@ -317,6 +317,6 @@ class BiomeDefinitionListPacket:
     string_list: BiomeStringList
 
 
-@packet(id=301, until=800)
+@packet(id=301, since=582, until=800)
 class CompressedBiomeDefinitionListPacket:
     compressed_biome_data: bytes

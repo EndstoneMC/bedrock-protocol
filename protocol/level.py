@@ -104,8 +104,9 @@ class LevelSettings:
     achievements_disabled: bool
     is_editor_world: bool = field(until=618)
     editor_world_type: WorldType = field(since=618)
-    is_created_in_editor: bool
-    is_exported_from_editor: bool
+    with field(since=582):
+        is_created_in_editor: bool
+        is_exported_from_editor: bool
     time: varint32
     education_edition_offer: EducationEditionOffer = field(type=varint32)
     education_features_enabled: bool

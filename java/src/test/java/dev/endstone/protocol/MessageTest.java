@@ -6,9 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import dev.endstone.protocol.nbt.CompoundTag;
-import dev.endstone.protocol.v582.PlayerSkinPacket_v582;
-import dev.endstone.protocol.v582.SerializedPersonaPieceHandle_v582;
-import dev.endstone.protocol.v582.SerializedSkinRef_v582;
+import dev.endstone.protocol.v575.PlayerSkinPacket_v575;
+import dev.endstone.protocol.v575.SerializedPersonaPieceHandle_v575;
+import dev.endstone.protocol.v575.SerializedSkinRef_v575;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufUtil;
 import io.netty.buffer.Unpooled;
@@ -238,11 +238,11 @@ final class MessageTest {
             + "000004736c696d02233001000000000f706572736f6e615f756e6b6e6f776e000000000000000000000000000000",
         ByteBufUtil.hexDump(
             Protocol.v712.encode(
-                PlayerSkinPacket_v582.newBuilder()
+                PlayerSkinPacket_v575.newBuilder()
                     .setSkin(
-                        SerializedSkinRef_v582.newBuilder()
+                        SerializedSkinRef_v575.newBuilder()
                             .addPersonaPieces(
-                                SerializedPersonaPieceHandle_v582.getDefaultInstance())
+                                SerializedPersonaPieceHandle_v575.getDefaultInstance())
                             .build())
                     .build())));
   }
