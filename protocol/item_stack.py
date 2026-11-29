@@ -596,7 +596,7 @@ class ItemStackRequestData:
         | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
     ] = field(since=712)
     strings_to_filter: list[str]
-    strings_to_filter_origin: LegacyTextProcessingEventOrigin = field(type=int32, until=589)
+    strings_to_filter_origin: LegacyTextProcessingEventOrigin = field(type=int32, since=554, until=589)
     strings_to_filter_origin: TextProcessingEventOrigin = field(type=int32, since=589)
 
 

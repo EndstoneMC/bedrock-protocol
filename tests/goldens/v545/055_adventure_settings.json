@@ -1,0 +1,26 @@
+[
+ {
+  "id": "visitor_empty",
+  "value": {
+   "flags": 0,
+   "command_permissions": 0,
+   "action_permissions": 0,
+   "player_permissions": 0,
+   "custom_stored_permissions": 0,
+   "unique_id": -1
+  },
+  "bytes": "0000000000ffffffffffffffff"
+ },
+ {
+  "id": "operator_flags",
+  "value": {
+   "flags": 115,
+   "command_permissions": 2,
+   "action_permissions": 255,
+   "player_permissions": 2,
+   "custom_stored_permissions": 127,
+   "unique_id": 42
+  },
+  "bytes": "7302ff01027f2a00000000000000"
+ }
+]

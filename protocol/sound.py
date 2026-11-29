@@ -421,7 +421,8 @@ class LevelSoundEvent(IntEnum, uint32):
     RECORD5 = 439
     CONVERT_TO_FROG = 440
     RECORD_PLAYING = 441
-    ENCHANTING_TABLE_USE = 442
+    with value(since=554):
+        ENCHANTING_TABLE_USE = 442
     with value(since=560):
         STEP_SAND = 443
         DASH_READY = 444

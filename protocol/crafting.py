@@ -3,7 +3,7 @@
 import uuid
 from enum import IntEnum, auto
 
-from protocol import field, int32, packet, type, uint8, uint16, uint32, uvarint32, value, varint32
+from protocol import field, int16, int32, packet, type, uint8, uint16, uint32, uvarint32, value, varint32
 from protocol.inventory import ContainerID
 from protocol.item import ItemDescriptor, NetworkItemStackDescriptor, SerializedNetworkItemInstanceDescriptor
 
@@ -15,7 +15,15 @@ go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 type RecipeNetId = uvarint32
 
 
-@type(until=2168)
+@type(until=554)
+class SerializedRecipeIngredient:
+    id: int16 = field(type=varint32)
+    with field(when=lambda i: i.id != 0):
+        aux_value: int16 = field(type=varint32)
+        stack_size: uint16 = field(type=varint32)
+
+
+@type(since=554, until=2168)
 class SerializedRecipeIngredient:
     descriptor: ItemDescriptor
     stack_size: uint16 = field(type=varint32)

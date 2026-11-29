@@ -98,7 +98,7 @@ class StructureBlockUpdatePacket:
     block_pos: BlockPos = field(since=944)
     data: StructureEditorData
     trigger: bool
-    is_waterlogged: bool
+    is_waterlogged: bool = field(since=554)
     keep_structure_void: bool = field(since=2259)
 
 
@@ -159,14 +159,14 @@ class FeatureRegistryPacket:
     features_data: list[FeatureRegistry.FeatureBinaryJsonFormat]
 
 
-@packet(id=195)
+@packet(id=195, since=554)
 class GameTestResultsPacket:
     succeeded: bool
     error: str
     test_name: str
 
 
-@packet(id=194)
+@packet(id=194, since=554)
 class GameTestRequestPacket:
     max_tests_per_batch: varint32
     repeat_count: varint32

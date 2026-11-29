@@ -226,7 +226,7 @@ class CompletedUsingItemPacket:
     item_use_method: int32
 
 
-@type(until=2168)
+@type(since=554, until=2168)
 class ItemDescriptor:
     class InternalType(IntEnum, uint8):
         INVALID = 0

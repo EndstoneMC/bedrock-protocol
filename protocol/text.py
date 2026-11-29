@@ -3,7 +3,7 @@
 from enum import IntEnum
 from typing import Literal
 
-from protocol import field, int32, packet, type, uint8, varint32
+from protocol import field, int32, packet, type, uint8, value, varint32
 
 package = "bedrock.protocol"
 java_package = "dev.endstone.protocol"
@@ -22,7 +22,7 @@ class TextPacketType(IntEnum, uint8):
     ANNOUNCEMENT = 8
     TEXT_OBJECT_WHISPER = 9
     TEXT_OBJECT = 10
-    TEXT_OBJECT_ANNOUNCEMENT = 11
+    TEXT_OBJECT_ANNOUNCEMENT = value(11, since=554)
 
 
 @packet(id=9, until=898)

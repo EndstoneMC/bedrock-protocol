@@ -395,7 +395,7 @@ class ServerTelemetryData:
     owner_id: str
 
 
-@type(until=589)
+@type(since=554, until=589)
 class LegacyTextProcessingEventOrigin(IntEnum, int32):
     UNKNOWN = -1
     SERVER_CHAT_PUBLIC = 0

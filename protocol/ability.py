@@ -2,13 +2,36 @@
 
 from enum import IntEnum, auto
 
-from protocol import field, int8, int64, packet, uint8, uint16, uint32, value, varint32
+from protocol import field, int8, int64, packet, uint8, uint16, uint32, uvarint32, value, varint32
 from protocol.actor import ActorUniqueID
 from protocol.command import CommandPermissionLevel, PlayerPermissionLevel
 
 package = "bedrock.protocol"
 java_package = "dev.endstone.protocol"
 go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
+
+
+@packet(id=55, until=554)
+class AdventureSettingsPacket:
+    class Flags(IntEnum, uint32):
+        WORLD_IMMUTABLE = 1
+        NO_PV_M = 2
+        NO_MV_P = 4
+        UNUSED = 8
+        SHOW_NAME_TAGS = 16
+        AUTO_JUMP = 32
+        PLAYER_MAY_FLY = 64
+        PLAYER_NO_CLIP = 128
+        PLAYER_WORLD_BUILDER = 256
+        PLAYER_FLYING = 512
+        PLAYER_MUTED = 1024
+
+    flags: uvarint32
+    command_permissions: CommandPermissionLevel = field(type=uvarint32)
+    action_permissions: uvarint32
+    player_permissions: PlayerPermissionLevel = field(type=uvarint32)
+    custom_stored_permissions: uvarint32
+    unique_id: ActorUniqueID = field(type=int64)
 
 
 @packet(id=185)
@@ -100,7 +123,9 @@ class SerializedAbilitiesData:
     target_player: ActorUniqueID = field(type=int64)
     player_permissions: PlayerPermissionLevel
     command_permissions: CommandPermissionLevel
-    layers: list[SerializedLayer]
+    layer_count: uint8 = field(until=554)
+    layers: list[SerializedLayer] = field(count=lambda d: d.layer_count, until=554)
+    layers: list[SerializedLayer] = field(since=554)
 
 
 @packet(id=187)

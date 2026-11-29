@@ -69,6 +69,8 @@ class MinecraftPacketIds(IntEnum, int32):
     with value(until=630):
         CRAFTING_EVENT = 53
     GUI_DATA_PICK_ITEM = 54
+    with value(until=554):
+        ADVENTURE_SETTINGS = 55
     BLOCK_ACTOR_DATA = 56
     with value(until=800):
         PLAYER_INPUT = 57
@@ -210,10 +212,11 @@ class MinecraftPacketIds(IntEnum, int32):
     DEATH_INFO = 189
     EDITOR_NETWORK_PACKET = 190
     FEATURE_REGISTRY_PACKET = 191
-    SERVER_STATS = 192
-    REQUEST_NETWORK_SETTINGS = 193
-    GAME_TEST_REQUEST_PACKET = 194
-    GAME_TEST_RESULTS_PACKET = 195
+    with value(since=554):
+        SERVER_STATS = 192
+        REQUEST_NETWORK_SETTINGS = 193
+        GAME_TEST_REQUEST_PACKET = 194
+        GAME_TEST_RESULTS_PACKET = 195
     with value(since=560):
         PLAYER_CLIENT_INPUT_PERMISSIONS = 196
     with value(until=594):
@@ -568,7 +571,7 @@ class PacketViolationWarningPacket:
     violation_context: str
 
 
-@packet(id=193)
+@packet(id=193, since=554)
 class RequestNetworkSettingsPacket:
     client_network_version: int32 = field(endian="big")
 
@@ -589,7 +592,7 @@ class ClientCacheStatusPacket:
     enabled: bool
 
 
-@packet(id=192)
+@packet(id=192, since=554)
 class ServerStatsPacket:
     server_time: float
     network_time: float
@@ -614,6 +617,7 @@ class ClientCacheMissResponsePacket:
     blobs: list[MissingBlobData]
 
 
+@type(since=554)
 class PacketCompressionAlgorithm(IntEnum, uint16):
     ZLIB = value(0, cpp_name="ZLib")
     SNAPPY = 1
@@ -630,10 +634,11 @@ class SctpRecoveryProfile(IntEnum, uint8):
 @packet(id=143)
 class NetworkSettingsPacket:
     compression_threshold: uint16
-    compression_algorithm: PacketCompressionAlgorithm = field(type=uint16)
-    client_throttle_enabled: bool
-    client_throttle_threshold: uint8
-    client_throttle_scalar: float
+    with field(since=554):
+        compression_algorithm: PacketCompressionAlgorithm = field(type=uint16)
+        client_throttle_enabled: bool
+        client_throttle_threshold: uint8
+        client_throttle_scalar: float
     sctp_recovery_profile: SctpRecoveryProfile = field(since=2259)
 
 
