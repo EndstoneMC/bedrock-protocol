@@ -25,15 +25,21 @@ template <int V, typename E>
 concept named = requires(E value) { bp::enum_name_<V>(value); };
 
 using CmdEntry = std::pair<bp::CurrentCmdVersion, std::string_view>;
+using LegacyTextOrigin = bp::LegacyTextProcessingEventOrigin_<557>;
 
 constexpr int below = bp::ProtocolVersion::MINIMUM_VERSION.getProtocol() - 1;
 constexpr int above = bp::ProtocolVersion::MAXIMUM_VERSION.getProtocol() + 1;
 
 }  // namespace
 
-static_assert(bp::enum_cast_<557, bp::v557::LegacyTextProcessingEventOrigin>(11) ==
-              bp::v557::LegacyTextProcessingEventOrigin::SlashCommandNonChat);
+static_assert(bp::enum_cast_<557, LegacyTextOrigin>(11) == LegacyTextOrigin::SlashCommandNonChat);
+static_assert(bp::enum_cast_<560, LegacyTextOrigin>(12) == LegacyTextOrigin::ScoreboardText);
+static_assert(bp::enum_cast_<560, LegacyTextOrigin>(13) == LegacyTextOrigin::TickingAreaText);
+static_assert(!bp::enum_cast_<567, LegacyTextOrigin>(12));
+static_assert(!bp::enum_cast_<567, LegacyTextOrigin>(13));
 static_assert(bp::enum_cast_<589, bp::TextProcessingEventOrigin>(11) == bp::TextProcessingEventOrigin::KickCommand);
+static_assert(!bp::enum_cast_<560, bp::MinecraftPacketIds>(197));
+static_assert(bp::enum_cast_<567, bp::MinecraftPacketIds>(197) == bp::MinecraftPacketIds::ClientCheatAbilityPacket);
 static_assert(carrySound<2225, 2193>(615U) == 614U);
 static_assert(carrySound<2225, 2193>(614U) == 614U);
 static_assert(*bp::enum_integer_<2225>(bp::ContainerType::DiscPress) == 38);

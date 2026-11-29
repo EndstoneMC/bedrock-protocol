@@ -219,7 +219,7 @@ class MinecraftPacketIds(IntEnum, int32):
         GAME_TEST_RESULTS_PACKET = 195
     with value(since=560):
         PLAYER_CLIENT_INPUT_PERMISSIONS = 196
-    with value(until=594):
+    with value(since=567, until=594):
         CLIENT_CHEAT_ABILITY_PACKET = 197
     CAMERA_PRESETS = 198
     UNLOCKED_RECIPES = 199

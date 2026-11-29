@@ -951,6 +951,19 @@ def test_a_number_a_protocol_gives_a_member_decodes_to_it():
     assert value is bp.ActorType.SKELETON_HORSE
 
 
+@pytest.mark.parametrize(
+    ("number", "name"),
+    [
+        pytest.param(12, "SCOREBOARD_TEXT", id="v560-scoreboard"),
+        pytest.param(13, "TICKING_AREA_TEXT", id="v560-ticking-area"),
+    ],
+)
+def test_a_560_filter_origin_decodes_to_its_member(number, name):
+    data = b"\x01\x00\x00\x00" + number.to_bytes(4, "little")
+    packet = v560.decode(v560.packets[147], data)
+    assert packet.requests[0].strings_to_filter_origin.name == name
+
+
 def test_a_member_reads_the_library_value_whatever_the_protocol_numbers_it():
     value = v729.decode(bp.SetLastHurtByPacket, SET_LAST_HURT_BY_SKELETON_HORSE_729).last_hurt_by
     assert value.value == 0x21531A

@@ -106,7 +106,7 @@ assert(picked && *picked == packet);
 | 2225 | 1.26.60 to 1.26.66 |
 | 2259 | 1.26.7x |
 
-Note: 1.19.62 also reports protocol 567, but its `SerializedSkin` encoding already includes the `overrides_player_appearance` field retained in 568; a single snapshot per protocol number cannot distinguish 1.19.62 from 1.19.60 to 1.19.61.
+Bedrock 1.19.62 reports protocol 567 and adds `overrides_player_appearance` to `SerializedSkin`. The library's 567 snapshot covers the skin layout used by 1.19.60 and 1.19.61.
 
 ## Building from Source
 
