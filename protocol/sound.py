@@ -437,10 +437,11 @@ class LevelSoundEvent(IntEnum, uint32):
     TRAPDOOR_CLOSE = 455
     FENCE_GATE_OPEN = 456
     FENCE_GATE_CLOSE = 457
-    INSERT = 458
-    PICKUP = 459
-    INSERT_ENCHANTED = 460
-    PICKUP_ENCHANTED = 461
+    with value(since=567):
+        INSERT = 458
+        PICKUP = 459
+        INSERT_ENCHANTED = 460
+        PICKUP_ENCHANTED = 461
     with value(since=575):
         BRUSH = 462
         BRUSH_COMPLETED = 463

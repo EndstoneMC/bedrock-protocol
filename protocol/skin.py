@@ -232,7 +232,7 @@ class PlayerSkinPacket:
 class EmotePacket:
     class Flags(IntEnum, uint8):
         SERVER_SIDE = 1
-        MUTE_EMOTE_CHAT = 2
+        MUTE_EMOTE_CHAT = value(2, since=567)
 
     runtime_id: ActorRuntimeID
     piece_id: str

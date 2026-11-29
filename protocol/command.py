@@ -264,7 +264,8 @@ class CurrentCmdVersion(IntEnum, int32):
     SELECTOR_DISTANCE_FILTERED_AND_RELATIVE_ROTATION_FIX = 23
     NEW_SUMMON_COMMAND_ADDED_ROTATION_OPTIONS_AND_BUBBLE_COLUMN_CLONE_FIX_AND_EXECUTE_IN_DIMENSION_TELEPORT_FIX_AND_NEW_EXECUTE_ROTATION_FIX = 24
     NEW_EXECUTE_COMMAND_RELEASE_ENCHANT_COMMAND_LEVEL_FIX_AND_HAS_ITEM_DATA_FIX_AND_COMMAND_DEFERRAL = 25
-    EXECUTE_IF_SCORE_FIXES = 26
+    with value(since=567):
+        EXECUTE_IF_SCORE_FIXES = 26
     with value(since=575):
         REPLACE_ITEM_AND_LOOT_REPLACE_BLOCK_COMMANDS_DO_NOT_PLACE_ITEMS_INTO_CAULDRONS_FIX = 27
         CHANGES_TO_COMMAND_ORIGIN_ROTATION = 28
@@ -326,7 +327,7 @@ class CommandRequestPacket:
     command: str
     origin: CommandOriginData
     internal_source: bool
-    version: CurrentCmdVersion
+    version: CurrentCmdVersion = field(since=567)
 
 
 @packet(id=77, since=898)

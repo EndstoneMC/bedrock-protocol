@@ -78,7 +78,8 @@ class PlayerActionType(IntEnum, int32):
     CONTINUE_DESTROY_BLOCK = 27
     START_ITEM_USE_ON = 28
     STOP_ITEM_USE_ON = 29
-    HANDLED_TELEPORT = 30
+    with value(since=567):
+        HANDLED_TELEPORT = 30
     with value(since=594):
         MISSED_SWING = 31
         START_CRAWLING = 32
@@ -177,7 +178,8 @@ class PlayerAuthInputPacket:
         PERFORM_ITEM_INTERACTION = 34
         PERFORM_BLOCK_ACTIONS = 35
         PERFORM_ITEM_STACK_REQUEST = 36
-        HANDLED_TELEPORT = 37
+        with value(since=567):
+            HANDLED_TELEPORT = 37
         with value(since=575):
             EMOTING = 38
         with value(since=594):

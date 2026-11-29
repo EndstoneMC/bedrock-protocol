@@ -641,7 +641,8 @@ class ActorType(IntEnum, int32):
     CHEST_BOAT_RIDEABLE = 218
     TRADER_LLAMA = 5021
     CAMEL = 5002
-    SNIFFER = 5003
+    with value(since=567):
+        SNIFFER = 5003
     with value(since=649):
         BREEZE = 2956
         BREEZE_WIND_CHARGE_PROJECTILE = value(4194445, since=662)

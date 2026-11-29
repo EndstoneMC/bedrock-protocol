@@ -136,7 +136,7 @@ class LevelSettings:
     spawn_v1_villagers: bool
     persona_disabled: bool
     custom_skins_disabled: bool
-    emote_chat_muted: bool
+    emote_chat_muted: bool = field(since=567)
     base_game_version: str
     limited_world_width: int32
     limited_world_depth: int32
