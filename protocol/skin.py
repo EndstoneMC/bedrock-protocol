@@ -182,7 +182,7 @@ class SerializedSkinRef:
     is_persona: bool
     is_persona_cape_on_classic_skin: bool
     is_primary_user: bool
-    overrides_player_appearance: bool
+    overrides_player_appearance: bool = field(since=568)
 
 
 @type(since=2168)
