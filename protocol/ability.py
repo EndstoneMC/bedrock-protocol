@@ -61,7 +61,7 @@ class AbilitiesIndex(IntEnum, int8):
     MUTED = 15
     WORLD_BUILDER = 16
     NO_CLIP = 17
-    PRIVILEGED_BUILDER = 18
+    PRIVILEGED_BUILDER = value(18, since=575)
     VERTICAL_FLY_SPEED = value(19, since=776)
     ABILITY_COUNT = auto()
 

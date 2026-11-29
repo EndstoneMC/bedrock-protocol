@@ -75,7 +75,7 @@ class CameraPresets:
     presets: list[CameraPreset]
 
 
-@packet(id=198, until=618)
+@packet(id=198, since=575, until=618)
 class CameraPresetsPacket:
     data: CompoundTag
 
@@ -333,7 +333,7 @@ class CameraInstruction:
         detach_from_entity: bool | None
 
 
-@packet(id=300, until=618)
+@packet(id=300, since=575, until=618)
 class CameraInstructionPacket:
     data: CompoundTag
 

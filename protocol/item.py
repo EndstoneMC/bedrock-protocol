@@ -234,15 +234,20 @@ class ItemDescriptor:
         MOLANG = 2
         ITEM_TAG = 3
         DEFERRED = 4
-        COMPLEX_ALIAS = 5
+        COMPLEX_ALIAS = value(5, since=575)
 
     internal_type: InternalType
     id: int16 = field(when=lambda d: d.internal_type == InternalType.DEFAULT)
     name: str = field(
+        until=575,
+        when=lambda d: d.internal_type in {InternalType.MOLANG, InternalType.ITEM_TAG, InternalType.DEFERRED},
+    )
+    name: str = field(
+        since=575,
         when=lambda d: (
             d.internal_type
             in {InternalType.MOLANG, InternalType.ITEM_TAG, InternalType.DEFERRED, InternalType.COMPLEX_ALIAS}
-        )
+        ),
     )
     molang_version: uint8 = field(when=lambda d: d.internal_type == InternalType.MOLANG)
     aux_value: int16 = field(

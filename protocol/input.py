@@ -178,7 +178,8 @@ class PlayerAuthInputPacket:
         PERFORM_BLOCK_ACTIONS = 35
         PERFORM_ITEM_STACK_REQUEST = 36
         HANDLED_TELEPORT = 37
-        EMOTING = 38
+        with value(since=575):
+            EMOTING = 38
         with value(since=594):
             MISSED_SWING = 39
             START_CRAWLING = 40
@@ -246,7 +247,7 @@ class PlayerAuthInputPacket:
         vehicle_rot: Vec2 = field(since=662)
         client_predicted_vehicle: ActorUniqueID
 
-    analog_move_vector: Vec2
+    analog_move_vector: Vec2 = field(since=575)
     camera_orientation: Vec3 = field(since=748)
     raw_move_vector: Vec2 = field(since=766)
 

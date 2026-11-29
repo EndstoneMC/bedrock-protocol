@@ -179,7 +179,7 @@ class CraftingDataPacket:
     clear_recipes: bool
 
 
-@packet(id=199, until=589)
+@packet(id=199, since=575, until=589)
 class UnlockedRecipesPacket:
     newly_unlocked: bool
     unlocked_recipes: list[str]

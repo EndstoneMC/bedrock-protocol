@@ -145,10 +145,11 @@ class ActorFlags(IntEnum, int32):
     SONIC_BOOM = 107
     HAS_DASH_COOLDOWN = 108
     PUSH_TOWARDS_CLOSEST_SPACE = 109
-    DEPRECATED_1 = value(110, deprecated=True)
-    DEPRECATED_2 = value(111, deprecated=True)
-    DEPRECATED_3 = value(112, deprecated=True)
-    SEARCHING = 113
+    with value(since=575):
+        DEPRECATED_1 = value(110, deprecated=True)
+        DEPRECATED_2 = value(111, deprecated=True)
+        DEPRECATED_3 = value(112, deprecated=True)
+        SEARCHING = 113
     with value(since=594):
         CRAWLING = 114
     with value(since=622):

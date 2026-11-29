@@ -73,10 +73,13 @@ class ActorDamageCause(IntEnum, int32):
     STALAGMITE = 29
     RAM_ATTACK = 30
     SONIC_BOOM = 31
-    CAMPFIRE = 32
-    SOUL_CAMPFIRE = 33
-    MACE_SMASH = value(34, since=729)
-    DEHYDRATION = value(35, since=898, until=924)
+    with value(since=575):
+        CAMPFIRE = 32
+        SOUL_CAMPFIRE = 33
+    with value(since=729):
+        MACE_SMASH = 34
+    with value(since=898, until=924):
+        DEHYDRATION = 35
     ALL = auto()
 
 

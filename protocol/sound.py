@@ -441,10 +441,11 @@ class LevelSoundEvent(IntEnum, uint32):
     PICKUP = 459
     INSERT_ENCHANTED = 460
     PICKUP_ENCHANTED = 461
-    BRUSH = 462
-    BRUSH_COMPLETED = 463
-    SHATTER_DECORATED_POT = 464
-    BREAK_DECORATED_POT = 465
+    with value(since=575):
+        BRUSH = 462
+        BRUSH_COMPLETED = 463
+        SHATTER_DECORATED_POT = 464
+        BREAK_DECORATED_POT = 465
     with value(since=589):
         SNIFFER_EGG_CRACK = 466
         SNIFFER_EGG_HATCHED = 467
