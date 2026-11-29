@@ -369,7 +369,7 @@ class PlayerActionPacket:
     face: varint32
 
 
-@packet(id=196)
+@packet(id=196, since=560)
 class UpdateClientInputLocksPacket:
     input_lock_component_data: uvarint32
     server_pos: Vec3 = field(until=944)
