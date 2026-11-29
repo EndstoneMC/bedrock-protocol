@@ -68,7 +68,7 @@ assert(picked && *picked == packet);
 | 554 | 1.19.30 to 1.19.31 |
 | 557 | 1.19.40 to 1.19.41 |
 | 560 | 1.19.50 to 1.19.52 |
-| 567 | 1.19.60 to 1.19.62 |
+| 567 | 1.19.60 to 1.19.61 |
 | 568 | 1.19.63 |
 | 575 | 1.19.70 to 1.19.73 |
 | 582 | 1.19.80 to 1.19.83 |
@@ -105,6 +105,8 @@ assert(picked && *picked == packet);
 | 2193 | 1.26.50 to 1.26.52 |
 | 2225 | 1.26.60 to 1.26.66 |
 | 2259 | 1.26.7x |
+
+Note: 1.19.62 also reports protocol 567, but its `SerializedSkin` encoding already includes the `overrides_player_appearance` field retained in 568; a single snapshot per protocol number cannot distinguish 1.19.62 from 1.19.60 to 1.19.61.
 
 ## Building from Source
 
