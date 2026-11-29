@@ -11,6 +11,7 @@ from protocol import (
     int32,
     int64,
     packet,
+    type,
     uint8,
     uint64,
     uvarint32,
@@ -307,16 +308,18 @@ class ActorDataIDs(IntEnum, uint8):
     NEARBY_CURED_DISCOUNT_TIME_STAMP = 117
     HITBOX = 118
     IS_BUOYANT = 119
-    FREEZING_EFFECT_STRENGTH = 120
-    BUOYANCY_DATA = 121
-    GOAT_HORN_COUNT = 122
-    BASE_RUNTIME_ID = 123
-    MOVEMENT_SOUND_DISTANCE_OFFSET = 124
-    HEARTBEAT_INTERVAL_TICKS = 125
-    HEARTBEAT_SOUND_EVENT = 126
-    PLAYER_LAST_DEATH_POS = 127
-    PLAYER_LAST_DEATH_DIMENSION = 128
-    PLAYER_HAS_DIED = 129
+    with value(until=557):
+        UPDATE_PROPERTIES = 120
+    FREEZING_EFFECT_STRENGTH = auto()
+    BUOYANCY_DATA = auto()
+    GOAT_HORN_COUNT = auto()
+    BASE_RUNTIME_ID = auto()
+    MOVEMENT_SOUND_DISTANCE_OFFSET = auto()
+    HEARTBEAT_INTERVAL_TICKS = auto()
+    HEARTBEAT_SOUND_EVENT = auto()
+    PLAYER_LAST_DEATH_POS = auto()
+    PLAYER_LAST_DEATH_DIMENSION = auto()
+    PLAYER_HAS_DIED = auto()
     with value(since=594):
         COLLISION_BOX = 130
     with value(since=685):
@@ -417,6 +420,7 @@ class SynchedActorData:
         data: list[DataItemEntry]
 
 
+@type(since=557)
 class PropertySyncData:
     class PropertySyncIntEntry:
         property_index: uvarint32
@@ -479,7 +483,7 @@ class AddActorPacket:
     y_body_rotation: float
     attributes: list[SyncedAttribute]
     data: SynchedActorData.CopyableDataList
-    synched_properties: PropertySyncData
+    synched_properties: PropertySyncData = field(since=557)
     links: list[ActorLink]
     passenger_of_block_data: PassengerOfBlockArguments | None = field(since=2225)
 
@@ -488,7 +492,7 @@ class AddActorPacket:
 class SetActorDataPacket:
     id: ActorRuntimeID
     packed_items: SynchedActorData.CopyableDataList
-    synched_properties: PropertySyncData
+    synched_properties: PropertySyncData = field(since=557)
     tick: PlayerInputTick
 
 

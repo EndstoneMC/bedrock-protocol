@@ -338,7 +338,7 @@ class AddPlayerPacket:
     carried_item: NetworkItemStackDescriptor
     player_game_type: GameType
     unpack: SynchedActorData.CopyableDataList
-    synched_properties: PropertySyncData
+    synched_properties: PropertySyncData = field(since=557)
     abilities_data: SerializedAbilitiesData
     links: list[ActorLink]
     device_id: str

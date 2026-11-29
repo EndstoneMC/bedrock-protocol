@@ -409,7 +409,7 @@ class LegacyTextProcessingEventOrigin(IntEnum, int32):
     LEAVE_EVENT_TEXT = 8
     SLASH_COMMAND_CHAT = 9
     CARTOGRAPHY_TEXT = 10
-    SLASH_COMMAND_NON_CHAT = 11
+    SLASH_COMMAND_NON_CHAT = value(11, since=557)
     COUNT = sentinel()
 
 

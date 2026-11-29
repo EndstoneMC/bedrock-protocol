@@ -425,9 +425,10 @@ class LevelSoundEvent(IntEnum, uint32):
     with value(since=560):
         STEP_SAND = 443
         DASH_READY = 444
-    BUNDLE_DROP_CONTENTS = 445
-    BUNDLE_INSERT = 446
-    BUNDLE_REMOVE_ONE = 447
+    with value(since=557):
+        BUNDLE_DROP_CONTENTS = 445
+        BUNDLE_INSERT = 446
+        BUNDLE_REMOVE_ONE = 447
     with value(since=560):
         PRESSURE_PLATE_CLICK_OFF = 448
         PRESSURE_PLATE_CLICK_ON = 449

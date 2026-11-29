@@ -508,8 +508,8 @@ class ItemStackRequestActionCraftRecipeAuto:
     recipe_net_id: RecipeNetId
     num_crafts: uint8 = field(until=712)
     num_crafts: uint8 = field(duplicate=2, since=712)
-    num_ingredients: uint8
-    ingredients: list[SerializedRecipeIngredient] = field(count=lambda a: a.num_ingredients)
+    num_ingredients: uint8 = field(since=557)
+    ingredients: list[SerializedRecipeIngredient] = field(since=557, count=lambda a: a.num_ingredients)
 
 
 @type(until=2168)

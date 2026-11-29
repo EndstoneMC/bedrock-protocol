@@ -2,6 +2,7 @@ import pytest
 
 import bedrock_protocol as bp
 from bedrock_protocol import (
+    v554,
     v557,
     v560,
     v567,
@@ -58,6 +59,7 @@ def test_a_packet_whose_enum_changes_its_numbers_resolves_to_one_class(version):
 @pytest.mark.parametrize(
     ("version", "end_id"),
     [
+        pytest.param(v554, 196, id="v554"),
         pytest.param(v557, 196, id="v557"),
         pytest.param(v560, 197, id="v560"),
         pytest.param(v567, 198, id="v567"),

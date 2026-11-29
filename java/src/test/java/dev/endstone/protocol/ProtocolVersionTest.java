@@ -32,7 +32,7 @@ final class ProtocolVersionTest {
   }
 
   static Stream<Arguments> unsupported() {
-    return Stream.of(argumentSet("below the oldest", 556), argumentSet("above the newest", 2260));
+    return Stream.of(argumentSet("below the oldest", 553), argumentSet("above the newest", 2260));
   }
 
   @Test
