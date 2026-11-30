@@ -50,12 +50,18 @@ class ItemStackRequestActionType(IntEnum, uint8):
         CRAFT_RECIPE_AUTO = 11
         CRAFT_CREATIVE = 12
         CRAFT_RECIPE_OPTIONAL = 13
+    with value(since=471, until=486):
         CRAFT_REPAIR_AND_DISENCHANT = 14
         CRAFT_LOOM = 15
         CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
             16, "CraftNonImplemented_DEPRECATEDASKTYLAING", deprecated=True
         )
         CRAFT_RESULTS_DEPRECATEDASKTYLAING = value(17, "CraftResults_DEPRECATEDASKTYLAING", deprecated=True)
+    with value(until=471):
+        CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
+            14, "CraftNonImplemented_DEPRECATEDASKTYLAING", deprecated=True
+        )
+        CRAFT_RESULTS_DEPRECATEDASKTYLAING = value(15, "CraftResults_DEPRECATEDASKTYLAING", deprecated=True)
     with value(since=2225):
         CRAFT_DISC_PRESS = 18
         CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
@@ -539,14 +545,14 @@ class ItemStackRequestActionCraftRecipeOptional:
     filtered_string_index: int32
 
 
-@type(until=2168)
+@type(since=471, until=2168)
 class ItemStackRequestActionCraftGrindstone:
     recipe_net_id: varint32
     num_crafts: uint8 = field(since=712)
     repair_cost: varint32
 
 
-@type(until=2168)
+@type(since=471, until=2168)
 class ItemStackRequestActionCraftLoom:
     pattern_name_id: str
     num_crafts: uint8 = field(since=712)
@@ -581,11 +587,29 @@ class ItemStackRequestData:
         | ItemStackRequestActionCraftRecipeAuto
         | ItemStackRequestActionCraftCreative
         | ItemStackRequestActionCraftRecipeOptional
+        | ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING
+        | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
+    ] = field(until=471)
+    actions: list[
+        ItemStackRequestActionTake
+        | ItemStackRequestActionPlace
+        | ItemStackRequestActionSwap
+        | ItemStackRequestActionDrop
+        | ItemStackRequestActionDestroy
+        | ItemStackRequestActionConsume
+        | ItemStackRequestActionCreate
+        | ItemStackRequestActionLabTableCombine
+        | ItemStackRequestActionBeaconPayment
+        | ItemStackRequestActionMineBlock
+        | ItemStackRequestActionCraftRecipe
+        | ItemStackRequestActionCraftRecipeAuto
+        | ItemStackRequestActionCraftCreative
+        | ItemStackRequestActionCraftRecipeOptional
         | ItemStackRequestActionCraftGrindstone
         | ItemStackRequestActionCraftLoom
         | ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING
         | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
-    ] = field(until=486)
+    ] = field(since=471, until=486)
     actions: list[
         ItemStackRequestActionTake
         | ItemStackRequestActionPlace

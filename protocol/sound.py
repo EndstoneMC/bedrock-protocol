@@ -380,12 +380,13 @@ class LevelSoundEvent(IntEnum, uint32):
     AMBIENT_CANDLE = 362
     BLOCK_CLICK = 363
     BLOCK_CLICK_FAIL = 364
-    SCULK_CATALYST_BLOOM = 365
-    SCULK_SHRIEKER_SHRIEK = 366
-    NEARBY_CLOSE = 367
-    NEARBY_CLOSER = 368
-    NEARBY_CLOSEST = 369
-    AGITATED = 370
+    with value(since=471):
+        SCULK_CATALYST_BLOOM = 365
+        SCULK_SHRIEKER_SHRIEK = 366
+        NEARBY_CLOSE = 367
+        NEARBY_CLOSER = 368
+        NEARBY_CLOSEST = 369
+        AGITATED = 370
     RECORD_OTHERSIDE = value(371, since=475)
     with value(since=486):
         TONGUE = 372
@@ -673,7 +674,9 @@ class LevelSoundEvent(IntEnum, uint32):
         ICE_BALL_THROW = 617
         RECORD_FLURRY = 618
         IMITATE_FROSTBITE = 619
-    with value(until=662):
+    with value(until=471):
+        UNDEFINED = 371
+    with value(since=471, until=662):
         UNDEFINED = auto()
     with value(since=662, until=671):
         UNDEFINED = 511  # TODO: 510 unnamed before 712

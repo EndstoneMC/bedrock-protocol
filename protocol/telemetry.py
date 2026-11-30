@@ -187,9 +187,10 @@ class LegacyTelemetryEventPacket:
         PIGLIN_BARTER = 24
         PLAYER_WAXED_OR_UNWAXED_COPPER = 25
         CODE_BUILDER_RUNTIME_ACTION = 26
-        CODE_BUILDER_SCOREBOARD = 27
-        STRIDER_RIDDEN_IN_LAVA_IN_OVERWORLD = 28
-        SNEAK_CLOSE_TO_SCULK_SENSOR = 29
+        with value(since=471):
+            CODE_BUILDER_SCOREBOARD = 27
+            STRIDER_RIDDEN_IN_LAVA_IN_OVERWORLD = 28
+            SNEAK_CLOSE_TO_SCULK_SENSOR = 29
         CAREFUL_RESTORATION = value(30, since=589)
         ITEM_USED = value(31, since=685)  # TODO: confirm against BDS
 
@@ -327,6 +328,7 @@ class LegacyTelemetryEventPacket:
     class CodeBuilderRuntimeAction:
         runtime_action: str
 
+    @type(since=471)
     class CodeBuilderScoreboard:
         objective_name: str
         score: varint32
@@ -379,7 +381,7 @@ class LegacyTelemetryEventPacket:
         until=898, when=lambda p: p.type == Type.CODE_BUILDER_RUNTIME_ACTION
     )
     code_builder_scoreboard: CodeBuilderScoreboard = field(
-        until=898, when=lambda p: p.type == Type.CODE_BUILDER_SCOREBOARD
+        since=471, until=898, when=lambda p: p.type == Type.CODE_BUILDER_SCOREBOARD
     )
     item_used: ItemUsed = field(since=685, until=898, when=lambda p: p.type == Type.ITEM_USED)
     event_data: (

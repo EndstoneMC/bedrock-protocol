@@ -222,7 +222,7 @@ class NetworkChunkPublisherUpdatePacket:
     server_built_chunks: list[ChunkPos] = field(prefix=uint32, since=544)
 
 
-@type(until=1001)
+@type(since=471, until=1001)
 class SubChunkPos:
     x: varint32
     y: varint32
@@ -236,7 +236,7 @@ class SubChunkPos:
     z: int32
 
 
-@type(cereal=False, until=2168)
+@type(cereal=False, since=471, until=2168)
 class SubChunkPos:
     x: varint32
     y: varint32
