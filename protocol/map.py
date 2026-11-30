@@ -128,7 +128,7 @@ class ClientboundMapItemDataPacket:
     type: uvarint32
     dimension: uint8
     locked: bool
-    map_origin: BlockPos
+    map_origin: BlockPos = field(since=544)
     map_ids: list[ActorUniqueID] = field(when=lambda p: p.type & 8 != 0)
     scale: int8 = field(when=lambda p: p.type & 14 != 0)
     with field(when=lambda p: p.type & 4 != 0):
@@ -167,12 +167,13 @@ class ClientboundMapItemDataPacket:
 
 @packet(id=68)
 class MapInfoRequestPacket:
+    @type(since=544)
     class ClientPixelsProxy:
         pixel: uint32
         index: uint16
 
     map_id: ActorUniqueID
-    client_pixels: list[ClientPixelsProxy] = field(prefix=uint32)
+    client_pixels: list[ClientPixelsProxy] = field(prefix=uint32, since=544)
 
 
 @packet(id=131)

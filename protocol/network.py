@@ -211,7 +211,8 @@ class MinecraftPacketIds(IntEnum, int32):
     UPDATE_ADVENTURE_SETTINGS_PACKET = 188
     DEATH_INFO = 189
     EDITOR_NETWORK_PACKET = 190
-    FEATURE_REGISTRY_PACKET = 191
+    with value(since=544):
+        FEATURE_REGISTRY_PACKET = 191
     with value(since=554):
         SERVER_STATS = 192
         REQUEST_NETWORK_SETTINGS = 193

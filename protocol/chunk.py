@@ -185,7 +185,7 @@ class ChunkRadiusUpdatedPacket:
 class NetworkChunkPublisherUpdatePacket:
     position: BlockPos
     radius: uvarint32
-    server_built_chunks: list[ChunkPos] = field(prefix=uint32)
+    server_built_chunks: list[ChunkPos] = field(prefix=uint32, since=544)
 
 
 @type(until=1001)

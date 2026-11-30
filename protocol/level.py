@@ -60,6 +60,7 @@ class EducationEditionOffer(IntEnum, uint32):
     CHINA_DEPRECATED = value(2, deprecated=True)
 
 
+@type(since=544)
 class ChatRestrictionLevel(IntEnum, uint8):
     NONE = 0
     DROPPED = 1
@@ -134,8 +135,9 @@ class LevelSettings:
     is_from_world_template: bool
     is_world_template_option_locked: bool
     spawn_v1_villagers: bool
-    persona_disabled: bool
-    custom_skins_disabled: bool
+    with field(since=544):
+        persona_disabled: bool
+        custom_skins_disabled: bool
     emote_chat_muted: bool = field(since=567)
     base_game_version: str
     limited_world_width: int32
@@ -143,8 +145,9 @@ class LevelSettings:
     nether_type: NetherWorldType
     edu_shared_uri_resource: EduSharedUriResource
     override_force_experimental_gameplay_flag: bool
-    chat_restriction_level: ChatRestrictionLevel
-    disable_player_interactions: bool
+    with field(since=544):
+        chat_restriction_level: ChatRestrictionLevel
+        disable_player_interactions: bool
     with field(since=685, until=924):
         server_id: str
         world_id: str

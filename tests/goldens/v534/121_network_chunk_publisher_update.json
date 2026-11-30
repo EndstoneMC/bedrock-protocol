@@ -1,0 +1,14 @@
+[
+ {
+  "id": "position_and_radius",
+  "value": {
+   "position": {
+    "x": 1,
+    "y": -2,
+    "z": 3
+   },
+   "radius": 160
+  },
+  "bytes": "020306a001"
+ }
+]

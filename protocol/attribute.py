@@ -11,6 +11,7 @@ java_package = "dev.endstone.protocol"
 go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 
 
+@type(since=544)
 class AttributeModifierOperation(IntEnum, int32):
     OPERATION_ADDITION = 0
     OPERATION_MULTIPLY_BASE = 1
@@ -20,6 +21,7 @@ class AttributeModifierOperation(IntEnum, int32):
     OPERATION_INVALID = value(4, synonym=True)
 
 
+@type(since=544)
 class AttributeOperands(IntEnum, int32):
     OPERAND_MIN = 0
     OPERAND_MAX = 1
@@ -28,6 +30,7 @@ class AttributeOperands(IntEnum, int32):
     OPERAND_INVALID = value(3, synonym=True)
 
 
+@type(since=544)
 class AttributeModifier:
     id: str
     name: str
@@ -46,7 +49,7 @@ class AttributeData:
         default_max_value: float
     default_value: float
     name: str
-    modifiers: list[AttributeModifier]
+    modifiers: list[AttributeModifier] = field(since=544)
 
 
 @packet(id=29)

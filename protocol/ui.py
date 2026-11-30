@@ -180,6 +180,7 @@ class ClientboundCloseFormPacket:
     pass
 
 
+@type(since=544)
 class ModalFormCancelReason(IntEnum, uint8):
     USER_CLOSED = 0
     USER_BUSY = 1
@@ -188,8 +189,9 @@ class ModalFormCancelReason(IntEnum, uint8):
 @packet(id=101)
 class ModalFormResponsePacket:
     form_id: uvarint32
-    json_response: str | None
-    form_cancel_reason: ModalFormCancelReason | None
+    json_response: str = field(until=544)
+    json_response: str | None = field(since=544)
+    form_cancel_reason: ModalFormCancelReason | None = field(since=544)
 
 
 @packet(id=130)
