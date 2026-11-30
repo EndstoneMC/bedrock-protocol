@@ -186,7 +186,8 @@ class LegacyTelemetryEventPacket:
         TARGET_BLOCK_HIT = 23
         PIGLIN_BARTER = 24
         PLAYER_WAXED_OR_UNWAXED_COPPER = 25
-        CODE_BUILDER_RUNTIME_ACTION = 26
+        with value(since=465):
+            CODE_BUILDER_RUNTIME_ACTION = 26
         with value(since=471):
             CODE_BUILDER_SCOREBOARD = 27
             STRIDER_RIDDEN_IN_LAVA_IN_OVERWORLD = 28
@@ -325,6 +326,7 @@ class LegacyTelemetryEventPacket:
     class PlayerWaxedOrUnwaxedCopper:
         block_id: varint32
 
+    @type(since=465)
     class CodeBuilderRuntimeAction:
         runtime_action: str
 
@@ -378,7 +380,7 @@ class LegacyTelemetryEventPacket:
         until=898, when=lambda p: p.type == Type.PLAYER_WAXED_OR_UNWAXED_COPPER
     )
     code_builder_runtime_action: CodeBuilderRuntimeAction = field(
-        until=898, when=lambda p: p.type == Type.CODE_BUILDER_RUNTIME_ACTION
+        since=465, until=898, when=lambda p: p.type == Type.CODE_BUILDER_RUNTIME_ACTION
     )
     code_builder_scoreboard: CodeBuilderScoreboard = field(
         since=471, until=898, when=lambda p: p.type == Type.CODE_BUILDER_SCOREBOARD

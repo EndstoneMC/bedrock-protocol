@@ -2,13 +2,14 @@
 
 from enum import IntEnum, auto
 
-from protocol import int16, sentinel, value
+from protocol import int16, sentinel, type, value
 
 package = "bedrock.protocol"
 java_package = "dev.endstone.protocol"
 go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 
 
+@type(since=465)
 class MolangVersion(IntEnum, int16):
     INVALID = -1
     BEFORE_VERSIONING = 0

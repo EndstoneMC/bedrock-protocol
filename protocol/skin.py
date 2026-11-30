@@ -157,7 +157,32 @@ class TintMapColor:
     colors: array[Color, 4] = field(type=int32)
 
 
-@type(until=2168)
+@type(until=465)
+class SerializedSkinRef:
+    id: str
+    play_fab_id: str
+    resource_patch: str
+    image_width: uint32
+    image_height: uint32
+    image_bytes: bytes
+    animated_image_data: list[AnimatedImageData] = field(prefix=uint32)
+    cape_image_width: uint32
+    cape_image_height: uint32
+    cape_image_bytes: bytes
+    geometry_data: str
+    animation_data: str
+    is_premium: bool
+    is_persona: bool
+    is_persona_cape_on_classic_skin: bool
+    cape_id: str
+    full_id: str
+    arm_size: ArmSizeType = field(type=str)
+    skin_color: Color = field(type=str)
+    persona_pieces: list[SerializedPersonaPieceHandle] = field(prefix=uint32)
+    piece_tint_colors: list[TintMapColor] = field(prefix=uint32)
+
+
+@type(since=465, until=2168)
 class SerializedSkinRef:
     id: str
     play_fab_id: str

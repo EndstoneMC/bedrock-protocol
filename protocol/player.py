@@ -88,7 +88,7 @@ class ActorDamageCause(IntEnum, int32):
 class HurtArmorPacket:
     cause: ActorDamageCause
     dmg: varint32
-    armor_slots: bitset[ArmorSlot.COUNT]
+    armor_slots: bitset[ArmorSlot.COUNT] = field(since=465)
 
 
 @packet(id=42)

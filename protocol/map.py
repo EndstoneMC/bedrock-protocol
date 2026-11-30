@@ -182,13 +182,14 @@ class MapCreateLockedCopyPacket:
     new_map_id: ActorUniqueID
 
 
-@packet(id=171)
+@packet(id=171, since=465)
 class CreatePhotoPacket:
     id: ActorUniqueID = field(type=uint64)
     photo_name: str
     photo_item_name: str
 
 
+@type(since=465)
 class PhotoType(IntEnum, uint8):
     PORTFOLIO = 0
     PHOTO_ITEM = 1
@@ -200,10 +201,11 @@ class PhotoTransferPacket:
     photo_name: str
     photo_data: bytes
     book_id: str
-    type: PhotoType
-    source_type: PhotoType
-    owner_id: ActorUniqueID = field(type=int64)
-    new_photo_name: str
+    with field(since=465):
+        type: PhotoType
+        source_type: PhotoType
+        owner_id: ActorUniqueID = field(type=int64)
+        new_photo_name: str
 
 
 @packet(id=324, since=786, until=898)

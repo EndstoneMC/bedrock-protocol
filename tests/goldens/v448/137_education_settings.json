@@ -1,0 +1,31 @@
+[
+ {
+  "id": "every_optional_present",
+  "value": {
+   "education_level_settings": {
+    "code_builder_default_uri": "https://code.builder/",
+    "code_builder_title": "Code Builder",
+    "can_resize_code_builder": true,
+    "local_settings": {
+     "code_builder_override_uri": "https://override/",
+     "has_quiz": true
+    }
+   }
+  },
+  "bytes": "1568747470733a2f2f636f64652e6275696c6465722f0c436f6465204275696c64657201011168747470733a2f2f6f766572726964652f01"
+ },
+ {
+  "id": "every_optional_absent",
+  "value": {
+   "education_level_settings": {
+    "code_builder_default_uri": "a",
+    "code_builder_title": "b",
+    "can_resize_code_builder": true,
+    "local_settings": {
+     "has_quiz": true
+    }
+   }
+  },
+  "bytes": "01610162010001"
+ }
+]

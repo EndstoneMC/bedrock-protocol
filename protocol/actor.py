@@ -715,7 +715,7 @@ class RemoveActorPacket:
 class ActorPickRequestPacket:
     id: ActorUniqueID = field(type=int64)
     max_slots: uint8
-    with_data: bool
+    with_data: bool = field(since=465)
 
 
 @packet(id=89)
@@ -795,7 +795,7 @@ class ActorEvent(IntEnum, uint8):
     SUMMON_AGENT = 73
     FINISHED_CHARGING_ITEM = 74
     LANDED_ON_GROUND = value(75, until=622)
-    ACTOR_GROW_UP = 76
+    ACTOR_GROW_UP = value(76, since=465)
     VIBRATION_DETECTED = value(77, since=503)
     DRINK_MILK = value(78, since=534)
     SHAKE_WETNESS_STOP = value(79, since=859)
@@ -912,7 +912,7 @@ class AnimateEntityPacket:
     animation: str
     next_state: str
     stop_expression: str
-    stop_expression_version: MolangVersion = field(type=int32)
+    stop_expression_version: MolangVersion = field(type=int32, since=465)
     controller: str
     blend_out_time: float
     runtime_ids: list[ActorRuntimeID]

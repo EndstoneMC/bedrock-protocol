@@ -1,0 +1,10 @@
+[
+ {
+  "id": "fog_volume_with_components",
+  "value": {
+   "entity_net_id": 7,
+   "components": "{\"minecraft:fog\":\"spooky\"}"
+  },
+  "bytes": "070a00080d6d696e6563726166743a666f670673706f6f6b7900"
+ }
+]

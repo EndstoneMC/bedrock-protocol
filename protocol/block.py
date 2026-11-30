@@ -85,6 +85,7 @@ class OpenSignPacket:
     is_front_side: bool
 
 
+@type(since=465)
 class UpdateSubChunkNetworkBlockInfo:
     pos: NetworkBlockPosition = field(until=944)
     pos: BlockPos = field(since=944)
@@ -94,12 +95,13 @@ class UpdateSubChunkNetworkBlockInfo:
     message: ActorBlockSyncMessage.MessageId
 
 
+@type(since=465)
 class UpdateSubChunkBlocksChangedInfo:
     standards: list[UpdateSubChunkNetworkBlockInfo]
     extras: list[UpdateSubChunkNetworkBlockInfo]
 
 
-@packet(id=172)
+@packet(id=172, since=465)
 class UpdateSubChunkBlocksPacket:
     sub_chunk_block_position: NetworkBlockPosition = field(until=944)
     sub_chunk_block_position: BlockPos = field(since=944)
@@ -205,7 +207,7 @@ class AddVolumeEntityPacket:
         min_bounds: BlockPos
         max_bounds: BlockPos
     dimension_type: DimensionType = field(since=503)
-    min_engine_version: str
+    min_engine_version: str = field(since=465)
 
 
 @packet(id=71, until=662)

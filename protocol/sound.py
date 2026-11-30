@@ -378,8 +378,9 @@ class LevelSoundEvent(IntEnum, uint32):
     CAKE_ADD_CANDLE = 360
     EXTINGUISH_CANDLE = 361
     AMBIENT_CANDLE = 362
-    BLOCK_CLICK = 363
-    BLOCK_CLICK_FAIL = 364
+    with value(since=465):
+        BLOCK_CLICK = 363
+        BLOCK_CLICK_FAIL = 364
     with value(since=471):
         SCULK_CATALYST_BLOOM = 365
         SCULK_SHRIEKER_SHRIEK = 366
@@ -674,7 +675,9 @@ class LevelSoundEvent(IntEnum, uint32):
         ICE_BALL_THROW = 617
         RECORD_FLURRY = 618
         IMITATE_FROSTBITE = 619
-    with value(until=471):
+    with value(until=465):
+        UNDEFINED = auto()
+    with value(since=465, until=471):
         UNDEFINED = 371
     with value(since=471, until=662):
         UNDEFINED = auto()

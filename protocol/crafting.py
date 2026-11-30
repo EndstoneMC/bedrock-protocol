@@ -153,11 +153,13 @@ class ContainerMixDataEntry:
     to_item_id: varint32
 
 
+@type(since=465)
 class MaterialReducerEntryOutput:
     item_id: varint32
     item_count: varint32
 
 
+@type(since=465)
 class MaterialReducerDataEntry:
     from_item_key: varint32
     to_item_ids_and_counts: list[MaterialReducerEntryOutput]
@@ -168,7 +170,7 @@ class CraftingDataPacket:
     crafting_entries: list[CraftingDataEntry]
     potion_mix_entries: list[PotionMixDataEntry]
     container_mix_entries: list[ContainerMixDataEntry]
-    material_reducer_entries: list[MaterialReducerDataEntry]
+    material_reducer_entries: list[MaterialReducerDataEntry] = field(since=465)
     clear_recipes: bool
 
 

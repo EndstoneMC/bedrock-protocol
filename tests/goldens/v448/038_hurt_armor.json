@@ -1,0 +1,10 @@
+[
+ {
+  "id": "entity_attack_damage",
+  "value": {
+   "cause": 2,
+   "dmg": 200
+  },
+  "bytes": "049003"
+ }
+]

@@ -36,7 +36,7 @@ class EducationSettingsPacket:
     education_level_settings: EducationLevelSettings
 
 
-@packet(id=170)
+@packet(id=170, since=465)
 class EduUriResourcePacket:
     edu_shared_uri_resource: EduSharedUriResource
 
