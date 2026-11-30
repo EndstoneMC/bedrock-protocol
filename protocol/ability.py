@@ -2,7 +2,7 @@
 
 from enum import IntEnum, auto
 
-from protocol import field, int8, int64, packet, uint8, uint16, uint32, uvarint32, value, varint32
+from protocol import field, int8, int64, packet, type, uint8, uint16, uint32, uvarint32, value, varint32
 from protocol.actor import ActorUniqueID
 from protocol.command import CommandPermissionLevel, PlayerPermissionLevel
 
@@ -51,6 +51,7 @@ class RequestPermissionsPacket:
     custom_permission_flags: uint16
 
 
+@type(since=534)
 class AdventureSettings:
     no_pv_m: bool
     no_mv_p: bool
@@ -59,7 +60,7 @@ class AdventureSettings:
     auto_jump: bool
 
 
-@packet(id=188)
+@packet(id=188, since=534)
 class UpdateAdventureSettingsPacket:
     adventure_settings: AdventureSettings
 
@@ -103,6 +104,7 @@ class RequestAbilityPacket:
         float_: float
 
 
+@type(since=534)
 class SerializedAbilitiesData:
     class SerializedAbilitiesLayer(IntEnum, uint16):
         CUSTOM_CACHE = 0
@@ -128,7 +130,7 @@ class SerializedAbilitiesData:
     layers: list[SerializedLayer] = field(since=554)
 
 
-@packet(id=187)
+@packet(id=187, since=534)
 class UpdateAbilitiesPacket:
     data: SerializedAbilitiesData
 

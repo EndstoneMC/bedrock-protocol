@@ -480,7 +480,7 @@ class AddActorPacket:
     velocity: Vec3
     rot: Vec2
     y_head_rotation: float
-    y_body_rotation: float
+    y_body_rotation: float = field(since=534)
     attributes: list[SyncedAttribute]
     data: SynchedActorData.CopyableDataList
     synched_properties: PropertySyncData = field(since=557)
@@ -645,7 +645,8 @@ class ActorType(IntEnum, int32):
     TADPOLE = 9093
     ALLAY = 390
     CHEST_BOAT_RIDEABLE = 218
-    TRADER_LLAMA = 5021
+    with value(since=534):
+        TRADER_LLAMA = 5021
     with value(since=560):
         CAMEL = 5002
     with value(since=567):
@@ -784,7 +785,7 @@ class ActorEvent(IntEnum, uint8):
     LANDED_ON_GROUND = value(75, until=622)
     ACTOR_GROW_UP = 76
     VIBRATION_DETECTED = 77
-    DRINK_MILK = 78
+    DRINK_MILK = value(78, since=534)
     SHAKE_WETNESS_STOP = value(79, since=859)
     KINETIC_DAMAGE_DEALT = value(80, since=898)
     HURT_WITHOUT_RECEIVING_DAMAGE = value(81, since=975)

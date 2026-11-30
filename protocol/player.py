@@ -5,7 +5,7 @@ from enum import IntEnum, auto
 from typing import Literal
 
 from protocol import bitset, field, int16, int32, packet, sentinel, type, uint8, uvarint32, value, varint32
-from protocol.ability import SerializedAbilitiesData
+from protocol.ability import AdventureSettingsPacket, SerializedAbilitiesData
 from protocol.actor import (
     ActorLink,
     ActorRuntimeID,
@@ -329,6 +329,7 @@ class PlayerLocationPacket:
 class AddPlayerPacket:
     uuid: uuid.UUID
     name: str
+    entity_id: ActorUniqueID = field(until=534)
     runtime_id: ActorRuntimeID
     platform_online_id: str
     pos: Vec3
@@ -339,7 +340,8 @@ class AddPlayerPacket:
     player_game_type: GameType
     unpack: SynchedActorData.CopyableDataList
     synched_properties: PropertySyncData = field(since=557)
-    abilities_data: SerializedAbilitiesData
+    adventure_settings: AdventureSettingsPacket = field(until=534)
+    abilities_data: SerializedAbilitiesData = field(since=534)
     links: list[ActorLink]
     device_id: str
     build_platform: BuildPlatform = field(type=int32)
@@ -366,7 +368,7 @@ class AddPlayerPacket:
     build_platform: BuildPlatform = field(type=int32)
 
 
-@packet(id=189)
+@packet(id=189, since=534)
 class DeathInfoPacket:
     class DeathCauseMessage:
         attack_name: str

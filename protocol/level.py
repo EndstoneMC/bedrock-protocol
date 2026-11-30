@@ -103,7 +103,7 @@ class LevelSettings:
     game_difficulty: Difficulty
     default_spawn: NetworkBlockPosition
     achievements_disabled: bool
-    is_editor_world: bool = field(until=618)
+    is_editor_world: bool = field(since=534, until=618)
     editor_world_type: WorldType = field(since=618)
     with field(since=582):
         is_created_in_editor: bool

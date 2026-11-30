@@ -411,7 +411,8 @@ class LevelSoundEvent(IntEnum, uint32):
     ITEM_TAKEN = 429, "Item_Taken"
     DISAPPEARED = 430
     REAPPEARED = 431
-    DRINK_MILK = 432
+    with value(since=534):
+        DRINK_MILK = 432
     FROGSPAWN_HATCHED = 433
     LAY_SPAWN = 434
     FROGSPAWN_BREAK = 435
@@ -420,7 +421,8 @@ class LevelSoundEvent(IntEnum, uint32):
     ITEM_THROWN = 438, "Item_Thrown"
     RECORD5 = 439
     CONVERT_TO_FROG = 440
-    RECORD_PLAYING = 441
+    with value(since=534):
+        RECORD_PLAYING = 441
     with value(since=554):
         ENCHANTING_TABLE_USE = 442
     with value(since=560):
