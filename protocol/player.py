@@ -71,7 +71,8 @@ class ActorDamageCause(IntEnum, int32):
     FREEZING = 27
     STALACTITE = 28
     STALAGMITE = 29
-    RAM_ATTACK = 30
+    with value(since=448):
+        RAM_ATTACK = 30
     with value(since=527):
         SONIC_BOOM = 31
     with value(since=575):
@@ -81,7 +82,10 @@ class ActorDamageCause(IntEnum, int32):
         MACE_SMASH = 34
     with value(since=898, until=924):
         DEHYDRATION = 35
-    ALL = auto()
+    with value(until=448):
+        ALL = 31
+    with value(since=448):
+        ALL = auto()
 
 
 @packet(id=38)

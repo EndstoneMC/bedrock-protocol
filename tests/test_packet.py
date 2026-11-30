@@ -2,6 +2,7 @@ import pytest
 
 import bedrock_protocol as bp
 from bedrock_protocol import (
+    v440,
     v448,
     v465,
     v471,
@@ -65,6 +66,11 @@ def test_a_packet_whose_enum_changes_its_numbers_resolves_to_one_class(version):
     assert version.packets[packet.ID] is packet
 
 
+def test_protocol_440_matches_the_bds_packet_factory():
+    gaps = {16, 37, 116, 126, 134}
+    assert v440.packets.keys() == set(range(1, 168)) - gaps
+
+
 def test_protocol_448_matches_the_bds_packet_factory():
     gaps = {16, 37, 116, 126, 134}
     assert v448.packets.keys() == set(range(1, 170)) - gaps
@@ -79,6 +85,17 @@ def test_protocol_465_matches_the_bds_packet_factory():
 def test_the_old_packet_registry_matches_the_bds_packet_factory(version):
     gaps = {16, 37, 116, 126, 134, 173}
     assert version.packets.keys() == set(range(1, 176)) - gaps
+
+
+@pytest.mark.parametrize(
+    "packet_id",
+    [bp.MinecraftPacketIds.SIMULATION_TYPE_PACKET, bp.MinecraftPacketIds.NPC_DIALOGUE_PACKET],
+)
+def test_protocol_440_does_not_encode_packet_ids_added_in_448(packet_id):
+    packet = bp.PacketViolationWarningPacket(violating_packet_id=packet_id)
+    with pytest.raises(bp.EncodeError, match=r"^PacketViolationWarningPacket\.violating_packet_id: unknown value$"):
+        v440.encode(packet)
+    assert v448.decode(type(packet), v448.encode(packet)) == packet
 
 
 @pytest.mark.parametrize(
@@ -128,6 +145,7 @@ def test_protocol_475_does_not_encode_packet_ids_added_in_486(packet_id):
 @pytest.mark.parametrize(
     ("version", "end_id"),
     [
+        pytest.param(v440, 168, id="v440"),
         pytest.param(v448, 170, id="v448"),
         pytest.param(v465, 173, id="v465"),
         pytest.param(v471, 176, id="v471"),

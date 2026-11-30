@@ -136,8 +136,9 @@ class ActorFlags(IntEnum, int32):
     OUT_OF_CONTROL = auto()
     RAM_ATTACK = auto()
     PLAYING_DEAD = auto()
-    IN_ASCENDABLE_BLOCK = auto()
-    OVER_DESCENDABLE_BLOCK = auto()
+    with value(since=448):
+        IN_ASCENDABLE_BLOCK = auto()
+        OVER_DESCENDABLE_BLOCK = auto()
     with value(since=486):
         CROAKING = auto()
         EAT_MOB = auto()
@@ -933,10 +934,10 @@ class NpcRequestPacket:
     type: RequestType
     actions: str
     action_index: uint8
-    scene_name: str
+    scene_name: str = field(since=448)
 
 
-@packet(id=169)
+@packet(id=169, since=448)
 class NpcDialoguePacket:
     class NpcDialogueActionType(IntEnum, int32):
         OPEN = 0

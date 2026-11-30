@@ -375,9 +375,10 @@ class LevelSoundEvent(IntEnum, uint32):
     SQUID_INK_SQUIRT = 357
     GLOW_SQUID_INK_SQUIRT = 358
     CONVERT_TO_STRAY = 359
-    CAKE_ADD_CANDLE = 360
-    EXTINGUISH_CANDLE = 361
-    AMBIENT_CANDLE = 362
+    with value(since=448):
+        CAKE_ADD_CANDLE = 360
+        EXTINGUISH_CANDLE = 361
+        AMBIENT_CANDLE = 362
     with value(since=465):
         BLOCK_CLICK = 363
         BLOCK_CLICK_FAIL = 364

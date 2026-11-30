@@ -129,8 +129,9 @@ class SetTitlePacket:
     fade_in_time: varint32
     stay_time: varint32
     fade_out_time: varint32
-    xuid: str
-    platform_online_id: str
+    with field(since=448):
+        xuid: str
+        platform_online_id: str
     filtered_title_text: str = field(since=712)
 
 

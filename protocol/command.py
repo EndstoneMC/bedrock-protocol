@@ -68,7 +68,8 @@ class AvailableCommandsPacket:
     class CommandData:
         name: str
         description: str
-        flags: uint16
+        flags: uint8 = field(until=448)
+        flags: uint16 = field(since=448)
         permission: CommandPermissionLevel
         alias_enum: int32
         chained_subcommand_indexes: list[uint32] = field(type=uint16, since=594)

@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import org.jetbrains.annotations.NotNull;
 
-public final class AvailableCommandsPacketEnumDataCodec448 {
+public final class AvailableCommandsPacketEnumDataCodec440 {
 
-  private AvailableCommandsPacketEnumDataCodec448() {}
+  private AvailableCommandsPacketEnumDataCodec440() {}
 
   public static void encode(
       @NotNull AvailableCommandsPacket.EnumData value, @NotNull ByteBuf buf, long argument) {

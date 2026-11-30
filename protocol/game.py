@@ -135,6 +135,7 @@ class UpdatePlayerGameTypePacket:
     tick: PlayerInputTick = field(since=748)
 
 
+@type(since=448)
 class SimulationType(IntEnum, uint8):
     GAME = 0
     EDITOR = 1
@@ -142,7 +143,7 @@ class SimulationType(IntEnum, uint8):
     INVALID = 3
 
 
-@packet(id=168)
+@packet(id=168, since=448)
 class SimulationTypePacket:
     sim_type: SimulationType
 

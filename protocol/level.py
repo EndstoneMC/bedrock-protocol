@@ -20,8 +20,12 @@ class GameType(IntEnum, int32):
     SURVIVAL = 0
     CREATIVE = 1
     ADVENTURE = 2
+    with value(until=448):
+        SURVIVAL_VIEWER = 3
+        CREATIVE_VIEWER = 4
     DEFAULT = 5
-    SPECTATOR = value(6, since=503)
+    with value(since=503):
+        SPECTATOR = 6
     WORLD_DEFAULT = value(0, synonym=True)
 
 
