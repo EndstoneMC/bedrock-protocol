@@ -72,7 +72,8 @@ class ActorDamageCause(IntEnum, int32):
     STALACTITE = 28
     STALAGMITE = 29
     RAM_ATTACK = 30
-    SONIC_BOOM = 31
+    with value(since=527):
+        SONIC_BOOM = 31
     with value(since=575):
         CAMPFIRE = 32
         SOUL_CAMPFIRE = 33
@@ -221,7 +222,8 @@ class BuildPlatform(IntEnum, int32):
     NINTENDO = 12
     XBOX = 13
     WINDOWS_PHONE_DEPRECATED = value(14, deprecated=True)
-    LINUX = 15
+    with value(since=527):
+        LINUX = 15
     UNKNOWN = -1
 
 

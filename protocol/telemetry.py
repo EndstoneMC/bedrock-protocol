@@ -168,11 +168,13 @@ class LegacyTelemetryEventPacket:
         BOSS_KILLED = 7
         AGENT_COMMAND_OBSOLETE = 8
         AGENT_CREATED = 9
-        PATTERN_REMOVED_OBSOLETE = 10
+        PATTERN_REMOVED = value(10, until=527)
+        PATTERN_REMOVED_OBSOLETE = value(10, since=527)
         SLASH_COMMAND = 11
         FISH_BUCKETED_OBSOLETE = 12
         MOB_BORN = 13
-        PET_DIED_OBSOLETE = 14
+        PET_DIED = value(14, until=527)
+        PET_DIED_OBSOLETE = value(14, since=527)
         POI_CAULDRON_USED = value(15, cpp_name="POICauldronUsed")
         COMPOSTER_USED = 16
         BELL_USED = 17
@@ -244,6 +246,14 @@ class LegacyTelemetryEventPacket:
         party_size: varint32
         boss_type: varint32
 
+    @type(until=527)
+    class PatternRemoved:
+        item_id: varint32
+        aux_value: varint32
+        patterns_size: varint32
+        pattern_index: varint32
+        pattern_color: varint32
+
     class SlashCommand:
         success_count: varint32
         error_count: varint32
@@ -254,6 +264,14 @@ class LegacyTelemetryEventPacket:
         baby_type: varint32
         baby_variant: varint32
         baby_color: uint8
+
+    @type(until=527)
+    class PetDied:
+        killed_by_owner: bool
+        killer_entity_id: ActorUniqueID
+        pet_entity_id: ActorUniqueID
+        damage_source: varint32
+        pet_entity_type: varint32
 
     class POICauldronUsed:
         interaction_type: MinecraftEventing.POIBlockInteractionType = field(type=varint32, until=898)
@@ -337,8 +355,10 @@ class LegacyTelemetryEventPacket:
     agent_command_obsolete: AgentCommandObsolete = field(
         until=898, when=lambda p: p.type == Type.AGENT_COMMAND_OBSOLETE
     )
+    pattern_removed: PatternRemoved = field(until=527, when=lambda p: p.type == Type.PATTERN_REMOVED)
     slash_command: SlashCommand = field(until=898, when=lambda p: p.type == Type.SLASH_COMMAND)
     mob_born: MobBorn = field(until=898, when=lambda p: p.type == Type.MOB_BORN)
+    pet_died: PetDied = field(until=527, when=lambda p: p.type == Type.PET_DIED)
     poi_cauldron_used: POICauldronUsed = field(until=898, when=lambda p: p.type == Type.POI_CAULDRON_USED)
     composter_used: ComposterUsed = field(until=898, when=lambda p: p.type == Type.COMPOSTER_USED)
     bell_used: BellUsed = field(until=898, when=lambda p: p.type == Type.BELL_USED)

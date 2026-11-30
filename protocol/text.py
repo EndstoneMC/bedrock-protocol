@@ -105,7 +105,7 @@ class ChatPacket:
     formatting: ChatFormatting | None
 
 
-@packet(id=186)
+@packet(id=186, since=527)
 class ToastRequestPacket:
     title: str
     content: str

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "pattern_removed_event",
+  "value": {
+   "player_unique_id": -5,
+   "type": 10,
+   "use_player_id": true,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_child_type": 0,
+    "damage_source": 0,
+    "trader_tier": 0,
+    "trader_name": ""
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "killer_variant": 0,
+    "damage_source": 0,
+    "in_raid": false
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "int_1": 0,
+    "int_2": 0,
+    "text_1": "",
+    "text_2": "",
+    "text_3": ""
+   },
+   "pattern_removed": {
+    "item_id": 446,
+    "aux_value": 5,
+    "patterns_size": 6,
+    "pattern_index": 3,
+    "pattern_color": 14
+   },
+   "slash_command": {
+    "success_count": 0,
+    "error_count": 0,
+    "command_name": "",
+    "error_list": ""
+   },
+   "mob_born": {
+    "baby_type": 0,
+    "baby_variant": 0,
+    "baby_color": 0
+   },
+   "pet_died": {
+    "killed_by_owner": false,
+    "killer_entity_id": 0,
+    "pet_entity_id": 0,
+    "damage_source": 0,
+    "pet_entity_type": 0
+   },
+   "poi_cauldron_used": {
+    "interaction_type": 0,
+    "item_id": 0
+   },
+   "composter_used": {
+    "interaction_type": 0,
+    "item_id": 0
+   },
+   "bell_used": {
+    "item_id": 0
+   },
+   "actor_definition": {
+    "event_name": ""
+   },
+   "raid_update": {
+    "current_wave": 0,
+    "total_waves": 0,
+    "success": false
+   },
+   "player_movement_anomaly_obsolete": {
+    "event_type": 0,
+    "observed_score": 0.0,
+    "average_pos_delta": 0.0,
+    "total_pos_delta": 0.0,
+    "min_pos_delta": 0.0,
+    "max_pos_delta": 0.0
+   },
+   "player_movement_corrected_obsolete": {
+    "position_delta": 0.0,
+    "observed_score": 0.0,
+    "threshold_score": 0.0,
+    "threshold_distance": 0.0,
+    "threshold_duration_ms": 0
+   },
+   "target_block_hit": {
+    "redstone_level": 0
+   },
+   "piglin_barter": {
+    "item_id": 0,
+    "was_targeting_bartering_player": false
+   },
+   "player_waxed_or_unwaxed_copper": {
+    "block_id": 0
+   },
+   "code_builder_runtime_action": {
+    "runtime_action": ""
+   },
+   "code_builder_scoreboard": {
+    "objective_name": "",
+    "score": 0
+   }
+  },
+  "bytes": "091401fc060a0c061c"
+ },
+ {
+  "id": "pet_died_event",
+  "value": {
+   "player_unique_id": -5,
+   "type": 14,
+   "use_player_id": true,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_child_type": 0,
+    "damage_source": 0,
+    "trader_tier": 0,
+    "trader_name": ""
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "killer_variant": 0,
+    "damage_source": 0,
+    "in_raid": false
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "int_1": 0,
+    "int_2": 0,
+    "text_1": "",
+    "text_2": "",
+    "text_3": ""
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   },
+   "slash_command": {
+    "success_count": 0,
+    "error_count": 0,
+    "command_name": "",
+    "error_list": ""
+   },
+   "mob_born": {
+    "baby_type": 0,
+    "baby_variant": 0,
+    "baby_color": 0
+   },
+   "pet_died": {
+    "killed_by_owner": true,
+    "killer_entity_id": -301,
+    "pet_entity_id": 401,
+    "damage_source": 2,
+    "pet_entity_type": 21262
+   },
+   "poi_cauldron_used": {
+    "interaction_type": 0,
+    "item_id": 0
+   },
+   "composter_used": {
+    "interaction_type": 0,
+    "item_id": 0
+   },
+   "bell_used": {
+    "item_id": 0
+   },
+   "actor_definition": {
+    "event_name": ""
+   },
+   "raid_update": {
+    "current_wave": 0,
+    "total_waves": 0,
+    "success": false
+   },
+   "player_movement_anomaly_obsolete": {
+    "event_type": 0,
+    "observed_score": 0.0,
+    "average_pos_delta": 0.0,
+    "total_pos_delta": 0.0,
+    "min_pos_delta": 0.0,
+    "max_pos_delta": 0.0
+   },
+   "player_movement_corrected_obsolete": {
+    "position_delta": 0.0,
+    "observed_score": 0.0,
+    "threshold_score": 0.0,
+    "threshold_distance": 0.0,
+    "threshold_duration_ms": 0
+   },
+   "target_block_hit": {
+    "redstone_level": 0
+   },
+   "piglin_barter": {
+    "item_id": 0,
+    "was_targeting_bartering_player": false
+   },
+   "player_waxed_or_unwaxed_copper": {
+    "block_id": 0
+   },
+   "code_builder_runtime_action": {
+    "runtime_action": ""
+   },
+   "code_builder_scoreboard": {
+    "objective_name": "",
+    "score": 0
+   }
+  },
+  "bytes": "091c0101d904a206049ccc02"
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "interact_with_block",
+  "value": {
+   "runtime_id": 7,
+   "action": 25,
+   "pos": {
+    "x": 1,
+    "y": 2,
+    "z": 3
+   },
+   "face": 2
+  },
+  "bytes": "073202020604"
+ }
+]

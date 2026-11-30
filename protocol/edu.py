@@ -2,7 +2,7 @@
 
 from enum import IntEnum
 
-from protocol import field, int8, int32, packet, uint8, varint32
+from protocol import field, int8, int32, packet, type, uint8, varint32
 from protocol.actor import ActorRuntimeID
 from protocol.level import EducationLevelSettings, EduSharedUriResource
 
@@ -17,13 +17,14 @@ class CodeBuilderPacket:
     should_open_code_builder: bool
 
 
+@type(since=527)
 class LessonAction(IntEnum, int8):
     START = 0
     COMPLETE = 1
     RESTART = 2
 
 
-@packet(id=183)
+@packet(id=183, since=527)
 class LessonProgressPacket:
     action: LessonAction = field(type=varint32)
     score: varint32

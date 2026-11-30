@@ -39,6 +39,7 @@ class ClientPlayMode(IntEnum, uint32):
     NUM_MODES = auto()
 
 
+@type(since=527)
 class NewInteractionModel(IntEnum, int32):
     TOUCH = 0
     CROSSHAIR = 1
@@ -76,8 +77,9 @@ class PlayerActionType(IntEnum, int32):
     INTERACT_WITH_BLOCK = 25
     PREDICT_DESTROY_BLOCK = 26
     CONTINUE_DESTROY_BLOCK = 27
-    START_ITEM_USE_ON = 28
-    STOP_ITEM_USE_ON = 29
+    with value(since=527):
+        START_ITEM_USE_ON = 28
+        STOP_ITEM_USE_ON = 29
     with value(since=567):
         HANDLED_TELEPORT = 30
     with value(since=594):
@@ -230,7 +232,7 @@ class PlayerAuthInputPacket:
     input_data: bitset[InputData.INPUT_NUM]
     input_mode: InputMode
     play_mode: ClientPlayMode
-    new_interaction_model: NewInteractionModel = field(type=uvarint32)
+    new_interaction_model: NewInteractionModel = field(type=uvarint32, since=527)
     gaze_direction: Vec3 = field(when=lambda p: p.play_mode == ClientPlayMode.REALITY_DEPRECATED, until=748)
     interact_rotation: Vec2 = field(since=748)
     client_tick: PlayerInputTick
@@ -362,7 +364,7 @@ class PlayerActionPacket:
     action: PlayerActionType
     with field(until=944):
         pos: NetworkBlockPosition
-        result_pos: NetworkBlockPosition
+        result_pos: NetworkBlockPosition = field(since=527)
     with field(since=944):
         pos: BlockPos
         result_pos: BlockPos

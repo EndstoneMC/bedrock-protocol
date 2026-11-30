@@ -49,7 +49,8 @@ class Enchant:
         PIERCING = 34
         QUICK_CHARGE = 35
         SOUL_SPEED = 36
-        SWIFT_SNEAK = 37
+        with value(since=527):
+            SWIFT_SNEAK = 37
         with value(since=685):
             WIND_BURST = 38
             DENSITY = 39

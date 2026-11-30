@@ -34,7 +34,7 @@ class AdventureSettingsPacket:
     unique_id: ActorUniqueID = field(type=int64)
 
 
-@packet(id=185)
+@packet(id=185, since=527)
 class RequestPermissionsPacket:
     class CustomPermissions(IntEnum, uint16):
         BUILD = 1
@@ -65,6 +65,7 @@ class UpdateAdventureSettingsPacket:
     adventure_settings: AdventureSettings
 
 
+@type(since=527)
 class AbilitiesIndex(IntEnum, int8):
     INVALID = -1
     BUILD = 0
@@ -90,7 +91,7 @@ class AbilitiesIndex(IntEnum, int8):
     ABILITY_COUNT = auto()
 
 
-@packet(id=184)
+@packet(id=184, since=527)
 class RequestAbilityPacket:
     class Type(IntEnum, uint8):
         UNSET = 0
