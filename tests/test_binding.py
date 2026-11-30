@@ -441,6 +441,12 @@ def test_a_piece_type_name_another_protocol_gives_is_an_unknown_value(data, mess
             id="warden-v486",
         ),
         pytest.param(
+            v486,
+            bp.SetDefaultGameTypePacket(default_game_type=bp.GameType.SPECTATOR),
+            r"^SetDefaultGameTypePacket\.default_game_type: unknown value$",
+            id="spectator-v486",
+        ),
+        pytest.param(
             v729,
             bp.SetLastHurtByPacket(last_hurt_by=bp.ActorType.UNDEAD),
             r"^SetLastHurtByPacket\.last_hurt_by: unknown value$",

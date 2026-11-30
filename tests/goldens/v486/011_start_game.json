@@ -1,6 +1,6 @@
 [
  {
-  "id": "negative_seed_with_block_property",
+  "id": "gametest_toggle_with_block_property",
   "value": {
    "entity_id": 1,
    "runtime_id": 2,
