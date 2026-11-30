@@ -386,7 +386,7 @@ class LevelSoundEvent(IntEnum, uint32):
     NEARBY_CLOSER = 368
     NEARBY_CLOSEST = 369
     AGITATED = 370
-    RECORD_OTHERSIDE = 371
+    RECORD_OTHERSIDE = value(371, since=475)
     with value(since=486):
         TONGUE = 372
         CRACK_IRON_GOLEM = 373

@@ -194,8 +194,9 @@ class MinecraftPacketIds(IntEnum, int32):
     EDU_URI_RESOURCE_PACKET = 170
     CREATE_PHOTO_PACKET = 171
     UPDATE_SUB_CHUNK_BLOCKS = 172
-    SUB_CHUNK_PACKET = 174
-    SUB_CHUNK_REQUEST_PACKET = 175
+    with value(since=471):
+        SUB_CHUNK_PACKET = 174
+        SUB_CHUNK_REQUEST_PACKET = 175
     with value(since=486):
         PLAYER_START_ITEM_COOLDOWN = 176
         SCRIPT_MESSAGE_PACKET = 177

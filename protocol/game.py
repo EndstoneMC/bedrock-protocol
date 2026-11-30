@@ -40,7 +40,7 @@ class StartGamePacket:
     enable_item_stack_net_manager: bool
     server_version: str
     player_property_data: CompoundTag = field(since=527)
-    server_block_type_registry_checksum: uint64
+    server_block_type_registry_checksum: uint64 = field(since=475)
     world_template_id: uuid.UUID = field(since=527)
     server_enabled_client_side_generation: bool = field(since=544)
     block_network_ids_are_hashes: bool = field(since=582)

@@ -58,7 +58,7 @@ class LevelChunkPacket:
     is_client_biome_update: bool = field(since=2225)
 
 
-@packet(id=174, until=486)
+@packet(id=174, since=471, until=486)
 class SubChunkPacket:
     class HeightMapDataType(IntEnum, uint8):
         NO_DATA = 0
@@ -82,8 +82,8 @@ class SubChunkPacket:
     subchunk_height_map: array[array[int8, 16], 16] = field(
         when=lambda p: p.height_map_type == HeightMapDataType.HAS_DATA
     )
-    cache_enabled: bool
-    blob_id: uint64 = field(when=lambda p: p.cache_enabled)
+    cache_enabled: bool = field(since=475)
+    blob_id: uint64 = field(since=475, when=lambda p: p.cache_enabled)
 
 
 @packet(id=174, since=486, until=2168)
@@ -184,7 +184,7 @@ class SubChunkPacket:
     sub_chunk_data: list[SubChunkPacketData]
 
 
-@packet(id=175, until=486)
+@packet(id=175, since=471, until=486)
 class SubChunkRequestPacket:
     dimension_type: DimensionType
     sub_chunk_pos: SubChunkPos = field(cereal=False)

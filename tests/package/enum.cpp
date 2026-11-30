@@ -53,6 +53,9 @@ static_assert(std::ranges::none_of(bp::enum_values_<2193, bp::ContainerType>(),
                                    [](bp::ContainerType type) { return type == bp::ContainerType::DiscPress; }));
 static_assert(bp::enum_count_<2193, bp::ContainerType>() + 1 == bp::enum_count_<2225, bp::ContainerType>());
 static_assert(bp::enum_count_<2225, bp::ContainerType>() == bp::enum_values_<2225, bp::ContainerType>().size());
+static_assert(bp::enum_integer_<471>(bp::LevelSoundEvent::Undefined) == 371);
+static_assert(!bp::enum_integer_<471>(bp::LevelSoundEvent::RecordOtherside));
+static_assert(bp::enum_integer_<475>(bp::LevelSoundEvent::RecordOtherside) == 371);
 static_assert(bp::enum_integer_<475>(bp::LevelSoundEvent::Undefined) == 372);
 static_assert(!bp::enum_integer_<475>(bp::LevelSoundEvent::Tongue));
 static_assert(bp::enum_integer_<486>(bp::LevelSoundEvent::Tongue) == 372);
@@ -96,6 +99,7 @@ static_assert(bp::enum_integer_<486>(bp::GeneratorType::Undefined) == 5);
 static_assert(bp::enum_integer_<503>(bp::GeneratorType::Undefined) == 6);
 static_assert(*bp::enum_integer_<898>(bp::ActorDamageCause::Dehydration) == 35);
 static_assert(!bp::enum_integer_<729>(bp::ActorDamageCause::Dehydration));
+static_assert(bp::enum_integer_<471>(bp::MolangVersion::Latest) == 4);
 static_assert(bp::enum_integer_<475>(bp::MolangVersion::Latest) == 4);
 static_assert(bp::enum_integer_<486>(bp::MolangVersion::Latest) == 5);
 static_assert(bp::enum_integer_<503>(bp::MolangVersion::Latest) == 6);
@@ -107,6 +111,7 @@ static_assert(bp::enum_name(bp::EditorLevelMigrationVersion::EditorAchievements)
 static_assert(std::ranges::count(bp::enum_values_<2225, bp::MolangVersion>(), bp::MolangVersion::Latest) == 1);
 static_assert(*bp::enum_integer_<2168>(bp::PieceType::Unsupported) == 28);
 static_assert(!bp::enum_integer_<2168>(bp::PieceType::CoCo));
+static_assert(bp::enum_integer_<471>(bp::CurrentCmdVersion::Latest) == 16);
 static_assert(bp::enum_integer_<475>(bp::CurrentCmdVersion::Latest) == 17);
 static_assert(bp::enum_integer_<486>(bp::CurrentCmdVersion::Latest) == 18);
 static_assert(bp::enum_integer_<503>(bp::CurrentCmdVersion::Latest) == 19);
