@@ -82,6 +82,7 @@ class AgentAnimationPacket:
     runtime_id: ActorRuntimeID
 
 
+@type(since=503)
 class AgentActionType(IntEnum, int32):
     ATTACK = 1
     COLLECT = 2
@@ -103,7 +104,7 @@ class AgentActionType(IntEnum, int32):
     TURN = 18
 
 
-@packet(id=181)
+@packet(id=181, since=503)
 class AgentActionEventPacket:
     request_id: str
     action: AgentActionType = field(type=int32)

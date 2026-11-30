@@ -125,7 +125,7 @@ class SpawnParticleEffectPacket:
     actor_id: ActorUniqueID
     pos: Vec3
     effect_name: str
-    molang_variables: str | None
+    molang_variables: str | None = field(since=503)
 
 
 type EntityNetId = uvarint32
@@ -189,7 +189,7 @@ class LabTablePacket:
 @packet(id=167, until=2259)
 class RemoveVolumeEntityPacket:
     entity_net_id: EntityNetId
-    dimension_type: DimensionType
+    dimension_type: DimensionType = field(since=503)
 
 
 @packet(id=166, until=2259)
@@ -198,13 +198,13 @@ class AddVolumeEntityPacket:
     components: CompoundTag
     json_identifier: str
     instance_name: str
-    with field(until=944):
+    with field(since=503, until=944):
         min_bounds: NetworkBlockPosition
         max_bounds: NetworkBlockPosition
     with field(since=944):
         min_bounds: BlockPos
         max_bounds: BlockPos
-    dimension_type: DimensionType
+    dimension_type: DimensionType = field(since=503)
     min_engine_version: str
 
 

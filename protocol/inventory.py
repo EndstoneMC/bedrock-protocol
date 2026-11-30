@@ -193,7 +193,8 @@ class ContainerType(IntEnum, int8):
     HUD = 31
     JIGSAW_EDITOR = 32, "JIGSAW_EDITOR"
     SMITHING_TABLE = 33, "SMITHING_TABLE"
-    CHEST_BOAT = 34, "CHEST_BOAT"
+    with value(since=503):
+        CHEST_BOAT = 34, "CHEST_BOAT"
     with value(since=630):
         DECORATED_POT = 35, "DECORATED_POT"
         CRAFTER = 36

@@ -52,7 +52,7 @@ class StructureSettings:
     palette_name: str
     ignore_entities: bool
     ignore_blocks: bool
-    allow_non_ticking_player_and_ticking_area_chunks: bool
+    allow_non_ticking_player_and_ticking_area_chunks: bool = field(since=503)
     with field(until=944):
         structure_size: NetworkBlockPosition
         structure_offset: NetworkBlockPosition
@@ -102,7 +102,7 @@ class StructureBlockUpdatePacket:
     keep_structure_void: bool = field(since=2259)
 
 
-@packet(id=179)
+@packet(id=179, since=503)
 class TickingAreasLoadStatusPacket:
     waiting_for_preload: bool
 

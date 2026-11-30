@@ -1,6 +1,6 @@
 """Packets and types relating to level settings, world clocks and position tracking."""
 
-from enum import IntEnum
+from enum import IntEnum, auto
 from typing import Literal
 
 from protocol import field, int16, int32, packet, type, uint8, uint32, uint64, uvarint32, uvarint64, value, varint32
@@ -21,7 +21,7 @@ class GameType(IntEnum, int32):
     CREATIVE = 1
     ADVENTURE = 2
     DEFAULT = 5
-    SPECTATOR = 6
+    SPECTATOR = value(6, since=503)
     WORLD_DEFAULT = value(0, synonym=True)
 
 
@@ -40,8 +40,8 @@ class GeneratorType(IntEnum, int32):
     FLAT = 2
     NETHER = 3
     THE_END = 4
-    VOID = 5
-    UNDEFINED = 6
+    VOID = value(5, since=503)
+    UNDEFINED = auto()
 
 
 class NetherWorldType(IntEnum, bool):
@@ -95,7 +95,8 @@ class Experiments:
 
 @type(until=944)
 class LevelSettings:
-    seed: uint64
+    seed: varint32 = field(until=503)
+    seed: uint64 = field(since=503)
     spawn_settings: SpawnSettings
     generator: GeneratorType
     game_type: GameType

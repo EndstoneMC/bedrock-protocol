@@ -53,6 +53,7 @@ static_assert(std::ranges::none_of(bp::enum_values_<2193, bp::ContainerType>(),
                                    [](bp::ContainerType type) { return type == bp::ContainerType::DiscPress; }));
 static_assert(bp::enum_count_<2193, bp::ContainerType>() + 1 == bp::enum_count_<2225, bp::ContainerType>());
 static_assert(bp::enum_count_<2225, bp::ContainerType>() == bp::enum_values_<2225, bp::ContainerType>().size());
+static_assert(bp::enum_integer_<486>(bp::LevelSoundEvent::Undefined) == 375);
 static_assert(bp::enum_integer_<503>(bp::LevelSoundEvent::Undefined) == 423);
 static_assert(bp::enum_integer_<527>(bp::LevelSoundEvent::Undefined) == 441);
 static_assert(bp::enum_integer_<534>(bp::LevelSoundEvent::Undefined) == 442);
@@ -61,6 +62,7 @@ static_assert(*bp::enum_integer_<2225>(bp::LevelSoundEvent::Undefined) == 615);
 static_assert(!bp::enum_integer_<2168>(bp::LevelSoundEvent::IceBallBreak));
 static_assert(bp::enum_integer_<2169>(bp::LevelSoundEvent::Undefined) == 614);
 static_assert(bp::enum_integer_<2170>(bp::LevelSoundEvent::Undefined) == 614);
+static_assert(!bp::enum_integer_<486>(bp::ActorType::Warden));
 static_assert(bp::enum_integer_<503>(bp::ActorType::Warden) == 387);
 static_assert(bp::enum_integer_<527>(bp::ActorType::Warden) == 2947);
 static_assert(bp::enum_integer_<503>(bp::ActorType::Firefly) == 4999);
@@ -75,6 +77,7 @@ static_assert(bp::enum_name(bp::EditorLevelMigrationVersion::EditorAchievements)
 static_assert(std::ranges::count(bp::enum_values_<2225, bp::MolangVersion>(), bp::MolangVersion::Latest) == 1);
 static_assert(*bp::enum_integer_<2168>(bp::PieceType::Unsupported) == 28);
 static_assert(!bp::enum_integer_<2168>(bp::PieceType::CoCo));
+static_assert(bp::enum_integer_<486>(bp::CurrentCmdVersion::Latest) == 18);
 static_assert(bp::enum_integer_<503>(bp::CurrentCmdVersion::Latest) == 19);
 static_assert(bp::enum_integer_<527>(bp::CurrentCmdVersion::Latest) == 20);
 static_assert(bp::enum_integer_<534>(bp::CurrentCmdVersion::Latest) == 21);

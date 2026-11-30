@@ -339,7 +339,7 @@ class AddPlayerPacket:
     rot: Vec2
     y_head_rot: float
     carried_item: NetworkItemStackDescriptor
-    player_game_type: GameType
+    player_game_type: GameType = field(since=503)
     unpack: SynchedActorData.CopyableDataList
     synched_properties: PropertySyncData = field(since=557)
     adventure_settings: AdventureSettingsPacket = field(until=534)

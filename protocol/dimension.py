@@ -11,7 +11,7 @@ java_package = "dev.endstone.protocol"
 go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 
 
-@packet(id=180)
+@packet(id=180, since=503)
 class DimensionDataPacket:
     @type(until=2193)
     class DimensionDefinition:

@@ -15,6 +15,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Name a case's `id` for the state it reaches, in lower_with_under, as the `<state>` of Google's `test_<method_under_test>_<state>` (`every_optional_absent`, `item_use_arm`), unique within its file; a packet's only case names what it holds (`player_spawn`), never `basic`, `default`, `full` or a number.
 - Hold every packet live at 2168 in `v2168/`, checked by BDS 1.26.40.8; another protocol's folder holds a packet only when its encoding differs from the neighbour's toward 2168, whatever its codec's number, and never a file identical to the neighbour's.
 - Leave a packet out of a folder before 2168 when that build cannot run both its read and its write: a stub, a write of a member its read never fills, a cereal schema the build binds into no packet context, or an id its factory builds nothing for; have the sides it has checked against the DSL statically instead.
+- Check `v486/` with BDS 1.18.12.01.
 - Check `v503/` with BDS 1.18.33.02.
 - Check `v527/` with BDS 1.19.2.02.
 - Check `v534/` with BDS 1.19.11.01.
@@ -137,6 +138,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Keep `StartGamePacket`'s `is_hardcore` false at 671; BDS writes it only behind a feature toggle a server leaves off.
 - Give an `ItemStackRequestData` before 2168 a negative odd `client_request_id`; BDS reads nothing after any other id.
 - Leave actions `PLACE_IN_ITEM_CONTAINER_DEPRECATED` and `TAKE_FROM_ITEM_CONTAINER_DEPRECATED`, and `TEST` at 776, out of an `ItemStackRequestData` from 712 to 2168; BDS reads their type byte as no action and writes nothing for it.
+- Check `AddPlayerPacket` at 486 against the native reader and writer. The reader fills unpacked metadata. The writer needs live actor data for `packAll`.
 - At 527, use `Abilities`-backed bits and `unique_id` `-1` for `AddPlayerPacket.adventure_settings`. BDS retains the `Abilities` bits on read and rebuilds the packet with `ActorUniqueID::INVALID_ID` on write.
 
 ## Login and handshake

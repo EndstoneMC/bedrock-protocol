@@ -140,10 +140,11 @@ class ActorFlags(IntEnum, int32):
     OVER_DESCENDABLE_BLOCK = auto()
     CROAKING = auto()
     EAT_MOB = auto()
-    JUMP_GOAL_JUMP = auto()
-    EMERGING = auto()
-    SNIFFING = auto()
-    DIGGING = auto()
+    with value(since=503):
+        JUMP_GOAL_JUMP = auto()
+        EMERGING = auto()
+        SNIFFING = auto()
+        DIGGING = auto()
     with value(since=527):
         SONIC_BOOM = auto()
     with value(since=560):
@@ -315,9 +316,10 @@ class ActorDataIDs(IntEnum, uint8):
     BUOYANCY_DATA = auto()
     GOAT_HORN_COUNT = auto()
     BASE_RUNTIME_ID = auto()
-    MOVEMENT_SOUND_DISTANCE_OFFSET = auto()
-    HEARTBEAT_INTERVAL_TICKS = auto()
-    HEARTBEAT_SOUND_EVENT = auto()
+    with value(since=503):
+        MOVEMENT_SOUND_DISTANCE_OFFSET = auto()
+        HEARTBEAT_INTERVAL_TICKS = auto()
+        HEARTBEAT_SOUND_EVENT = auto()
     with value(since=527):
         PLAYER_LAST_DEATH_POS = auto()
         PLAYER_LAST_DEATH_DIMENSION = auto()
@@ -642,7 +644,7 @@ class ActorType(IntEnum, int32):
     GOAT = 4992
     GLOW_SQUID = 9089
     AXOLOTL = 4994
-    with value(until=527):
+    with value(since=503, until=527):
         WARDEN = 387
     with value(since=527):
         WARDEN = 2947
@@ -651,7 +653,8 @@ class ActorType(IntEnum, int32):
     ALLAY = 390
     with value(until=527):
         FIREFLY = 4999
-    CHEST_BOAT_RIDEABLE = 218
+    with value(since=503):
+        CHEST_BOAT_RIDEABLE = 218
     with value(since=534):
         TRADER_LLAMA = 5021
     with value(since=560):
@@ -791,7 +794,7 @@ class ActorEvent(IntEnum, uint8):
     FINISHED_CHARGING_ITEM = 74
     LANDED_ON_GROUND = value(75, until=622)
     ACTOR_GROW_UP = 76
-    VIBRATION_DETECTED = 77
+    VIBRATION_DETECTED = value(77, since=503)
     DRINK_MILK = value(78, since=534)
     SHAKE_WETNESS_STOP = value(79, since=859)
     KINETIC_DAMAGE_DEALT = value(80, since=898)
@@ -892,7 +895,7 @@ class SyncActorPropertyPacket:
     property_data: CompoundTag
 
 
-@packet(id=182)
+@packet(id=182, since=503)
 class ChangeMobPropertyPacket:
     actor_id: ActorUniqueID
     prop_name: str
