@@ -1,5 +1,19 @@
 [
  {
+  "id": "cache_disabled_no_sub_chunk_limit",
+  "value": {
+   "pos": {
+    "x": 2,
+    "z": 3
+   },
+   "sub_chunks_count": 5,
+   "cache_enabled": false,
+   "cache_metadata": [],
+   "serialized_chunk": "\\xaa\\xbb"
+  },
+  "bytes": "0406050002aabb"
+ },
+ {
   "id": "unlimited_subchunk_request_cached",
   "value": {
    "pos": {

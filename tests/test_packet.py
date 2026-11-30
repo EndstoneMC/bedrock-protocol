@@ -68,8 +68,24 @@ def test_protocol_475_matches_the_bds_packet_factory():
 
 
 @pytest.mark.parametrize(
+    "packet_id",
+    [
+        bp.MinecraftPacketIds.PLAYER_START_ITEM_COOLDOWN,
+        bp.MinecraftPacketIds.SCRIPT_MESSAGE_PACKET,
+        bp.MinecraftPacketIds.CODE_BUILDER_SOURCE_PACKET,
+    ],
+)
+def test_protocol_475_does_not_encode_packet_ids_added_in_486(packet_id):
+    packet = bp.PacketViolationWarningPacket(violating_packet_id=packet_id)
+    with pytest.raises(bp.EncodeError, match=r"^PacketViolationWarningPacket\.violating_packet_id: unknown value$"):
+        v475.encode(packet)
+    assert v486.decode(type(packet), v486.encode(packet)) == packet
+
+
+@pytest.mark.parametrize(
     ("version", "end_id"),
     [
+        pytest.param(v475, 176, id="v475"),
         pytest.param(v486, 179, id="v486"),
         pytest.param(v503, 183, id="v503"),
         pytest.param(v527, 187, id="v527"),

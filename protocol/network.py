@@ -196,9 +196,10 @@ class MinecraftPacketIds(IntEnum, int32):
     UPDATE_SUB_CHUNK_BLOCKS = 172
     SUB_CHUNK_PACKET = 174
     SUB_CHUNK_REQUEST_PACKET = 175
-    PLAYER_START_ITEM_COOLDOWN = 176
-    SCRIPT_MESSAGE_PACKET = 177
-    CODE_BUILDER_SOURCE_PACKET = 178
+    with value(since=486):
+        PLAYER_START_ITEM_COOLDOWN = 176
+        SCRIPT_MESSAGE_PACKET = 177
+        CODE_BUILDER_SOURCE_PACKET = 178
     with value(since=503):
         TICKING_AREAS_LOAD_STATUS = 179
         DIMENSION_DATA_PACKET = 180
@@ -225,15 +226,19 @@ class MinecraftPacketIds(IntEnum, int32):
         PLAYER_CLIENT_INPUT_PERMISSIONS = 196
     with value(since=567, until=594):
         CLIENT_CHEAT_ABILITY_PACKET = 197
-    CAMERA_PRESETS = 198
-    UNLOCKED_RECIPES = 199
-    TITLE_SPECIFIC_PACKETS_START = 200
-    TITLE_SPECIFIC_PACKETS_END = 299
-    CAMERA_INSTRUCTION = 300
-    with value(until=800):
+    with value(since=575):
+        CAMERA_PRESETS = 198
+        UNLOCKED_RECIPES = 199
+    with value(since=712):
+        TITLE_SPECIFIC_PACKETS_START = 200
+        TITLE_SPECIFIC_PACKETS_END = 299
+    with value(since=575):
+        CAMERA_INSTRUCTION = 300
+    with value(since=582, until=800):
         COMPRESSED_BIOME_DEFINITION_LIST = 301
-    TRIM_DATA = 302
-    OPEN_SIGN = 303
+    with value(since=582):
+        TRIM_DATA = 302
+        OPEN_SIGN = 303
     with value(since=594):
         AGENT_ANIMATION = 304
     with value(since=618):
