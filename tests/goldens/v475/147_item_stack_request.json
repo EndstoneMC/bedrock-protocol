@@ -1,0 +1,75 @@
+[
+ {
+  "id": "legacy_screen_and_craft_actions",
+  "value": {
+   "requests": [
+    {
+     "client_request_id": {
+      "raw_id": -9
+     },
+     "actions": [
+      {
+       "__class__": "ItemStackRequestActionLabTableCombine"
+      },
+      {
+       "__class__": "ItemStackRequestActionBeaconPayment",
+       "primary_effect_id": 1,
+       "secondary_effect_id": 3
+      },
+      {
+       "__class__": "ItemStackRequestActionMineBlock",
+       "slot": 6,
+       "predicted_durability": 7,
+       "net_id_variant": 15
+      },
+      {
+       "__class__": "ItemStackRequestActionCraftRecipe",
+       "recipe_net_id": 8
+      },
+      {
+       "__class__": "ItemStackRequestActionCraftRecipeAuto",
+       "recipe_net_id": 9,
+       "num_crafts": 2
+      },
+      {
+       "__class__": "ItemStackRequestActionCraftCreative",
+       "creative_item_net_id": 5
+      },
+      {
+       "__class__": "ItemStackRequestActionCraftRecipeOptional",
+       "recipe_net_id": 10,
+       "filtered_string_index": 0
+      },
+      {
+       "__class__": "ItemStackRequestActionCraftGrindstone",
+       "recipe_net_id": -6,
+       "repair_cost": 12
+      },
+      {
+       "__class__": "ItemStackRequestActionCraftLoom",
+       "pattern_name_id": "creeper"
+      },
+      {
+       "__class__": "ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING"
+      },
+      {
+       "__class__": "ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING",
+       "craft_results": [
+        {
+         "id": 285,
+         "stack_size": 3,
+         "aux_value": 0,
+         "block_runtime_id": 0,
+         "user_data_buffer": "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00"
+        }
+       ],
+       "num_crafts": 2
+      }
+     ],
+     "strings_to_filter": ["repair"]
+    }
+   ]
+  },
+  "bytes": "01110b07080206090c0e1e0a080b09020c050d0a000000000e0b180f0763726565706572101101ba04030000000a00000000000000000000020106726570616972"
+ }
+]

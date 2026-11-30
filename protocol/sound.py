@@ -387,9 +387,10 @@ class LevelSoundEvent(IntEnum, uint32):
     NEARBY_CLOSEST = 369
     AGITATED = 370
     RECORD_OTHERSIDE = 371
-    TONGUE = 372
-    CRACK_IRON_GOLEM = 373
-    REPAIR_IRON_GOLEM = 374
+    with value(since=486):
+        TONGUE = 372
+        CRACK_IRON_GOLEM = 373
+        REPAIR_IRON_GOLEM = 374
     with value(since=503):
         LISTENING = 375
         HEARTBEAT = 376

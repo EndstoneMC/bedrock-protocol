@@ -25,22 +25,37 @@ class ItemStackRequestActionType(IntEnum, uint8):
     DESTROY = 4
     CONSUME = 5
     CREATE = 6
-    PLACE_IN_ITEM_CONTAINER_DEPRECATED = value(7, "PlaceInItemContainer_DEPRECATED", deprecated=True)
-    TAKE_FROM_ITEM_CONTAINER_DEPRECATED = value(8, "TakeFromItemContainer_DEPRECATED", deprecated=True)
-    SCREEN_LAB_TABLE_COMBINE = 9
-    SCREEN_BEACON_PAYMENT = 10
-    SCREEN_HUD_MINE_BLOCK = value(11, cpp_name="ScreenHUDMineBlock")
-    CRAFT_RECIPE = 12
-    CRAFT_RECIPE_AUTO = 13
-    CRAFT_CREATIVE = 14
-    CRAFT_RECIPE_OPTIONAL = 15
-    CRAFT_REPAIR_AND_DISENCHANT = 16
-    CRAFT_LOOM = 17
-    with value(until=2225):
+    with value(since=486):
+        PLACE_IN_ITEM_CONTAINER_DEPRECATED = value(7, "PlaceInItemContainer_DEPRECATED", deprecated=True)
+        TAKE_FROM_ITEM_CONTAINER_DEPRECATED = value(8, "TakeFromItemContainer_DEPRECATED", deprecated=True)
+        SCREEN_LAB_TABLE_COMBINE = 9
+        SCREEN_BEACON_PAYMENT = 10
+        SCREEN_HUD_MINE_BLOCK = value(11, cpp_name="ScreenHUDMineBlock")
+        CRAFT_RECIPE = 12
+        CRAFT_RECIPE_AUTO = 13
+        CRAFT_CREATIVE = 14
+        CRAFT_RECIPE_OPTIONAL = 15
+        CRAFT_REPAIR_AND_DISENCHANT = 16
+        CRAFT_LOOM = 17
+    with value(since=486, until=2225):
         CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
             18, "CraftNonImplemented_DEPRECATEDASKTYLAING", deprecated=True
         )
         CRAFT_RESULTS_DEPRECATEDASKTYLAING = value(19, "CraftResults_DEPRECATEDASKTYLAING", deprecated=True)
+    with value(until=486):
+        SCREEN_LAB_TABLE_COMBINE = 7
+        SCREEN_BEACON_PAYMENT = 8
+        SCREEN_HUD_MINE_BLOCK = value(9, cpp_name="ScreenHUDMineBlock")
+        CRAFT_RECIPE = 10
+        CRAFT_RECIPE_AUTO = 11
+        CRAFT_CREATIVE = 12
+        CRAFT_RECIPE_OPTIONAL = 13
+        CRAFT_REPAIR_AND_DISENCHANT = 14
+        CRAFT_LOOM = 15
+        CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
+            16, "CraftNonImplemented_DEPRECATEDASKTYLAING", deprecated=True
+        )
+        CRAFT_RESULTS_DEPRECATEDASKTYLAING = value(17, "CraftResults_DEPRECATEDASKTYLAING", deprecated=True)
     with value(since=2225):
         CRAFT_DISC_PRESS = 18
         CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
@@ -559,6 +574,26 @@ class ItemStackRequestData:
         | ItemStackRequestActionDestroy
         | ItemStackRequestActionConsume
         | ItemStackRequestActionCreate
+        | ItemStackRequestActionLabTableCombine
+        | ItemStackRequestActionBeaconPayment
+        | ItemStackRequestActionMineBlock
+        | ItemStackRequestActionCraftRecipe
+        | ItemStackRequestActionCraftRecipeAuto
+        | ItemStackRequestActionCraftCreative
+        | ItemStackRequestActionCraftRecipeOptional
+        | ItemStackRequestActionCraftGrindstone
+        | ItemStackRequestActionCraftLoom
+        | ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING
+        | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
+    ] = field(until=486)
+    actions: list[
+        ItemStackRequestActionTake
+        | ItemStackRequestActionPlace
+        | ItemStackRequestActionSwap
+        | ItemStackRequestActionDrop
+        | ItemStackRequestActionDestroy
+        | ItemStackRequestActionConsume
+        | ItemStackRequestActionCreate
         | ItemStackRequestActionPlaceInItemContainer
         | ItemStackRequestActionTakeFromItemContainer
         | ItemStackRequestActionLabTableCombine
@@ -572,7 +607,7 @@ class ItemStackRequestData:
         | ItemStackRequestActionCraftLoom
         | ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING
         | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
-    ] = field(until=712)
+    ] = field(since=486, until=712)
     actions: list[
         ItemStackRequestActionTake
         | ItemStackRequestActionPlace
@@ -600,14 +635,14 @@ class ItemStackRequestData:
     strings_to_filter_origin: TextProcessingEventOrigin = field(type=int32, since=589)
 
 
-@type(until=712)
+@type(since=486, until=712)
 class ItemStackRequestActionPlaceInItemContainer:
     amount: uint8
     src: ItemStackRequestSlotInfo
     dst: ItemStackRequestSlotInfo
 
 
-@type(until=712)
+@type(since=486, until=712)
 class ItemStackRequestActionTakeFromItemContainer:
     amount: uint8
     src: ItemStackRequestSlotInfo

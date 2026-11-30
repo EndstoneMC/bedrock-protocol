@@ -37,7 +37,7 @@ class LevelChunkPacket:
     pos: ChunkPos
     dimension_id: DimensionType = field(since=649)
     sub_chunks_count: uvarint32
-    client_request_sub_chunk_limit: uint16 = field(when=lambda p: p.sub_chunks_count == 4294967294)
+    client_request_sub_chunk_limit: uint16 = field(since=486, when=lambda p: p.sub_chunks_count == 4294967294)
     cache_enabled: bool
     cache_metadata: list[SubChunkMetadata] = field(when=lambda p: p.cache_enabled)
     serialized_chunk: bytes
@@ -58,7 +58,35 @@ class LevelChunkPacket:
     is_client_biome_update: bool = field(since=2225)
 
 
-@packet(id=174, until=2168)
+@packet(id=174, until=486)
+class SubChunkPacket:
+    class HeightMapDataType(IntEnum, uint8):
+        NO_DATA = 0
+        HAS_DATA = 1
+        ALL_TOO_HIGH = 2
+        ALL_TOO_LOW = 3
+
+    class SubChunkRequestResult(IntEnum, uint8):
+        UNDEFINED = 0
+        SUCCESS = 1
+        LEVEL_CHUNK_DOESNT_EXIST = 2
+        WRONG_DIMENSION = 3
+        PLAYER_DOESNT_EXIST = 4
+        INDEX_OUT_OF_BOUNDS = 5
+
+    dimension_type: DimensionType
+    sub_chunk_pos: SubChunkPos = field(cereal=False)
+    serialized_sub_chunk: bytes
+    result: SubChunkRequestResult = field(type=varint32)
+    height_map_type: HeightMapDataType
+    subchunk_height_map: array[array[int8, 16], 16] = field(
+        when=lambda p: p.height_map_type == HeightMapDataType.HAS_DATA
+    )
+    cache_enabled: bool
+    blob_id: uint64 = field(when=lambda p: p.cache_enabled)
+
+
+@packet(id=174, since=486, until=2168)
 class SubChunkPacket:
     class HeightMapDataType(IntEnum, uint8):
         NO_DATA = 0
@@ -156,7 +184,13 @@ class SubChunkPacket:
     sub_chunk_data: list[SubChunkPacketData]
 
 
-@packet(id=175, until=1001)
+@packet(id=175, until=486)
+class SubChunkRequestPacket:
+    dimension_type: DimensionType
+    sub_chunk_pos: SubChunkPos = field(cereal=False)
+
+
+@packet(id=175, since=486, until=1001)
 class SubChunkRequestPacket:
     dimension_type: DimensionType
     center_pos: SubChunkPos

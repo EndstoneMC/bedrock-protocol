@@ -63,7 +63,7 @@ class CodeStatus(IntEnum, uint8):
     SUCCEEDED = 5
 
 
-@packet(id=178)
+@packet(id=178, since=486)
 class CodeBuilderSourcePacket:
     operation: Operation
     category: Category

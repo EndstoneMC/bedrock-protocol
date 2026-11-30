@@ -216,7 +216,7 @@ class CommandOriginType(IntEnum, uint8):
     PRECOMPILED = 12
     GAME_DIRECTOR_ENTITY_SERVER = 13
     SCRIPTING = 14
-    EXECUTE_CONTEXT = 15
+    EXECUTE_CONTEXT = value(15, since=486)
 
 
 @type(until=898)
@@ -256,7 +256,7 @@ class CurrentCmdVersion(IntEnum, int32):
     TELEPORT_DIMENSION_FIXES = 15
     CLONE_UPDATE_BLOCK_AND_TIME_FIXES = 16
     CLONE_INTERSECT_FIX = 17
-    FUNCTION_EXECUTE_ORDER_AND_CHEST_SLOT_FIX = 18
+    FUNCTION_EXECUTE_ORDER_AND_CHEST_SLOT_FIX = value(18, since=486)
     with value(since=503):
         NON_TICKING_AREAS_NO_LONGER_CONSIDERED_LOADED = 19
     with value(since=527):

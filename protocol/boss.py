@@ -2,7 +2,7 @@
 
 from enum import IntEnum
 
-from protocol import field, packet, uint8, uint16, uvarint32
+from protocol import field, packet, uint8, uint16, uvarint32, value
 from protocol.actor import ActorUniqueID
 
 package = "bedrock.protocol"
@@ -19,7 +19,7 @@ class BossEventUpdateType(IntEnum, uint8):
     UPDATE_NAME = 5
     UPDATE_PROPERTIES = 6
     UPDATE_STYLE = 7
-    QUERY = 8
+    QUERY = value(8, since=486)
 
 
 class BossBarColor(IntEnum, uint8):
@@ -47,10 +47,14 @@ class BossEventPacket:
     event_type: BossEventUpdateType = field(type=uvarint32)
 
     player_id: ActorUniqueID = field(
+        until=486, when=lambda p: p.event_type in {BossEventUpdateType.PLAYER_ADDED, BossEventUpdateType.PLAYER_REMOVED}
+    )
+    player_id: ActorUniqueID = field(
+        since=486,
         when=lambda p: (
             p.event_type
             in {BossEventUpdateType.PLAYER_ADDED, BossEventUpdateType.PLAYER_REMOVED, BossEventUpdateType.QUERY}
-        )
+        ),
     )
 
     with field(when=lambda p: p.event_type in {BossEventUpdateType.ADD, BossEventUpdateType.UPDATE_NAME}):

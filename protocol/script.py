@@ -17,7 +17,7 @@ class ScriptCustomEventPacket:
     data: str
 
 
-@packet(id=177)
+@packet(id=177, since=486)
 class ScriptMessagePacket:
     message_id: str
     message_value: str

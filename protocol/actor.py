@@ -138,8 +138,9 @@ class ActorFlags(IntEnum, int32):
     PLAYING_DEAD = auto()
     IN_ASCENDABLE_BLOCK = auto()
     OVER_DESCENDABLE_BLOCK = auto()
-    CROAKING = auto()
-    EAT_MOB = auto()
+    with value(since=486):
+        CROAKING = auto()
+        EAT_MOB = auto()
     with value(since=503):
         JUMP_GOAL_JUMP = auto()
         EMERGING = auto()
@@ -648,10 +649,11 @@ class ActorType(IntEnum, int32):
         WARDEN = 387
     with value(since=527):
         WARDEN = 2947
-    FROG = 4996
-    TADPOLE = 9093
-    ALLAY = 390
-    with value(until=527):
+    with value(since=486):
+        FROG = 4996
+        TADPOLE = 9093
+        ALLAY = 390
+    with value(since=486, until=527):
         FIREFLY = 4999
     with value(since=503):
         CHEST_BOAT_RIDEABLE = 218

@@ -41,7 +41,7 @@ class ItemRegistryPacket:
     items: list[ItemData]
 
 
-@packet(id=176)
+@packet(id=176, since=486)
 class PlayerStartItemCooldownPacket:
     item_category: str
     duration_ticks: varint32

@@ -196,8 +196,8 @@ class RemoveVolumeEntityPacket:
 class AddVolumeEntityPacket:
     entity_net_id: EntityNetId
     components: CompoundTag
-    json_identifier: str
-    instance_name: str
+    json_identifier: str = field(since=486)
+    instance_name: str = field(since=486)
     with field(since=503, until=944):
         min_bounds: NetworkBlockPosition
         max_bounds: NetworkBlockPosition

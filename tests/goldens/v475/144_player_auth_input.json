@@ -1,0 +1,85 @@
+[
+ {
+  "id": "embedded_legacy_lab_and_craft_requests",
+  "value": {
+   "rot": {
+    "x": 1.0,
+    "y": 2.0
+   },
+   "pos": {
+    "x": 4.0,
+    "y": 5.0,
+    "z": 6.0
+   },
+   "move": {
+    "x": 7.0,
+    "y": 8.0
+   },
+   "y_head_rot": 3.0,
+   "input_data": "0b1000000000000000000000000000000000000",
+   "input_mode": 2,
+   "play_mode": 3,
+   "gaze_direction": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "client_tick": 200,
+   "pos_delta": {
+    "x": 11.0,
+    "y": 12.0,
+    "z": 13.0
+   },
+   "item_use_transaction": {
+    "id": 0,
+    "slots": [],
+    "transaction": {
+     "actions": [],
+     "action_type": 0,
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "face": 0,
+     "slot": 0,
+     "item": {
+      "id": 0,
+      "stack_size": 0,
+      "aux_value": 0,
+      "block_runtime_id": 0,
+      "user_data_buffer": ""
+     },
+     "from_pos": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "click_pos": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+     },
+     "target_block_id": 0
+    }
+   },
+   "item_stack_request": {
+    "client_request_id": {
+     "raw_id": -9
+    },
+    "actions": [
+     {
+      "__class__": "ItemStackRequestActionLabTableCombine"
+     },
+     {
+      "__class__": "ItemStackRequestActionCraftCreative",
+      "creative_item_net_id": 5
+     }
+    ],
+    "strings_to_filter": []
+   },
+   "player_block_actions": []
+  },
+  "bytes": "0000803f00000040000080400000a0400000c0400000e04000000041000040408080808080020203c8010000304100004041000050411102070c0500"
+ }
+]

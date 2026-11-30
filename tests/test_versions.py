@@ -27,12 +27,14 @@ def test_a_supported_number_keeps_its_own_protocol(number):
     assert ProtocolVersion.get(number).protocol == number
 
 
-@pytest.mark.parametrize(("number", "name"), [(2170, "1.26.45"), (2200, "1.26.50")], ids=["2170", "2200"])
+@pytest.mark.parametrize(
+    ("number", "name"), [(485, "1.18.0"), (2170, "1.26.45"), (2200, "1.26.50")], ids=["485", "2170", "2200"]
+)
 def test_a_number_no_release_reports_is_named_for_the_release_below_it(number, name):
     assert ProtocolVersion.get(number).name == name
 
 
-@pytest.mark.parametrize("number", [485, 2260], ids=["below-the-oldest", "above-the-newest"])
+@pytest.mark.parametrize("number", [474, 2260], ids=["below-the-oldest", "above-the-newest"])
 def test_a_number_outside_the_supported_range_has_no_version(number):
     assert ProtocolVersion.get(number) is None
 

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "unlimited_subchunk_request_cached",
+  "value": {
+   "pos": {
+    "x": -2,
+    "z": 3
+   },
+   "sub_chunks_count": 4294967295,
+   "cache_enabled": true,
+   "cache_metadata": [
+    {
+     "blob_id": 256
+    }
+   ],
+   "serialized_chunk": "\\xaa"
+  },
+  "bytes": "0306ffffffff0f0101000100000000000001aa"
+ }
+]

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "signed_subchunk_position",
+  "value": {
+   "dimension_type": 1,
+   "sub_chunk_pos": {
+    "x": -2,
+    "y": 3,
+    "z": -4
+   }
+  },
+  "bytes": "02030607"
+ }
+]

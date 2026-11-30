@@ -2,6 +2,7 @@ import pytest
 
 import bedrock_protocol as bp
 from bedrock_protocol import (
+    v475,
     v486,
     v503,
     v527,
@@ -59,6 +60,11 @@ def test_a_packet_whose_forms_differ_only_in_an_enums_members_resolves_to_one_cl
 def test_a_packet_whose_enum_changes_its_numbers_resolves_to_one_class(version):
     packet = bp.SetLastHurtByPacket
     assert version.packets[packet.ID] is packet
+
+
+def test_protocol_475_matches_the_bds_packet_factory():
+    gaps = {16, 37, 116, 126, 134, 173}
+    assert v475.packets.keys() == set(range(1, 176)) - gaps
 
 
 @pytest.mark.parametrize(
