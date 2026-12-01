@@ -23,6 +23,7 @@ final class ProtocolVersionTest {
 
   static Stream<Arguments> unlisted() {
     return Stream.of(
+        argumentSet("421 after 419's release", 421, "1.16.100"),
         argumentSet("427 after 422's release", 427, "1.16.200"),
         argumentSet("430 after 428's release", 430, "1.16.210"),
         argumentSet("439 after 431's release", 439, "1.16.220"),
@@ -35,7 +36,7 @@ final class ProtocolVersionTest {
   }
 
   static Stream<Arguments> unsupported() {
-    return Stream.of(argumentSet("below the oldest", 421), argumentSet("above the newest", 2260));
+    return Stream.of(argumentSet("below the oldest", 418), argumentSet("above the newest", 2260));
   }
 
   @Test

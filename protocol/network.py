@@ -183,7 +183,7 @@ class MinecraftPacketIds(IntEnum, int32):
         ITEM_COMPONENT_PACKET = 162
     with value(since=776):
         ITEM_REGISTRY_PACKET = 162
-    with value(until=671):
+    with value(since=422, until=671):
         FILTER_TEXT_PACKET = 163
     with value(since=428):
         CLIENT_BOUND_DEBUG_RENDERER_PACKET = 164

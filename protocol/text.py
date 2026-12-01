@@ -147,7 +147,7 @@ class RedactableString:
     redacted_string: str | None
 
 
-@packet(id=163, until=671)
+@packet(id=163, since=422, until=671)
 class FilterTextPacket:
     text: str
     from_server: bool

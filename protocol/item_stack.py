@@ -55,6 +55,12 @@ class ItemStackRequestActionType(IntEnum, uint8):
         CRAFT_RECIPE = 9
         CRAFT_RECIPE_AUTO = 10
         CRAFT_CREATIVE = 11
+    with value(until=422):
+        CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
+            12, "CraftNonImplemented_DEPRECATEDASKTYLAING", deprecated=True
+        )
+        CRAFT_RESULTS_DEPRECATEDASKTYLAING = value(13, "CraftResults_DEPRECATEDASKTYLAING", deprecated=True)
+    with value(since=422, until=428):
         CRAFT_RECIPE_OPTIONAL = 12
         CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
             13, "CraftNonImplemented_DEPRECATEDASKTYLAING", deprecated=True
@@ -165,7 +171,7 @@ class ItemStackResponseSlotInfo:
     slot: uint8
     amount: uint8
     item_stack_net_id: ItemStackNetId
-    custom_name: str = field(until=766)
+    custom_name: str = field(since=422, until=766)
     custom_name: RedactableString = field(since=766)
     durability_correction: int16 = field(type=varint32, since=428)
 
@@ -555,7 +561,7 @@ class ItemStackRequestActionCraftCreative:
     num_crafts: uint8 = field(since=712)
 
 
-@type(until=2168)
+@type(since=422, until=2168)
 class ItemStackRequestActionCraftRecipeOptional:
     recipe_net_id: RecipeNetId
     filtered_string_index: int32
@@ -602,10 +608,26 @@ class ItemStackRequestData:
         | ItemStackRequestActionCraftRecipe
         | ItemStackRequestActionCraftRecipeAuto
         | ItemStackRequestActionCraftCreative
+        | ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING
+        | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
+    ] = field(until=422)
+    actions: list[
+        ItemStackRequestActionTake
+        | ItemStackRequestActionPlace
+        | ItemStackRequestActionSwap
+        | ItemStackRequestActionDrop
+        | ItemStackRequestActionDestroy
+        | ItemStackRequestActionConsume
+        | ItemStackRequestActionCreate
+        | ItemStackRequestActionLabTableCombine
+        | ItemStackRequestActionBeaconPayment
+        | ItemStackRequestActionCraftRecipe
+        | ItemStackRequestActionCraftRecipeAuto
+        | ItemStackRequestActionCraftCreative
         | ItemStackRequestActionCraftRecipeOptional
         | ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING
         | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
-    ] = field(until=428)
+    ] = field(since=422, until=428)
     actions: list[
         ItemStackRequestActionTake
         | ItemStackRequestActionPlace
@@ -688,7 +710,7 @@ class ItemStackRequestData:
         | ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING
         | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
     ] = field(since=712)
-    strings_to_filter: list[str]
+    strings_to_filter: list[str] = field(since=422)
     strings_to_filter_origin: LegacyTextProcessingEventOrigin = field(type=int32, since=554, until=589)
     strings_to_filter_origin: TextProcessingEventOrigin = field(type=int32, since=589)
 
