@@ -1003,7 +1003,7 @@ auto readCompoundTag(BinaryReader &stream) -> std::expected<CompoundTag, Errc>
     if (!named) {
         return std::unexpected(named.error());
     }
-    auto *compound = named->second.get_if<CompoundTag>();
+    auto *compound = named->second.template get_if<CompoundTag>();
     if (compound == nullptr) {
         return std::unexpected(Errc::unknown_value);
     }
