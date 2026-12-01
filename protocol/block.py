@@ -188,13 +188,13 @@ class LabTablePacket:
     reaction: LabTableReactionType
 
 
-@packet(id=167, until=2259)
+@packet(id=167, since=440, until=2259)
 class RemoveVolumeEntityPacket:
     entity_net_id: EntityNetId
     dimension_type: DimensionType = field(since=503)
 
 
-@packet(id=166, until=2259)
+@packet(id=166, since=440, until=2259)
 class AddVolumeEntityPacket:
     entity_net_id: EntityNetId
     components: CompoundTag

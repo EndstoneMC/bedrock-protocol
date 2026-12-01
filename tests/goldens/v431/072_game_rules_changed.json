@@ -1,0 +1,20 @@
+[
+ {
+  "id": "bool_and_int_rules",
+  "value": {
+   "rule_data": {
+    "rules": [
+     {
+      "name": "showcoordinates",
+      "value": true
+     },
+     {
+      "name": "maxcommandchainlength",
+      "value": 65535
+     }
+    ]
+   }
+  },
+  "bytes": "020f73686f77636f6f7264696e617465730101156d6178636f6d6d616e64636861696e6c656e67746802feff07"
+ }
+]

@@ -186,9 +186,10 @@ class MinecraftPacketIds(IntEnum, int32):
     with value(until=671):
         FILTER_TEXT_PACKET = 163
     CLIENT_BOUND_DEBUG_RENDERER_PACKET = 164
-    SYNC_ACTOR_PROPERTY = 165
-    ADD_VOLUME_ENTITY_PACKET = 166
-    REMOVE_VOLUME_ENTITY_PACKET = 167
+    with value(since=440):
+        SYNC_ACTOR_PROPERTY = 165
+        ADD_VOLUME_ENTITY_PACKET = 166
+        REMOVE_VOLUME_ENTITY_PACKET = 167
     with value(since=448):
         SIMULATION_TYPE_PACKET = 168
         NPC_DIALOGUE_PACKET = 169

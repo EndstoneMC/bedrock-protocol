@@ -135,7 +135,8 @@ class ActorFlags(IntEnum, int32):
     CELEBRATING_SPECIAL = auto()
     OUT_OF_CONTROL = auto()
     RAM_ATTACK = auto()
-    PLAYING_DEAD = auto()
+    with value(since=440):
+        PLAYING_DEAD = auto()
     with value(since=448):
         IN_ASCENDABLE_BLOCK = auto()
         OVER_DESCENDABLE_BLOCK = auto()
@@ -312,12 +313,18 @@ class ActorDataIDs(IntEnum, uint8):
     NEARBY_CURED_DISCOUNT_TIME_STAMP = 117
     HITBOX = 118
     IS_BUOYANT = 119
-    with value(until=557):
+    with value(until=440):
+        FREEZING_EFFECT_STRENGTH = 120
+        BUOYANCY_DATA = 121
+        GOAT_HORN_COUNT = 122
+        BASE_RUNTIME_ID = 123
+    with value(since=440, until=557):
         UPDATE_PROPERTIES = 120
-    FREEZING_EFFECT_STRENGTH = auto()
-    BUOYANCY_DATA = auto()
-    GOAT_HORN_COUNT = auto()
-    BASE_RUNTIME_ID = auto()
+    with value(since=440):
+        FREEZING_EFFECT_STRENGTH = auto()
+        BUOYANCY_DATA = auto()
+        GOAT_HORN_COUNT = auto()
+        BASE_RUNTIME_ID = auto()
     with value(since=503):
         MOVEMENT_SOUND_DISTANCE_OFFSET = auto()
         HEARTBEAT_INTERVAL_TICKS = auto()
@@ -645,7 +652,8 @@ class ActorType(IntEnum, int32):
     PIGLIN_BRUTE = 383
     GOAT = 4992
     GLOW_SQUID = 9089
-    AXOLOTL = 4994
+    with value(since=440):
+        AXOLOTL = 4994
     with value(since=503, until=527):
         WARDEN = 387
     with value(since=527):
@@ -893,7 +901,7 @@ class AvailableActorIdentifiersPacket:
     identifier_list: CompoundTag
 
 
-@packet(id=165)
+@packet(id=165, since=440)
 class SyncActorPropertyPacket:
     property_data: CompoundTag
 

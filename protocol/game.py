@@ -38,7 +38,7 @@ class StartGamePacket:
     items: list[StartGameItemEntry] = field(until=776)
     multiplayer_correlation_id: str
     enable_item_stack_net_manager: bool
-    server_version: str
+    server_version: str = field(since=440)
     player_property_data: CompoundTag = field(since=527)
     server_block_type_registry_checksum: uint64 = field(since=475)
     world_template_id: uuid.UUID = field(since=527)

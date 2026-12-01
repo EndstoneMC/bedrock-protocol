@@ -185,7 +185,8 @@ class LegacyTelemetryEventPacket:
         HONEY_HARVESTED = 22
         TARGET_BLOCK_HIT = 23
         PIGLIN_BARTER = 24
-        PLAYER_WAXED_OR_UNWAXED_COPPER = 25
+        with value(since=440):
+            PLAYER_WAXED_OR_UNWAXED_COPPER = 25
         with value(since=465):
             CODE_BUILDER_RUNTIME_ACTION = 26
         with value(since=471):
@@ -323,6 +324,7 @@ class LegacyTelemetryEventPacket:
         item_id: varint32
         was_targeting_bartering_player: bool
 
+    @type(since=440)
     class PlayerWaxedOrUnwaxedCopper:
         block_id: varint32
 
@@ -377,7 +379,7 @@ class LegacyTelemetryEventPacket:
     target_block_hit: TargetBlockHit = field(until=898, when=lambda p: p.type == Type.TARGET_BLOCK_HIT)
     piglin_barter: PiglinBarter = field(until=898, when=lambda p: p.type == Type.PIGLIN_BARTER)
     player_waxed_or_unwaxed_copper: PlayerWaxedOrUnwaxedCopper = field(
-        until=898, when=lambda p: p.type == Type.PLAYER_WAXED_OR_UNWAXED_COPPER
+        since=440, until=898, when=lambda p: p.type == Type.PLAYER_WAXED_OR_UNWAXED_COPPER
     )
     code_builder_runtime_action: CodeBuilderRuntimeAction = field(
         since=465, until=898, when=lambda p: p.type == Type.CODE_BUILDER_RUNTIME_ACTION

@@ -386,5 +386,5 @@ class GameRule:
 @type(cereal=False, until=2168)
 class GameRule:
     name: str
-    can_be_modified_by_player: bool
+    can_be_modified_by_player: bool = field(since=440)
     value: None | bool | varint32 | float

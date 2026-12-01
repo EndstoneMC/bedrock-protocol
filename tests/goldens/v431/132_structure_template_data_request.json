@@ -1,0 +1,40 @@
+[
+ {
+  "id": "structure_at_negative_y",
+  "value": {
+   "structure_name": "mystructure",
+   "structure_block_pos": {
+    "x": 1,
+    "y": 4294967294,
+    "z": 3
+   },
+   "structure_settings": {
+    "palette_name": "default",
+    "ignore_entities": true,
+    "ignore_blocks": false,
+    "structure_size": {
+     "x": 5,
+     "y": 6,
+     "z": 7
+    },
+    "structure_offset": {
+     "x": -1,
+     "y": 0,
+     "z": 1
+    },
+    "last_touched_by_player": 300,
+    "rotation": 1,
+    "mirror": 2,
+    "integrity_value": 1.0,
+    "integrity_seed": 3735928576,
+    "pivot": {
+     "x": 0.5,
+     "y": 1.5,
+     "z": 2.5
+    }
+   },
+   "request_operation": 3
+  },
+  "bytes": "0b6d7973747275637475726502feffffff0f060764656661756c7401000a060e010002d80401020000803f00bfadde0000003f0000c03f0000204003"
+ }
+]

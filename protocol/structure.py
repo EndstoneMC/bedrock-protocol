@@ -42,6 +42,7 @@ class Mirror(IntEnum, uint8):
     XZ = value(3, cpp_name="XZ")
 
 
+@type(since=440)
 class AnimationMode(IntEnum, uint8):
     NONE = 0
     LAYERS = 1
@@ -62,8 +63,9 @@ class StructureSettings:
     last_touched_by_player: ActorUniqueID
     rotation: Rotation
     mirror: Mirror
-    animation_mode: AnimationMode
-    animation_seconds: float
+    with field(since=440):
+        animation_mode: AnimationMode
+        animation_seconds: float
     integrity_value: float
     integrity_seed: RandomSeed
     pivot: Vec3
