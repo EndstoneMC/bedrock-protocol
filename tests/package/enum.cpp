@@ -178,6 +178,8 @@ static_assert(bp::enum_integer_<422>(bp::ActorDataIDs::Hitbox) == 117);
 static_assert(bp::enum_integer_<422>(bp::ActorDataIDs::BuoyancyData) == 119);
 static_assert(!bp::enum_integer_<422>(bp::ActorDataIDs::FreezingEffectStrength));
 static_assert(!bp::enum_integer_<422>(bp::MinecraftPacketIds::ClientBoundDebugRendererPacket));
+static_assert(bp::enum_integer_<408>(bp::CurrentCmdVersion::Latest) == 12);
+static_assert(!bp::enum_integer_<408>(bp::MinecraftPacketIds::MotionPredictionHints));
 static_assert(!bp::enum_integer_<419>(bp::ItemStackRequestActionType::CraftRecipeOptional));
 static_assert(!bp::enum_integer_<419>(bp::ActorType::Goat));
 static_assert(bp::enum_integer_<422>(bp::ActorType::Goat) == 4992);

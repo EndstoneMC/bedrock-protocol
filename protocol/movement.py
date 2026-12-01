@@ -2,7 +2,7 @@
 
 from enum import IntEnum
 
-from protocol import array, bitset, field, int8, int32, packet, type, uint8, uint16, uvarint64, value
+from protocol import array, bitset, field, int8, int32, packet, type, uint8, uint16, uvarint64, value, varint32
 from protocol.actor import ActorFlags, ActorRuntimeID, ActorUniqueID, PlayerInputTick
 from protocol.common import Vec2, Vec3
 
@@ -25,7 +25,19 @@ class MovePlayerTeleportData:
     source_entity_type: int32
 
 
-@type(until=2168)
+@type(until=419)
+class MoveActorDeltaData:
+    runtime_id: ActorRuntimeID
+    header: uint16
+    delta_x: varint32 = field(when=lambda d: d.header & 1 != 0)
+    delta_y: varint32 = field(when=lambda d: d.header & 2 != 0)
+    delta_z: varint32 = field(when=lambda d: d.header & 4 != 0)
+    rot_x: int8 = field(when=lambda d: d.header & 8 != 0)
+    rot_y: int8 = field(when=lambda d: d.header & 16 != 0)
+    rot_y_head: int8 = field(when=lambda d: d.header & 32 != 0)
+
+
+@type(since=419, until=2168)
 class MoveActorDeltaData:
     runtime_id: ActorRuntimeID
     header: uint16
@@ -67,7 +79,7 @@ class MovePlayerPacket:
         cause: int32
         source_entity_type: int32
 
-    tick: PlayerInputTick
+    tick: PlayerInputTick = field(since=419)
 
 
 @packet(id=19, since=2168)
@@ -81,6 +93,13 @@ class MovePlayerPacket:
     riding_id: ActorRuntimeID
     teleport_data: MovePlayerTeleportData | None
     tick: PlayerInputTick
+
+
+@packet(id=37, until=419)
+class ActorFallPacket:
+    runtime_id: ActorRuntimeID
+    fall_distance: float
+    in_void: bool
 
 
 @packet(id=111)
@@ -109,7 +128,7 @@ class SetActorMotionPacket:
     tick: PlayerInputTick = field(since=662)
 
 
-@packet(id=157)
+@packet(id=157, since=419)
 class MotionPredictionHintsPacket:
     runtime_id: ActorRuntimeID
     motion: Vec3
@@ -146,7 +165,7 @@ class RewindType(IntEnum, uint8):
     VEHICLE = 1
 
 
-@packet(id=161, until=671)
+@packet(id=161, since=419, until=671)
 class CorrectPlayerMovePredictionPacket:
     pos: Vec3
     pos_delta: Vec3

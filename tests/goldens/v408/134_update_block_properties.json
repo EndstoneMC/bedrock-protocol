@@ -1,0 +1,9 @@
+[
+ {
+  "id": "stone_friction_property",
+  "value": {
+   "properties": "{\"minecraft:stone\":{\"minecraft:friction\":{value:0.6f}}}"
+  },
+  "bytes": "0a000a0f6d696e6563726166743a73746f6e650a126d696e6563726166743a6672696374696f6e050576616c75659a99193f000000"
+ }
+]

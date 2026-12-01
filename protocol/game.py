@@ -8,7 +8,7 @@ from protocol.actor import ActorRuntimeID, ActorUniqueID, PlayerInputTick
 from protocol.block import BlockEntry, ServerBlockProperty
 from protocol.common import Vec2, Vec3
 from protocol.level import Difficulty, GameRulesChangedPacketData, GameType, LevelSettings
-from protocol.nbt import CompoundTag
+from protocol.nbt import CompoundTag, ListTag
 from protocol.network import NetworkPermissions
 from protocol.player import SyncedPlayerMovementSettings
 from protocol.presence import ServerConfigurationJoinInfo
@@ -34,7 +34,8 @@ class StartGamePacket:
     movement_settings: SyncedPlayerMovementSettings
     level_current_time: uint64
     enchantment_seed: varint32
-    block_properties: list[BlockEntry]
+    block_palette: ListTag = field(until=419)
+    block_properties: list[BlockEntry] = field(since=419)
     items: list[StartGameItemEntry] = field(until=776)
     multiplayer_correlation_id: str
     enable_item_stack_net_manager: bool
@@ -163,4 +164,4 @@ class SimpleEventPacket:
 class StartGameItemEntry:
     name: str
     id: int16
-    is_component_based: bool
+    is_component_based: bool = field(since=419)

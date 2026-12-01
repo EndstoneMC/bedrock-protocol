@@ -102,7 +102,7 @@ class CameraShakeAction(IntEnum, uint8):
     STOP = 1
 
 
-@packet(id=159)
+@packet(id=159, since=419)
 class CameraShakePacket:
     intensity: float
     seconds: float

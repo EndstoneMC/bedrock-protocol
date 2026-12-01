@@ -1,0 +1,202 @@
+[
+ {
+  "id": "authoritative_movement_with_legacy_item_table",
+  "value": {
+   "entity_id": 1,
+   "runtime_id": 2,
+   "entity_game_type": 1,
+   "pos": {
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "rot": {
+    "x": 4.0,
+    "y": 5.0
+   },
+   "settings": {
+    "seed": -123456789,
+    "spawn_settings": {
+     "type": 0,
+     "user_defined_biome_name": "minecraft:plains",
+     "dimension": 1
+    },
+    "generator": 2,
+    "game_type": 1,
+    "game_difficulty": 2,
+    "default_spawn": {
+     "x": 1,
+     "y": 64,
+     "z": 2
+    },
+    "achievements_disabled": true,
+    "time": 1000,
+    "education_edition_offer": 1,
+    "education_features_enabled": false,
+    "education_product_id": "edu",
+    "rain_level": 0.5,
+    "lightning_level": 0.25,
+    "confirmed_platform_locked_content": true,
+    "multiplayer_game_intent": true,
+    "lan_broadcast_intent": true,
+    "xbl_broadcast_intent": 2,
+    "platform_broadcast_intent": 3,
+    "commands_enabled": true,
+    "texture_packs_required": true,
+    "game_rules": [
+     {
+      "name": "commandblockoutput",
+      "value": true
+     },
+     {
+      "name": "dodaylightcycle",
+      "value": true
+     },
+     {
+      "name": "doentitydrops",
+      "value": true
+     },
+     {
+      "name": "dofiretick",
+      "value": true
+     },
+     {
+      "name": "domobloot",
+      "value": true
+     },
+     {
+      "name": "domobspawning",
+      "value": true
+     },
+     {
+      "name": "dotiledrops",
+      "value": true
+     },
+     {
+      "name": "doweathercycle",
+      "value": true
+     },
+     {
+      "name": "drowningdamage",
+      "value": true
+     },
+     {
+      "name": "falldamage",
+      "value": true
+     },
+     {
+      "name": "firedamage",
+      "value": true
+     },
+     {
+      "name": "keepinventory",
+      "value": false
+     },
+     {
+      "name": "mobgriefing",
+      "value": true
+     },
+     {
+      "name": "pvp",
+      "value": true
+     },
+     {
+      "name": "showcoordinates",
+      "value": false
+     },
+     {
+      "name": "naturalregeneration",
+      "value": true
+     },
+     {
+      "name": "tntexplodes",
+      "value": true
+     },
+     {
+      "name": "sendcommandfeedback",
+      "value": true
+     },
+     {
+      "name": "experimentalgameplay",
+      "value": false
+     },
+     {
+      "name": "maxcommandchainlength",
+      "value": 131070
+     },
+     {
+      "name": "doinsomnia",
+      "value": true
+     },
+     {
+      "name": "commandblocksenabled",
+      "value": true
+     },
+     {
+      "name": "randomtickspeed",
+      "value": 1
+     },
+     {
+      "name": "doimmediaterespawn",
+      "value": false
+     },
+     {
+      "name": "showdeathmessages",
+      "value": true
+     },
+     {
+      "name": "functioncommandlimit",
+      "value": 10000
+     },
+     {
+      "name": "spawnradius",
+      "value": 10
+     },
+     {
+      "name": "showtags",
+      "value": true
+     }
+    ],
+    "bonus_chest_enabled": true,
+    "start_with_map_enabled": true,
+    "default_permissions": 1,
+    "server_chunk_tick_range": 4,
+    "has_locked_behavior_pack": true,
+    "has_locked_resource_pack": true,
+    "is_from_locked_template": true,
+    "use_msa_gamertags_only": true,
+    "is_from_world_template": true,
+    "is_world_template_option_locked": true,
+    "spawn_v1_villagers": true,
+    "base_game_version": "1.16.0",
+    "limited_world_width": 16,
+    "limited_world_depth": 32,
+    "nether_type": true,
+    "override_force_experimental_gameplay_flag": false
+   },
+   "level_id": "lvl",
+   "level_name": "world",
+   "template_content_identity": "11111111-2222-3333-4444-555555555555",
+   "is_trial": true,
+   "movement_settings": {
+    "authority_mode": true
+   },
+   "level_current_time": 100,
+   "enchantment_seed": 12345,
+   "block_palette": "[]",
+   "items": [
+    {
+     "name": "minecraft:stick",
+     "id": 325
+    },
+    {
+     "name": "minecraft:apple",
+     "id": 257
+    }
+   ],
+   "multiplayer_correlation_id": "corr-1",
+   "enable_item_stack_net_manager": true
+  },
+  "bytes": "0202020000803f0000004000004040000080400000a040a9b4de750000106d696e6563726166743a706c61696e730204020402400401d00f0200036564750000003f0000803e010101040601011c12636f6d6d616e64626c6f636b6f757470757401010f646f6461796c696768746379636c6501010d646f656e7469747964726f707301010a646f666972657469636b010109646f6d6f626c6f6f7401010d646f6d6f62737061776e696e6701010b646f74696c6564726f707301010e646f776561746865726379636c6501010e64726f776e696e6764616d61676501010a66616c6c64616d61676501010a6669726564616d61676501010d6b656570696e76656e746f727901000b6d6f626772696566696e6701010370767001010f73686f77636f6f7264696e617465730100136e61747572616c726567656e65726174696f6e01010b746e746578706c6f64657301011373656e64636f6d6d616e64666565646261636b0101146578706572696d656e74616c67616d65706c61790100156d6178636f6d6d616e64636861696e6c656e67746802fcff0f0a646f696e736f6d6e6961010114636f6d6d616e64626c6f636b73656e61626c656401010f72616e646f6d7469636b7370656564020212646f696d6d6564696174657265737061776e01001173686f7764656174686d6573736167657301011466756e6374696f6e636f6d6d616e646c696d697402a09c010b737061776e72616469757302140873686f77746167730101010102040000000101010101010106312e31362e3010000000200000000100036c766c05776f726c642431313131313131312d323232322d333333332d343434342d35353535353535353535353501016400000000000000f2c00109000000020f6d696e6563726166743a737469636b45010f6d696e6563726166743a6170706c65010106636f72722d3101"
+ }
+]

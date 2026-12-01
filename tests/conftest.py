@@ -845,10 +845,9 @@ class BitsetSchema(BasicSchema):
                 return
 
 
-class CompoundTagSchema(BasicSchema):
-    """A compound as Bedrock writes it: an optional header, then type, name and payload per entry, then 0."""
+class NbtTagSchema(BasicSchema):
+    """A list or compound payload with the root type and name when present."""
 
-    bound_type = nbt.CompoundTag
     CLASSES: ClassVar = {
         1: nbt.ByteTag,
         2: nbt.ShortTag,
@@ -864,7 +863,9 @@ class CompoundTagSchema(BasicSchema):
     }
     IDS: ClassVar = {cls: number for number, cls in CLASSES.items()}
 
-    def __init__(self, header):
+    def __init__(self, root_type, header):
+        self.root_type = root_type
+        self.bound_type = self.CLASSES[root_type]
         self.header = header
         self.uint8 = IntegerSchema("uint8")
         self.int16 = IntegerSchema("int16")
@@ -948,14 +949,14 @@ class CompoundTagSchema(BasicSchema):
         if self.header:
             self.uint8.load(reader, context)
             self.string.load(reader, context)
-        return self.load_entries(reader, context)
+        return self.load_payload(self.root_type, reader, context)
 
     @override
     def do_save(self, value, writer, context, traits):
         if self.header:
-            self.uint8.save(10, writer, context)
+            self.uint8.save(self.root_type, writer, context)
             self.string.save("", writer, context)
-        self.save_entries(value, writer, context)
+        self.save_payload(value, writer, context)
 
 
 class MemberDescriptor:
@@ -1492,8 +1493,8 @@ class BitsetCase(CaseSchema):
         return case
 
 
-class CompoundTagCase(CaseSchema):
-    """A compound as its compact SNBT string."""
+class NbtTagCase(CaseSchema):
+    """A list or compound as its compact SNBT string."""
 
     @override
     def to_case(self, bedrock):
@@ -1501,13 +1502,13 @@ class CompoundTagCase(CaseSchema):
         if self.inner.header:
             next(tokens)
             next(tokens)
-        return nbtlib.serialize_tag(CaseForm.nbt_tag(10, tokens), compact=True)
+        return nbtlib.serialize_tag(CaseForm.nbt_tag(self.inner.root_type, tokens), compact=True)
 
     @override
     def to_bedrock(self, case):
         if not isinstance(case, str):
             return case
-        tokens = [10, ""] if self.inner.header else []
+        tokens = [self.inner.root_type, ""] if self.inner.header else []
         CaseForm.nbt_tokens(nbtlib.parse_nbt(case), tokens)
         return CaseForm.stream(tokens)
 
@@ -1698,12 +1699,14 @@ class ReflectionCtx:
                 return IntegerSchema(alias.primitive.name, encoded)
             case BuiltinRef(builtin=builtin) if builtin.name == "UUID":
                 return UUIDSchema()
+            case BuiltinRef(builtin=builtin) if builtin.name == "ListTag":
+                return NbtTagCase(NbtTagSchema(9, True))
             case BuiltinRef(builtin=builtin) if builtin.name in (
                 "CompoundTag",
                 "CompoundTagData",
                 "LittleEndianCompoundTag",
             ):
-                return CompoundTagCase(CompoundTagSchema(builtin.name != "CompoundTagData"))
+                return NbtTagCase(NbtTagSchema(10, builtin.name != "CompoundTagData"))
             case BuiltinRef(builtin=builtin) if builtin.name == "DynamicValue":
                 return DynamicValueSchema()
             case EnumRef(enum=enum, encoded=encoded) if enum.name in CaseForm.PLAIN_ENUMS:

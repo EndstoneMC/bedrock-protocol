@@ -193,7 +193,14 @@ class ItemStackResponseContainerInfo:
     slots: list[ItemStackResponseSlotInfo]
 
 
-@type(until=2168)
+@type(until=419)
+class ItemStackResponseInfo:
+    success: bool
+    client_request_id: ItemStackRequestId
+    containers: list[ItemStackResponseContainerInfo] = field(when=lambda r: r.success)
+
+
+@type(since=419, until=2168)
 class ItemStackResponseInfo:
     result: ItemStackNetResult
     client_request_id: ItemStackRequestId

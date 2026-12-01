@@ -117,7 +117,7 @@ class AnimatedImageData:
     image_bytes: bytes
     type: AnimatedTextureType = field(type=uint32)
     frames: float
-    animation_expression: AnimationExpression = field(type=uint32)
+    animation_expression: AnimationExpression = field(type=uint32, since=419)
 
 
 @type(since=2168)

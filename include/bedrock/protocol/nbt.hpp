@@ -1050,6 +1050,27 @@ struct Serializer<CompoundTag, V> {
     }
 };
 
+template <int V>
+struct Serializer<ListTag, V> {
+    static auto serialize(BinaryWriter &stream, const ListTag &value) -> std::expected<void, Errc>
+    {
+        return detail::writeNamedTag<detail::NbtEncoding::Network>(stream, {}, Tag{value});
+    }
+
+    static auto deserialize(BinaryReader &stream) -> std::expected<ListTag, Errc>
+    {
+        auto named = nbt::readNamedTag(stream);
+        if (!named) {
+            return std::unexpected(named.error());
+        }
+        auto *list = named->second.get_if<ListTag>();
+        if (list == nullptr) {
+            return std::unexpected(Errc::unknown_value);
+        }
+        return std::move(*list);
+    }
+};
+
 class CompoundTagData : public CompoundTag {
 public:
     using CompoundTag::CompoundTag;

@@ -29,6 +29,10 @@ public final class ListTag extends AbstractList<Tag> implements CollectionTag {
     return new ListTag((byte) id, elements);
   }
 
+  public static @NotNull ListTag getDefaultInstance() {
+    return new ListTag();
+  }
+
   private final List<Tag> list = new ArrayList<>();
   private byte elementType;
 

@@ -56,7 +56,7 @@ class AttributeData:
 class UpdateAttributesPacket:
     runtime_id: ActorRuntimeID
     attribute_data: list[AttributeData]
-    tick: PlayerInputTick
+    tick: PlayerInputTick = field(since=419)
 
 
 class BoolAttributeOperation(IntEnum, int32):

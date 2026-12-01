@@ -2,6 +2,7 @@ import pytest
 
 import bedrock_protocol as bp
 from bedrock_protocol import (
+    v408,
     v419,
     v422,
     v428,
@@ -70,9 +71,29 @@ def test_a_packet_whose_enum_changes_its_numbers_resolves_to_one_class(version):
     assert version.packets[packet.ID] is packet
 
 
+def test_protocol_408_matches_the_bds_factory():
+    gaps = {16, 116, 126}
+    assert v408.packets.keys() == set(range(1, 157)) - gaps
+
+
 def test_protocol_419_matches_the_bds_factory():
     gaps = {16, 37, 116, 126, 134}
     assert v419.packets.keys() == set(range(1, 163)) - gaps
+
+
+@pytest.mark.parametrize(
+    ("packet_id", "body"),
+    [
+        (37, "00044a106d616c666f726d6564207061636b6574"),
+        (134, "00048c02106d616c666f726d6564207061636b6574"),
+    ],
+)
+def test_packet_violation_warning_keeps_retired_packet_ids(packet_id, body):
+    raw = bytes.fromhex(body)
+    warning = v419.decode(v419.packets[156], raw)
+    assert int(warning.violating_packet_id) == packet_id
+    assert v419.encode(warning) == raw
+    assert packet_id not in v419.packets
 
 
 def test_protocol_422_matches_the_bds_factory():
@@ -180,6 +201,7 @@ def test_protocol_475_does_not_encode_packet_ids_added_in_486(packet_id):
 @pytest.mark.parametrize(
     ("version", "end_id"),
     [
+        pytest.param(v408, 157, id="v408"),
         pytest.param(v419, 163, id="v419"),
         pytest.param(v422, 164, id="v422"),
         pytest.param(v428, 165, id="v428"),

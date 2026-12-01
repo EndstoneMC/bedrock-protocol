@@ -127,8 +127,9 @@ class LevelSettings:
     commands_enabled: bool
     texture_packs_required: bool
     game_rules: list[GameRule] = field(cereal=False)
-    experiments: list[ExperimentToggle] = field(prefix=uint32)
-    experiments_ever_toggled: bool
+    with field(since=419):
+        experiments: list[ExperimentToggle] = field(prefix=uint32)
+        experiments_ever_toggled: bool
     bonus_chest_enabled: bool
     start_with_map_enabled: bool
     default_permissions: PlayerPermissionLevel = field(type=varint32)

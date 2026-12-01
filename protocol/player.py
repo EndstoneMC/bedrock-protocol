@@ -191,7 +191,7 @@ class PlayerToggleArmorVisibilityRequestPacket:
     hide_armor: bool
 
 
-@packet(id=160)
+@packet(id=160, since=419)
 class PlayerFogPacket:
     fog_stack: list[str]
 
@@ -387,7 +387,8 @@ class DeathInfoPacket:
 
 
 class SyncedPlayerMovementSettings:
-    authority_mode: ServerAuthMovementMode = field(type=varint32, until=818)
+    authority_mode: bool = field(until=419)
+    authority_mode: ServerAuthMovementMode = field(type=varint32, since=419, until=818)
     with field(since=428):
         rewind_history_size: varint32
         server_auth_block_breaking: bool

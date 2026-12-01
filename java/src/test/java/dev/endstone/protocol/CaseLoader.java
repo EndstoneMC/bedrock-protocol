@@ -603,6 +603,12 @@ final class CaseLoader {
       }
       return set;
     }
+    if (cls == ListTag.class) {
+      if (!(Snbt.parse(text(json, path)) instanceof ListTag tag)) {
+        throw fail(path, "expected a list tag");
+      }
+      return tag;
+    }
     if (cls == CompoundTag.class) {
       return compound(json, path);
     }

@@ -144,7 +144,8 @@ class ItemInstance:
         legacy_tag: LittleEndianCompoundTag = field(when=lambda i: i.nbt_size != -1 and i.nbt_size != 0)
         can_place_on: list[str] = field(prefix=varint32)
         can_destroy: list[str] = field(prefix=varint32)
-        blocking_ticks: varint64 = field(when=lambda i: i.id == 355)
+        blocking_ticks: varint64 = field(until=419, when=lambda i: i.id == 513)
+        blocking_ticks: varint64 = field(since=419, when=lambda i: i.id == 355)
 
 
 class NetworkItemStackDescriptor:
@@ -282,6 +283,6 @@ class BookEditAction(IntEnum, uint8):
     FINALIZE = 4
 
 
-@packet(id=162, until=776)
+@packet(id=162, since=419, until=776)
 class ItemComponentPacket:
     items: list[ItemComponentEntry]

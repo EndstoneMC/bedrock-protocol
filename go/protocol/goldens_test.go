@@ -141,6 +141,10 @@ func caseUUID(value uuid.UUID) any {
 	return value.String()
 }
 
+func caseListTag(value nbt.ListTag) any {
+	return snbt(value)
+}
+
 func caseCompoundTag(value nbt.CompoundTag) any {
 	return snbt(value)
 }

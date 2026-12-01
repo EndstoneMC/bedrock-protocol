@@ -237,8 +237,9 @@ class PlayerAuthInputPacket:
     new_interaction_model: NewInteractionModel = field(type=uvarint32, since=527)
     gaze_direction: Vec3 = field(when=lambda p: p.play_mode == ClientPlayMode.REALITY_DEPRECATED, until=748)
     interact_rotation: Vec2 = field(since=748)
-    client_tick: PlayerInputTick
-    pos_delta: Vec3
+    with field(since=419):
+        client_tick: PlayerInputTick
+        pos_delta: Vec3
     item_use_transaction: PackedItemUseLegacyInventoryTransaction = field(
         since=428, when=lambda p: p.input_data.test(InputData.PERFORM_ITEM_INTERACTION)
     )

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "slot_in_container",
+  "value": {
+   "responses": [
+    {
+     "success": true,
+     "client_request_id": {
+      "raw_id": -1
+     },
+     "containers": [
+      {
+       "open_container_net_id": 7,
+       "slots": [
+        {
+         "requested_slot": 3,
+         "slot": 3,
+         "amount": 64,
+         "item_stack_net_id": {
+          "raw_id": 9
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bytes": "01010101070103034012"
+ },
+ {
+  "id": "error_without_containers",
+  "value": {
+   "responses": [
+    {
+     "success": false,
+     "client_request_id": {
+      "raw_id": -1
+     },
+     "containers": []
+    }
+   ]
+  },
+  "bytes": "010001"
+ }
+]

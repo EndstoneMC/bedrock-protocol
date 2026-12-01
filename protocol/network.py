@@ -51,6 +51,11 @@ class MinecraftPacketIds(IntEnum, int32):
     BLOCK_PICK_REQUEST = 34
     ACTOR_PICK_REQUEST = 35
     PLAYER_ACTION = 36
+    with value(until=419):
+        ACTOR_FALL = 37
+    # PacketViolationWarningPacket can still report retired packet IDs.
+    with value(since=419):
+        ACTOR_FALL = value(37, deprecated=True)
     HURT_ARMOR = 38
     SET_ACTOR_DATA = 39
     SET_ACTOR_MOTION = 40
@@ -152,6 +157,10 @@ class MinecraftPacketIds(IntEnum, int32):
     MAP_CREATE_LOCKED_COPY = 131
     STRUCTURE_TEMPLATE_DATA_EXPORT_REQUEST = 132
     STRUCTURE_TEMPLATE_DATA_EXPORT_RESPONSE = 133
+    with value(until=419):
+        UPDATE_BLOCK_PROPERTIES = 134
+    with value(since=419):
+        UPDATE_BLOCK_PROPERTIES = value(134, deprecated=True)
     CLIENT_CACHE_BLOB_STATUS_PACKET = 135
     CLIENT_CACHE_MISS_RESPONSE_PACKET = 136
     EDUCATION_SETTINGS_PACKET = 137
@@ -174,12 +183,13 @@ class MinecraftPacketIds(IntEnum, int32):
     POSITION_TRACKING_DB_CLIENT_REQUEST = value(154, cpp_name="PositionTrackingDBClientRequest")
     DEBUG_INFO_PACKET = 155
     PACKET_VIOLATION_WARNING = 156
-    MOTION_PREDICTION_HINTS = 157
-    TRIGGER_ANIMATION = 158
-    CAMERA_SHAKE = 159
-    PLAYER_FOG_SETTING = 160
-    CORRECT_PLAYER_MOVE_PREDICTION_PACKET = 161
-    with value(until=776):
+    with value(since=419):
+        MOTION_PREDICTION_HINTS = 157
+        TRIGGER_ANIMATION = 158
+        CAMERA_SHAKE = 159
+        PLAYER_FOG_SETTING = 160
+        CORRECT_PLAYER_MOVE_PREDICTION_PACKET = 161
+    with value(since=419, until=776):
         ITEM_COMPONENT_PACKET = 162
     with value(since=776):
         ITEM_REGISTRY_PACKET = 162

@@ -1,0 +1,11 @@
+[
+ {
+  "id": "nonzero_fall_into_void",
+  "value": {
+   "runtime_id": 2,
+   "fall_distance": 3.5,
+   "in_void": true
+  },
+  "bytes": "020000604001"
+ }
+]

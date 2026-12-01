@@ -87,6 +87,20 @@ func (ListTag) isTag()      {}
 func (CompoundTag) isTag()  {}
 func (IntArrayTag) isTag()  {}
 
+// ReadListTag reads a network root list, dropping its name.
+func ReadListTag(r *stream.Reader) ListTag {
+	list, ok := networkEncoding.readNamedTag(r).(ListTag)
+	if !ok {
+		r.Fail(stream.ErrUnknownValue)
+	}
+	return list
+}
+
+// WriteListTag writes a network root list with an empty name.
+func WriteListTag(w *stream.Writer, list ListTag) {
+	networkEncoding.writeNamedTag(w, list)
+}
+
 // ReadCompoundTag reads a root compound, dropping its name.
 func ReadCompoundTag(r *stream.Reader) CompoundTag {
 	return networkEncoding.readNamedCompound(r)
@@ -98,17 +112,21 @@ func ReadLittleEndianCompoundTag(r *stream.Reader) LittleEndianCompoundTag {
 }
 
 func (form encoding) readNamedCompound(r *stream.Reader) CompoundTag {
+	compound, isCompound := form.readNamedTag(r).(CompoundTag)
+	if !isCompound {
+		r.Fail(stream.ErrUnknownValue)
+	}
+	return compound
+}
+
+func (form encoding) readNamedTag(r *stream.Reader) Tag {
 	rootType := Type(r.ReadUint8())
 	if rootType == TypeEnd || rootType > TypeIntArray {
 		r.Fail(stream.ErrUnknownValue)
 		return nil
 	}
 	form.readString(r)
-	compound, isCompound := form.readPayload(r, rootType, 0).(CompoundTag)
-	if !isCompound {
-		r.Fail(stream.ErrUnknownValue)
-	}
-	return compound
+	return form.readPayload(r, rootType, 0)
 }
 
 // WriteCompoundTag writes a root compound with an empty name.
@@ -122,9 +140,13 @@ func WriteLittleEndianCompoundTag(w *stream.Writer, compound LittleEndianCompoun
 }
 
 func (form encoding) writeNamedCompound(w *stream.Writer, compound map[string]Tag) {
-	w.WriteUint8(uint8(TypeCompound))
+	form.writeNamedTag(w, CompoundTag(compound))
+}
+
+func (form encoding) writeNamedTag(w *stream.Writer, tag Tag) {
+	w.WriteUint8(uint8(tag.Type()))
 	form.writeString(w, "")
-	form.writeCompound(w, compound)
+	form.writePayload(w, tag)
 }
 
 func ReadCompoundTagData(r *stream.Reader) CompoundTagData {

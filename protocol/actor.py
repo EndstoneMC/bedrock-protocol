@@ -512,7 +512,7 @@ class SetActorDataPacket:
     id: ActorRuntimeID
     packed_items: SynchedActorData.CopyableDataList
     synched_properties: PropertySyncData = field(since=557)
-    tick: PlayerInputTick
+    tick: PlayerInputTick = field(since=419)
 
 
 class ActorType(IntEnum, int32):
@@ -922,7 +922,7 @@ class ChangeMobPropertyPacket:
     float_component_val: float
 
 
-@packet(id=158)
+@packet(id=158, since=419)
 class AnimateEntityPacket:
     animation: str
     next_state: str

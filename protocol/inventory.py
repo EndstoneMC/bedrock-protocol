@@ -219,7 +219,7 @@ class ContainerType(IntEnum, int8):
 class ContainerClosePacket:
     container_id: ContainerID = field(type=uint8)
     container_type: ContainerType = field(since=685)
-    server_initiated_close: bool
+    server_initiated_close: bool = field(since=419)
 
 
 @packet(id=366, since=2259)

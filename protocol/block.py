@@ -20,6 +20,11 @@ class AnvilDamagePacket:
     position: BlockPos = field(since=944)
 
 
+@packet(id=134, until=419)
+class UpdateBlockPropertiesPacket:
+    properties: CompoundTag
+
+
 @packet(id=21)
 class UpdateBlockPacket:
     pos: NetworkBlockPosition = field(until=944)

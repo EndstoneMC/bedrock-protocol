@@ -1,0 +1,50 @@
+[
+ {
+  "id": "every_optional_absent",
+  "value": {
+   "move_data": {
+    "runtime_id": 2,
+    "header": 0,
+    "delta_x": 0,
+    "delta_y": 0,
+    "delta_z": 0,
+    "rot_x": 0,
+    "rot_y": 0,
+    "rot_y_head": 0
+   }
+  },
+  "bytes": "020000"
+ },
+ {
+  "id": "every_optional_present",
+  "value": {
+   "move_data": {
+    "runtime_id": 2,
+    "header": 63,
+    "delta_x": 1,
+    "delta_y": 2,
+    "delta_z": 3,
+    "rot_x": -5,
+    "rot_y": 64,
+    "rot_y_head": 33
+   }
+  },
+  "bytes": "023f00020406fb4021"
+ },
+ {
+  "id": "negative_x_positive_z_and_head_rotation",
+  "value": {
+   "move_data": {
+    "runtime_id": 2,
+    "header": 37,
+    "delta_x": -2,
+    "delta_y": 0,
+    "delta_z": 4,
+    "rot_x": 0,
+    "rot_y": 0,
+    "rot_y_head": -127
+   }
+  },
+  "bytes": "022500030881"
+ }
+]

@@ -3,6 +3,7 @@ package dev.endstone.protocol;
 import dev.endstone.protocol.datastore.DynamicValue;
 import dev.endstone.protocol.nbt.CompoundTag;
 import dev.endstone.protocol.nbt.CompoundTagData;
+import dev.endstone.protocol.nbt.ListTag;
 import dev.endstone.protocol.nbt.LittleEndianCompoundTag;
 import dev.endstone.protocol.nbt.Tag;
 import dev.endstone.protocol.nbt.TagType;
@@ -421,23 +422,44 @@ public final class ByteBufCodec {
     return new String(chars);
   }
 
+  /** Reads a root list and drops its name. */
+  public static @NotNull ListTag readListTag(@NotNull ByteBuf buf) {
+    if (!(readNamedTag(buf) instanceof ListTag tag)) {
+      throw DecodeException.unknownValue(buf.readerIndex());
+    }
+    return tag;
+  }
+
+  /** Writes a root list: type id, empty name, payload. */
+  public static void writeListTag(@NotNull ByteBuf buf, @NotNull ListTag tag) {
+    writeNamedTag(buf, tag);
+  }
+
   /** Reads a root compound and drops its name. */
   public static @NotNull CompoundTag readCompoundTag(@NotNull ByteBuf buf) {
+    if (!(readNamedTag(buf) instanceof CompoundTag tag)) {
+      throw DecodeException.unknownValue(buf.readerIndex());
+    }
+    return tag;
+  }
+
+  private static @NotNull Tag readNamedTag(@NotNull ByteBuf buf) {
     int id = readUnsignedByte(buf);
     TagType<?> type = TagTypes.getType(id);
     if (type == null || id == Tag.TAG_END) {
       throw DecodeException.unknownValue(buf.readerIndex());
     }
     readString(buf);
-    if (!(type.decode(buf) instanceof CompoundTag tag)) {
-      throw DecodeException.unknownValue(buf.readerIndex());
-    }
-    return tag;
+    return type.decode(buf);
   }
 
   /** Writes a root compound: type id, empty name, payload. */
   public static void writeCompoundTag(@NotNull ByteBuf buf, @NotNull CompoundTag tag) {
-    buf.writeByte(Tag.TAG_COMPOUND);
+    writeNamedTag(buf, tag);
+  }
+
+  private static void writeNamedTag(@NotNull ByteBuf buf, @NotNull Tag tag) {
+    buf.writeByte(tag.getId());
     writeString(buf, "");
     tag.encode(buf);
   }
