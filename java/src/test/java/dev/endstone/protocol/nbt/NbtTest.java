@@ -105,6 +105,30 @@ final class NbtTest {
   }
 
   @Test
+  void littleEndianRootUsesFixedWidthLengthsAndIntegers() {
+    LittleEndianCompoundTag tag =
+        new LittleEndianCompoundTag(
+            compound(
+                Map.of(
+                    "b", new ByteArrayTag(new byte[] {1, (byte) 0xff}),
+                    "c", compound(Map.of("x", LongTag.valueOf(-2L))),
+                    "l", new ListTag(List.of(IntTag.valueOf(300), IntTag.valueOf(-1))),
+                    "s", StringTag.valueOf("\u00e9\udcff"),
+                    "v", new IntArrayTag(new int[] {0x01020304, -1}))));
+    String payload =
+        "070100620200000001ff0a01006304010078feffffffffffffff00"
+            + "0901006c03020000002c010000ffffffff080100730300c3a9ff"
+            + "0b0100760200000004030201ffffffff00";
+    ByteBuf buf = Unpooled.buffer();
+    ByteBufCodec.writeLittleEndianCompoundTag(buf, tag);
+    assertEquals("0a0000" + payload, ByteBufUtil.hexDump(buf));
+
+    ByteBuf namedRoot = hex("0a0300616263" + payload + "7f");
+    assertEquals(tag, ByteBufCodec.readLittleEndianCompoundTag(namedRoot));
+    assertEquals(0x7f, ByteBufCodec.readUnsignedByte(namedRoot));
+  }
+
+  @Test
   void compoundTypeDecodesTheBarePayload() {
     assertEquals(
         compound(Map.of("a", IntTag.valueOf(1))),

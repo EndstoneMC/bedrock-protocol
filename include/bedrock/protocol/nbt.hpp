@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <expected>
 #include <initializer_list>
+#include <limits>
 #include <map>
 #include <stdexcept>
 #include <string>
@@ -683,20 +684,81 @@ inline bool operator!=(const CompoundTag &a, const CompoundTag &b) noexcept
 }
 
 namespace detail {
-std::expected<Tag, Errc> readTag(BinaryReader &stream, nbt::Type type, int depth);
-std::expected<std::pair<std::string, Tag>, Errc> readNamedTag(BinaryReader &stream, int depth);
-}  // namespace detail
 
-namespace nbt {
+enum class NbtEncoding {
+    Network,
+    LittleEndian
+};
 
-void writeTag(BinaryWriter &stream, const Tag &tag);
-std::expected<Tag, Errc> readTag(BinaryReader &stream, Type type);
-void writeNamedTag(BinaryWriter &stream, std::string_view name, const Tag &tag);
-std::expected<std::pair<std::string, Tag>, Errc> readNamedTag(BinaryReader &stream);
-
-inline void writeTag(BinaryWriter &stream, const Tag &tag)
+template <NbtEncoding Encoding, std::integral T>
+auto readNbtInteger(BinaryReader &stream) -> std::expected<T, Errc>
 {
-    tag.visit([&](const auto &payload) {
+    if constexpr (Encoding == NbtEncoding::Network) {
+        return stream.readVarInt<T>();
+    }
+    else {
+        return stream.read<T>();
+    }
+}
+
+template <NbtEncoding Encoding, std::integral T>
+void writeNbtInteger(BinaryWriter &stream, T value)
+{
+    if constexpr (Encoding == NbtEncoding::Network) {
+        stream.writeVarInt<T>(value);
+    }
+    else {
+        stream.write<T>(value);
+    }
+}
+
+template <NbtEncoding Encoding>
+auto readNbtString(BinaryReader &stream) -> std::expected<std::string, Errc>
+{
+    if constexpr (Encoding == NbtEncoding::Network) {
+        return stream.read<std::string>();
+    }
+    else {
+        auto size = stream.read<std::uint16_t>();
+        if (!size) {
+            return std::unexpected(size.error());
+        }
+        if (*size > stream.getUnreadLength()) {
+            return std::unexpected(Errc::truncated);
+        }
+        const auto offset = stream.getReadPointer();
+        stream.setReadPointer(offset + *size);
+        return std::string(stream.getView().substr(offset, *size));
+    }
+}
+
+template <NbtEncoding Encoding>
+auto writeNbtString(BinaryWriter &stream, std::string_view value) -> std::expected<void, Errc>
+{
+    if constexpr (Encoding == NbtEncoding::Network) {
+        stream.write(value);
+    }
+    else {
+        if (value.size() > std::numeric_limits<std::uint16_t>::max()) {
+            return std::unexpected(Errc::out_of_range);
+        }
+        stream.write<std::uint16_t>(static_cast<std::uint16_t>(value.size()));
+        stream.writeRawBytes(value);
+    }
+    return {};
+}
+
+template <NbtEncoding Encoding>
+auto readTag(BinaryReader &stream, nbt::Type type, int depth) -> std::expected<Tag, Errc>;
+template <NbtEncoding Encoding>
+auto readNamedTag(BinaryReader &stream, int depth) -> std::expected<std::pair<std::string, Tag>, Errc>;
+template <NbtEncoding Encoding>
+auto writeNamedTag(BinaryWriter &stream, std::string_view name, const Tag &tag) -> std::expected<void, Errc>;
+
+template <NbtEncoding Encoding>
+auto writeTag(BinaryWriter &stream, const Tag &tag) -> std::expected<void, Errc>
+{
+    return tag.visit([&](const auto &payload) -> std::expected<void, Errc> {
         using V = std::decay_t<decltype(payload)>;
         if constexpr (std::is_same_v<V, std::monostate>) {
         }
@@ -706,11 +768,8 @@ inline void writeTag(BinaryWriter &stream, const Tag &tag)
         else if constexpr (std::is_same_v<V, ShortTag>) {
             stream.write<std::int16_t>(payload.value());
         }
-        else if constexpr (std::is_same_v<V, IntTag>) {
-            stream.writeVarInt<std::int32_t>(payload.value());
-        }
-        else if constexpr (std::is_same_v<V, Int64Tag>) {
-            stream.writeVarInt<std::int64_t>(payload.value());
+        else if constexpr (std::is_same_v<V, IntTag> || std::is_same_v<V, Int64Tag>) {
+            writeNbtInteger<Encoding>(stream, payload.value());
         }
         else if constexpr (std::is_same_v<V, FloatTag>) {
             stream.write<float>(payload.value());
@@ -719,60 +778,56 @@ inline void writeTag(BinaryWriter &stream, const Tag &tag)
             stream.write<double>(payload.value());
         }
         else if constexpr (std::is_same_v<V, StringTag>) {
-            stream.write(payload.value());
+            return writeNbtString<Encoding>(stream, payload.value());
         }
-        else if constexpr (std::is_same_v<V, ByteArrayTag>) {
-            stream.writeVarInt<std::int32_t>(static_cast<std::int32_t>(payload.size()));
+        else if constexpr (std::is_same_v<V, ByteArrayTag> || std::is_same_v<V, IntArrayTag>) {
+            writeNbtInteger<Encoding>(stream, static_cast<std::int32_t>(payload.size()));
             for (auto element : payload) {
-                stream.write<std::uint8_t>(element);
-            }
-        }
-        else if constexpr (std::is_same_v<V, IntArrayTag>) {
-            stream.writeVarInt<std::int32_t>(static_cast<std::int32_t>(payload.size()));
-            for (auto element : payload) {
-                stream.writeVarInt<std::int32_t>(element);
+                if constexpr (std::is_same_v<V, ByteArrayTag>) {
+                    stream.write<std::uint8_t>(element);
+                }
+                else {
+                    writeNbtInteger<Encoding>(stream, element);
+                }
             }
         }
         else if constexpr (std::is_same_v<V, ListTag>) {
             stream.write<std::uint8_t>(static_cast<std::uint8_t>(payload.type()));
-            stream.writeVarInt<std::int32_t>(static_cast<std::int32_t>(payload.size()));
+            writeNbtInteger<Encoding>(stream, static_cast<std::int32_t>(payload.size()));
             for (const auto &element : payload) {
-                writeTag(stream, element);
+                if (auto result = writeTag<Encoding>(stream, element); !result) {
+                    return result;
+                }
             }
         }
         else if constexpr (std::is_same_v<V, CompoundTag>) {
             for (const auto &[name, child] : payload) {
-                writeNamedTag(stream, name, child);
+                if (auto result = writeNamedTag<Encoding>(stream, name, child); !result) {
+                    return result;
+                }
             }
             stream.write<std::uint8_t>(0);
         }
+        return {};
     });
 }
 
-inline std::expected<Tag, Errc> readTag(BinaryReader &stream, Type type)
-{
-    return detail::readTag(stream, type, 0);
-}
-
-inline void writeNamedTag(BinaryWriter &stream, std::string_view name, const Tag &tag)
+template <NbtEncoding Encoding>
+auto writeNamedTag(BinaryWriter &stream, std::string_view name, const Tag &tag) -> std::expected<void, Errc>
 {
     const auto type = tag.type();
     stream.write<std::uint8_t>(static_cast<std::uint8_t>(type));
-    if (type == Type::End) {
-        return;
+    if (type == nbt::Type::End) {
+        return {};
     }
-    stream.write(name);
-    writeTag(stream, tag);
+    if (auto result = writeNbtString<Encoding>(stream, name); !result) {
+        return result;
+    }
+    return writeTag<Encoding>(stream, tag);
 }
 
-inline std::expected<std::pair<std::string, Tag>, Errc> readNamedTag(BinaryReader &stream)
-{
-    return detail::readNamedTag(stream, 0);
-}
-
-}  // namespace nbt
-
-inline std::expected<Tag, Errc> detail::readTag(BinaryReader &stream, nbt::Type type, int depth)
+template <NbtEncoding Encoding>
+auto readTag(BinaryReader &stream, nbt::Type type, int depth) -> std::expected<Tag, Errc>
 {
     if (depth > detail::max_nesting_depth) {
         return std::unexpected(Errc::out_of_range);
@@ -795,14 +850,14 @@ inline std::expected<Tag, Errc> detail::readTag(BinaryReader &stream, nbt::Type 
         return Tag{ShortTag{*v}};
     }
     case nbt::Type::Int: {
-        auto v = stream.readVarInt<std::int32_t>();
+        auto v = readNbtInteger<Encoding, std::int32_t>(stream);
         if (!v) {
             return std::unexpected(v.error());
         }
         return Tag{IntTag{*v}};
     }
     case nbt::Type::Int64: {
-        auto v = stream.readVarInt<std::int64_t>();
+        auto v = readNbtInteger<Encoding, std::int64_t>(stream);
         if (!v) {
             return std::unexpected(v.error());
         }
@@ -823,14 +878,14 @@ inline std::expected<Tag, Errc> detail::readTag(BinaryReader &stream, nbt::Type 
         return Tag{DoubleTag{*v}};
     }
     case nbt::Type::String: {
-        auto v = stream.read<std::string>();
+        auto v = readNbtString<Encoding>(stream);
         if (!v) {
             return std::unexpected(v.error());
         }
         return Tag{StringTag{std::move(*v)}};
     }
     case nbt::Type::ByteArray: {
-        auto count = stream.readVarInt<std::int32_t>();
+        auto count = readNbtInteger<Encoding, std::int32_t>(stream);
         if (!count) {
             return std::unexpected(count.error());
         }
@@ -852,7 +907,7 @@ inline std::expected<Tag, Errc> detail::readTag(BinaryReader &stream, nbt::Type 
         return Tag{std::move(out)};
     }
     case nbt::Type::IntArray: {
-        auto count = stream.readVarInt<std::int32_t>();
+        auto count = readNbtInteger<Encoding, std::int32_t>(stream);
         if (!count) {
             return std::unexpected(count.error());
         }
@@ -865,7 +920,7 @@ inline std::expected<Tag, Errc> detail::readTag(BinaryReader &stream, nbt::Type 
         IntArrayTag out;
         out.reserve(static_cast<std::size_t>(*count));
         for (std::int32_t i = 0; i < *count; ++i) {
-            auto element = stream.readVarInt<std::int32_t>();
+            auto element = readNbtInteger<Encoding, std::int32_t>(stream);
             if (!element) {
                 return std::unexpected(element.error());
             }
@@ -878,7 +933,7 @@ inline std::expected<Tag, Errc> detail::readTag(BinaryReader &stream, nbt::Type 
         if (!element_type) {
             return std::unexpected(element_type.error());
         }
-        auto count = stream.readVarInt<std::int32_t>();
+        auto count = readNbtInteger<Encoding, std::int32_t>(stream);
         if (!count) {
             return std::unexpected(count.error());
         }
@@ -891,7 +946,7 @@ inline std::expected<Tag, Errc> detail::readTag(BinaryReader &stream, nbt::Type 
         ListTag out(static_cast<nbt::Type>(*element_type));
         out.reserve(detail::initialCapacity(static_cast<std::size_t>(*count)));
         for (std::int32_t i = 0; i < *count; ++i) {
-            auto element = readTag(stream, static_cast<nbt::Type>(*element_type), depth + 1);
+            auto element = readTag<Encoding>(stream, static_cast<nbt::Type>(*element_type), depth + 1);
             if (!element) {
                 return std::unexpected(element.error());
             }
@@ -902,7 +957,7 @@ inline std::expected<Tag, Errc> detail::readTag(BinaryReader &stream, nbt::Type 
     case nbt::Type::Compound: {
         CompoundTag out;
         for (;;) {
-            auto entry = readNamedTag(stream, depth + 1);
+            auto entry = readNamedTag<Encoding>(stream, depth + 1);
             if (!entry) {
                 return std::unexpected(entry.error());
             }
@@ -917,7 +972,8 @@ inline std::expected<Tag, Errc> detail::readTag(BinaryReader &stream, nbt::Type 
     return std::unexpected(Errc::unknown_value);
 }
 
-inline std::expected<std::pair<std::string, Tag>, Errc> detail::readNamedTag(BinaryReader &stream, int depth)
+template <NbtEncoding Encoding>
+auto readNamedTag(BinaryReader &stream, int depth) -> std::expected<std::pair<std::string, Tag>, Errc>
 {
     auto type = stream.read<std::uint8_t>();
     if (!type) {
@@ -929,16 +985,56 @@ inline std::expected<std::pair<std::string, Tag>, Errc> detail::readNamedTag(Bin
     if (*type > static_cast<std::uint8_t>(nbt::Type::IntArray)) {
         return std::unexpected(Errc::unknown_value);
     }
-    auto name = stream.read<std::string>();
+    auto name = readNbtString<Encoding>(stream);
     if (!name) {
         return std::unexpected(name.error());
     }
-    auto payload = readTag(stream, static_cast<nbt::Type>(*type), depth);
+    auto payload = readTag<Encoding>(stream, static_cast<nbt::Type>(*type), depth);
     if (!payload) {
         return std::unexpected(payload.error());
     }
     return std::pair<std::string, Tag>{std::move(*name), std::move(*payload)};
 }
+
+template <NbtEncoding Encoding>
+auto readCompoundTag(BinaryReader &stream) -> std::expected<CompoundTag, Errc>
+{
+    auto named = readNamedTag<Encoding>(stream, 0);
+    if (!named) {
+        return std::unexpected(named.error());
+    }
+    auto *compound = named->second.get_if<CompoundTag>();
+    if (compound == nullptr) {
+        return std::unexpected(Errc::unknown_value);
+    }
+    return std::move(*compound);
+}
+
+}  // namespace detail
+
+namespace nbt {
+
+inline void writeTag(BinaryWriter &stream, const Tag &tag)
+{
+    (void)detail::writeTag<detail::NbtEncoding::Network>(stream, tag);
+}
+
+inline auto readTag(BinaryReader &stream, Type type) -> std::expected<Tag, Errc>
+{
+    return detail::readTag<detail::NbtEncoding::Network>(stream, type, 0);
+}
+
+inline void writeNamedTag(BinaryWriter &stream, std::string_view name, const Tag &tag)
+{
+    (void)detail::writeNamedTag<detail::NbtEncoding::Network>(stream, name, tag);
+}
+
+inline auto readNamedTag(BinaryReader &stream) -> std::expected<std::pair<std::string, Tag>, Errc>
+{
+    return detail::readNamedTag<detail::NbtEncoding::Network>(stream, 0);
+}
+
+}  // namespace nbt
 
 template <int V>
 struct Serializer<CompoundTag, V> {
@@ -950,15 +1046,7 @@ struct Serializer<CompoundTag, V> {
 
     static auto deserialize(BinaryReader &stream) -> std::expected<CompoundTag, Errc>
     {
-        auto named = nbt::readNamedTag(stream);
-        if (!named) {
-            return std::unexpected(named.error());
-        }
-        auto *compound = named->second.get_if<CompoundTag>();
-        if (compound == nullptr) {
-            return std::unexpected(Errc::unknown_value);
-        }
-        return std::move(*compound);
+        return detail::readCompoundTag<detail::NbtEncoding::Network>(stream);
     }
 };
 
@@ -984,6 +1072,30 @@ struct Serializer<CompoundTagData, V> {
             return std::unexpected(tag.error());
         }
         return CompoundTagData{std::move(tag->get<CompoundTag>())};
+    }
+};
+
+class LittleEndianCompoundTag : public CompoundTag {
+public:
+    using CompoundTag::CompoundTag;
+    LittleEndianCompoundTag() = default;
+    LittleEndianCompoundTag(CompoundTag tag) : CompoundTag(std::move(tag)) {}
+};
+
+template <int V>
+struct Serializer<LittleEndianCompoundTag, V> {
+    static auto serialize(BinaryWriter &stream, const LittleEndianCompoundTag &value) -> std::expected<void, Errc>
+    {
+        return detail::writeNamedTag<detail::NbtEncoding::LittleEndian>(stream, {}, Tag{value});
+    }
+
+    static auto deserialize(BinaryReader &stream) -> std::expected<LittleEndianCompoundTag, Errc>
+    {
+        auto tag = detail::readCompoundTag<detail::NbtEncoding::LittleEndian>(stream);
+        if (!tag) {
+            return std::unexpected(tag.error());
+        }
+        return LittleEndianCompoundTag{std::move(*tag)};
     }
 };
 

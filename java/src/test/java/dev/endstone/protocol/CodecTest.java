@@ -7,7 +7,7 @@ import static org.junit.jupiter.params.provider.Arguments.argumentSet;
 
 import dev.endstone.protocol.internal.SerializationMode;
 import dev.endstone.protocol.v2168.PlaySoundPacket_v2168;
-import dev.endstone.protocol.v431.ClientboundDebugRendererPacket_v431;
+import dev.endstone.protocol.v428.ClientboundDebugRendererPacket_v428;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufUtil;
 import io.netty.buffer.Unpooled;
@@ -142,9 +142,9 @@ final class CodecTest {
 
   @Test
   void pre898DebugRendererMarkerEncodesColorAsFourFloats() {
-    ClientboundDebugRendererPacket_v431 packet =
-        ClientboundDebugRendererPacket_v431.newBuilder()
-            .setType(ClientboundDebugRendererPacket_v431.Type.ADD_DEBUG_MARKER_CUBE)
+    ClientboundDebugRendererPacket_v428 packet =
+        ClientboundDebugRendererPacket_v428.newBuilder()
+            .setType(ClientboundDebugRendererPacket_v428.Type.ADD_DEBUG_MARKER_CUBE)
             .setDebugMarkerData(
                 ClientboundDebugRendererPacket.DebugMarkerData.newBuilder()
                     .setText("marker")
@@ -157,11 +157,11 @@ final class CodecTest {
     String expected =
         "02000000066d61726b65720000803f00000040000040400000803f0000003f0000803e0000403fdc05000000000000";
     ByteBuf buf = Unpooled.buffer();
-    ClientboundDebugRendererPacket_v431.codec(859).encode(packet, buf);
+    ClientboundDebugRendererPacket_v428.codec(859).encode(packet, buf);
     assertEquals(expected, ByteBufUtil.hexDump(buf));
     assertEquals(
         packet,
-        ClientboundDebugRendererPacket_v431.codec(859)
+        ClientboundDebugRendererPacket_v428.codec(859)
             .decode(Unpooled.wrappedBuffer(ByteBufUtil.decodeHexDump(expected))));
   }
 

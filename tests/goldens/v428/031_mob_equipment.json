@@ -1,0 +1,65 @@
+[
+ {
+  "id": "empty_item",
+  "value": {
+   "runtime_id": 7,
+   "item": {
+    "id": 0,
+    "aux_value": 0,
+    "nbt_size": 0,
+    "nbt_version": 0,
+    "tag": "{}",
+    "legacy_tag": "{}",
+    "can_place_on": [],
+    "can_destroy": [],
+    "blocking_ticks": 0
+   },
+   "slot": 2,
+   "selected_slot": 2,
+   "container_id": 0
+  },
+  "bytes": "0700020200"
+ },
+ {
+  "id": "item_in_hand",
+  "value": {
+   "runtime_id": 7,
+   "item": {
+    "id": 323,
+    "aux_value": 769,
+    "nbt_size": 0,
+    "nbt_version": 0,
+    "tag": "{}",
+    "legacy_tag": "{}",
+    "can_place_on": [],
+    "can_destroy": [],
+    "blocking_ticks": 0
+   },
+   "slot": 2,
+   "selected_slot": 2,
+   "container_id": 0
+  },
+  "bytes": "078605820c00000000020200"
+ },
+ {
+  "id": "shield_with_blocking_ticks",
+  "value": {
+   "runtime_id": 9,
+   "item": {
+    "id": 355,
+    "aux_value": 1,
+    "nbt_size": 0,
+    "nbt_version": 0,
+    "tag": "{}",
+    "legacy_tag": "{}",
+    "can_place_on": [],
+    "can_destroy": [],
+    "blocking_ticks": 37
+   },
+   "slot": 2,
+   "selected_slot": 3,
+   "container_id": 0
+  },
+  "bytes": "09c60502000000004a020300"
+ }
+]

@@ -58,6 +58,11 @@ class CompoundTag:
 
 
 @builtin
+class LittleEndianCompoundTag:
+    pass
+
+
+@builtin
 class IntArrayTag:
     pass
 

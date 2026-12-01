@@ -149,6 +149,10 @@ func caseCompoundTagData(value nbt.CompoundTagData) any {
 	return snbt(nbt.CompoundTag(value))
 }
 
+func caseLittleEndianCompoundTag(value nbt.LittleEndianCompoundTag) any {
+	return snbt(nbt.CompoundTag(value))
+}
+
 func caseDynamicValue(value datastore.DynamicValue) any {
 	switch value := value.(type) {
 	case datastore.Bool:

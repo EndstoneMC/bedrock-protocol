@@ -1,6 +1,5 @@
 package dev.endstone.protocol.nbt;
 
-import dev.endstone.protocol.ByteBufCodec;
 import dev.endstone.protocol.DecodeException;
 import io.netty.buffer.ByteBuf;
 import java.util.Arrays;
@@ -11,18 +10,20 @@ import org.jetbrains.annotations.Nullable;
 
 /** An int array tag; two compare equal when their ints do. */
 public final class IntArrayTag implements CollectionTag {
-  public static final @NotNull TagType<IntArrayTag> TYPE =
-      buf -> {
-        int count = ByteBufCodec.toCount(buf, ByteBufCodec.readVarint32Count(buf));
-        if (count > buf.readableBytes()) {
-          throw DecodeException.truncated(buf.readerIndex());
-        }
-        int[] data = new int[count];
-        for (int i = 0; i < count; i++) {
-          data[i] = ByteBufCodec.readVarInt(buf);
-        }
-        return new IntArrayTag(data);
-      };
+  public static final @NotNull TagType<IntArrayTag> TYPE = buf -> decode(buf, NbtEncoding.NETWORK);
+
+  static IntArrayTag decode(ByteBuf buf, NbtEncoding encoding) {
+    int count = encoding.readCount(buf);
+    int width = encoding == NbtEncoding.NETWORK ? 1 : Integer.BYTES;
+    if (count > buf.readableBytes() / width) {
+      throw DecodeException.truncated(buf.readerIndex());
+    }
+    int[] data = new int[count];
+    for (int i = 0; i < count; i++) {
+      data[i] = encoding.readInt(buf);
+    }
+    return new IntArrayTag(data);
+  }
 
   private final int @NotNull [] data;
 
@@ -32,9 +33,13 @@ public final class IntArrayTag implements CollectionTag {
 
   @Override
   public void encode(@NotNull ByteBuf buf) {
-    ByteBufCodec.writeVarInt(buf, data.length);
+    encode(buf, NbtEncoding.NETWORK);
+  }
+
+  void encode(ByteBuf buf, NbtEncoding encoding) {
+    encoding.writeInt(buf, data.length);
     for (int element : data) {
-      ByteBufCodec.writeVarInt(buf, element);
+      encoding.writeInt(buf, element);
     }
   }
 

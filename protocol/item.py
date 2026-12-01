@@ -2,9 +2,9 @@
 
 from enum import IntEnum
 
-from protocol import field, int16, int32, packet, sentinel, type, uint8, uint16, uvarint32, value, varint32
+from protocol import field, int16, int32, packet, sentinel, type, uint8, uint16, uvarint32, value, varint32, varint64
 from protocol.common import BlockRuntimeId
-from protocol.nbt import CompoundTag
+from protocol.nbt import CompoundTag, LittleEndianCompoundTag
 
 package = "bedrock.protocol"
 java_package = "dev.endstone.protocol"
@@ -132,6 +132,21 @@ type ItemStackNetIdVariant = ItemStackNetId | ItemStackRequestId | ItemStackLega
 type CreativeItemNetId = uvarint32
 
 
+@type(until=431)
+class ItemInstance:
+    id: varint32
+
+    with field(when=lambda i: i.id != 0 and i.id != -1):
+        aux_value: varint32
+        nbt_size: int16
+        nbt_version: uint8 = field(when=lambda i: i.nbt_size == -1)
+        tag: CompoundTag = field(when=lambda i: i.nbt_size == -1)
+        legacy_tag: LittleEndianCompoundTag = field(when=lambda i: i.nbt_size != -1 and i.nbt_size != 0)
+        can_place_on: list[str] = field(prefix=varint32)
+        can_destroy: list[str] = field(prefix=varint32)
+        blocking_ticks: varint64 = field(when=lambda i: i.id == 355)
+
+
 class NetworkItemStackDescriptor:
     id: varint32
 
@@ -210,7 +225,8 @@ class CreativeGroupInfoPayload:
 
 class CreativeItemEntryPayload:
     creative_item_net_id: CreativeItemNetId
-    item_descriptor: SerializedNetworkItemInstanceDescriptor
+    item_descriptor: ItemInstance = field(until=431)
+    item_descriptor: SerializedNetworkItemInstanceDescriptor = field(since=431)
     group_index: uvarint32 = field(since=776)
 
 

@@ -5,7 +5,12 @@ from enum import IntEnum, auto
 
 from protocol import field, int16, int32, packet, type, uint8, uint16, uint32, uvarint32, value, varint32
 from protocol.inventory import ContainerID
-from protocol.item import ItemDescriptor, NetworkItemStackDescriptor, SerializedNetworkItemInstanceDescriptor
+from protocol.item import (
+    ItemDescriptor,
+    ItemInstance,
+    NetworkItemStackDescriptor,
+    SerializedNetworkItemInstanceDescriptor,
+)
 
 package = "bedrock.protocol"
 java_package = "dev.endstone.protocol"
@@ -64,7 +69,8 @@ class ShapedRecipePayload:
     width: varint32
     height: varint32
     ingredients: list[SerializedRecipeIngredient] = field(count=lambda r: r.width * r.height)
-    results: list[SerializedNetworkItemInstanceDescriptor]
+    results: list[ItemInstance] = field(until=431)
+    results: list[SerializedNetworkItemInstanceDescriptor] = field(since=431)
     uuid: uuid.UUID
     tag: str
     priority: varint32
@@ -92,7 +98,8 @@ class ShapedRecipePayload:
 class ShapelessRecipePayload:
     recipe_id: str
     ingredients: list[SerializedRecipeIngredient]
-    results: list[SerializedNetworkItemInstanceDescriptor]
+    results: list[ItemInstance] = field(until=431)
+    results: list[SerializedNetworkItemInstanceDescriptor] = field(since=431)
     uuid: uuid.UUID
     tag: str
     priority: varint32
@@ -215,7 +222,8 @@ class ShapedChemistryRecipePayload:
     width: varint32
     height: varint32
     ingredients: list[SerializedRecipeIngredient] = field(count=lambda r: r.width * r.height)
-    results: list[SerializedNetworkItemInstanceDescriptor]
+    results: list[ItemInstance] = field(until=431)
+    results: list[SerializedNetworkItemInstanceDescriptor] = field(since=431)
     uuid: uuid.UUID
     tag: str
     priority: varint32
@@ -227,7 +235,8 @@ class ShapedChemistryRecipePayload:
 class ShapelessChemistryRecipePayload:
     recipe_id: str
     ingredients: list[SerializedRecipeIngredient]
-    results: list[SerializedNetworkItemInstanceDescriptor]
+    results: list[ItemInstance] = field(until=431)
+    results: list[SerializedNetworkItemInstanceDescriptor] = field(since=431)
     uuid: uuid.UUID
     tag: str
     priority: varint32
@@ -282,7 +291,8 @@ class CraftingDataEntry:
     with field(
         when=lambda e: e.entry_type in {CraftingDataEntryType.FURNACE_RECIPE, CraftingDataEntryType.FURNACE_AUX_RECIPE}
     ):
-        item_result: SerializedNetworkItemInstanceDescriptor
+        item_result: ItemInstance = field(until=431)
+        item_result: SerializedNetworkItemInstanceDescriptor = field(since=431)
         tag: str
 
 
@@ -332,5 +342,9 @@ class CraftingEventPacket:
     container_id: ContainerID = field(type=uint8)
     type: varint32
     uuid: uuid.UUID
-    inputs: list[NetworkItemStackDescriptor]
-    outputs: list[NetworkItemStackDescriptor]
+    with field(until=431):
+        inputs: list[ItemInstance]
+        outputs: list[ItemInstance]
+    with field(since=431):
+        inputs: list[NetworkItemStackDescriptor]
+        outputs: list[NetworkItemStackDescriptor]

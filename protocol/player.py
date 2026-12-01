@@ -15,7 +15,7 @@ from protocol.actor import (
     SynchedActorData,
 )
 from protocol.common import BlockPos, Color, DimensionType, Vec2, Vec3
-from protocol.item import NetworkItemStackDescriptor, SerializedNetworkItemStackDescriptor
+from protocol.item import ItemInstance, NetworkItemStackDescriptor, SerializedNetworkItemStackDescriptor
 from protocol.level import GameType
 from protocol.movement import ServerAuthMovementMode
 from protocol.network import NetworkBlockPosition
@@ -69,8 +69,9 @@ class ActorDamageCause(IntEnum, int32):
     CHARGING = 25
     TEMPERATURE = 26
     FREEZING = 27
-    STALACTITE = 28
-    STALAGMITE = 29
+    with value(since=431):
+        STALACTITE = 28
+        STALAGMITE = 29
     with value(since=448):
         RAM_ATTACK = 30
     with value(since=527):
@@ -342,7 +343,8 @@ class AddPlayerPacket:
     velocity: Vec3
     rot: Vec2
     y_head_rot: float
-    carried_item: NetworkItemStackDescriptor
+    carried_item: ItemInstance = field(until=431)
+    carried_item: NetworkItemStackDescriptor = field(since=431)
     player_game_type: GameType = field(since=503)
     unpack: SynchedActorData.CopyableDataList
     synched_properties: PropertySyncData = field(since=557)

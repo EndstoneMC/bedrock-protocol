@@ -16,22 +16,23 @@ import org.jetbrains.annotations.Nullable;
 
 /** A compound tag; its entries are kept, and encoded, in the unsigned byte order of their keys. */
 public final class CompoundTag implements Tag {
-  public static final @NotNull TagType<CompoundTag> TYPE =
-      buf -> {
-        CompoundTag tag = new CompoundTag();
-        while (true) {
-          int id = ByteBufCodec.readUnsignedByte(buf);
-          if (id == TAG_END) {
-            return tag;
-          }
-          TagType<?> type = TagTypes.getType(id);
-          if (type == null) {
-            throw DecodeException.unknownValue(buf.readerIndex());
-          }
-          String name = ByteBufCodec.readString(buf);
-          tag.tags.putIfAbsent(name, type.decode(buf));
-        }
-      };
+  public static final @NotNull TagType<CompoundTag> TYPE = buf -> decode(buf, NbtEncoding.NETWORK);
+
+  static CompoundTag decode(ByteBuf buf, NbtEncoding encoding) {
+    CompoundTag tag = new CompoundTag();
+    while (true) {
+      int id = ByteBufCodec.readUnsignedByte(buf);
+      if (id == TAG_END) {
+        return tag;
+      }
+      TagType<?> type = TagTypes.getType(id, encoding);
+      if (type == null) {
+        throw DecodeException.unknownValue(buf.readerIndex());
+      }
+      String name = encoding.readString(buf);
+      tag.tags.putIfAbsent(name, type.decode(buf));
+    }
+  }
 
   public static @NotNull CompoundTag getDefaultInstance() {
     return new CompoundTag();
@@ -41,10 +42,14 @@ public final class CompoundTag implements Tag {
 
   @Override
   public void encode(@NotNull ByteBuf buf) {
+    encode(buf, NbtEncoding.NETWORK);
+  }
+
+  void encode(ByteBuf buf, NbtEncoding encoding) {
     for (Map.Entry<String, Tag> entry : tags.entrySet()) {
       buf.writeByte(entry.getValue().getId());
-      ByteBufCodec.writeString(buf, entry.getKey());
-      entry.getValue().encode(buf);
+      encoding.writeString(buf, entry.getKey());
+      encoding.encodePayload(buf, entry.getValue());
     }
     buf.writeByte(TAG_END);
   }

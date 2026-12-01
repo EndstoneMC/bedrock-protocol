@@ -21,7 +21,7 @@ from protocol import (
     varint64,
 )
 from protocol.common import BlockPos, Vec2, Vec3
-from protocol.item import HandSlot, NetworkItemStackDescriptor, SerializedNetworkItemStackDescriptor
+from protocol.item import HandSlot, ItemInstance, NetworkItemStackDescriptor, SerializedNetworkItemStackDescriptor
 from protocol.molang import MolangVersion
 from protocol.nbt import CompoundTag
 
@@ -963,7 +963,8 @@ class NpcDialoguePacket:
 class AddItemActorPacket:
     id: ActorUniqueID
     runtime_id: ActorRuntimeID
-    item: NetworkItemStackDescriptor
+    item: ItemInstance = field(until=431)
+    item: NetworkItemStackDescriptor = field(since=431)
     pos: Vec3
     velocity: Vec3
     data: SynchedActorData.CopyableDataList

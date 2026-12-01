@@ -5,7 +5,7 @@ from enum import IntEnum, auto
 from protocol import field, int8, int32, packet, sentinel, type, uint8, uint32, uvarint32, uvarint64, value, varint32
 from protocol.actor import ActorRuntimeID, ActorUniqueID
 from protocol.common import BlockPos
-from protocol.item import NetworkItemStackDescriptor, SerializedNetworkItemStackDescriptor
+from protocol.item import ItemInstance, ItemStackNetId, NetworkItemStackDescriptor, SerializedNetworkItemStackDescriptor
 from protocol.nbt import CompoundTag
 from protocol.network import NetworkBlockPosition
 
@@ -116,10 +116,17 @@ class FullContainerName:
     dynamic_id: uint32 | None = field(since=729)
 
 
+@type(until=431)
+class InventoryContentItem:
+    net_id: ItemStackNetId
+    item: ItemInstance
+
+
 @packet(id=49, until=1001)
 class InventoryContentPacket:
     inventory_id: ContainerID = field(type=uvarint32)
-    slots: list[NetworkItemStackDescriptor]
+    slots: list[InventoryContentItem] = field(until=431)
+    slots: list[NetworkItemStackDescriptor] = field(since=431)
     dynamic_container_id: uvarint32 = field(since=712, until=729)
     with field(since=729):
         full_container_name: FullContainerName
@@ -144,7 +151,9 @@ class InventorySlotPacket:
         full_container_name: FullContainerName
         dynamic_container_size: uvarint32 = field(until=748)
     storage_item: NetworkItemStackDescriptor = field(since=748)
-    item: NetworkItemStackDescriptor
+    net_id: ItemStackNetId = field(until=431)
+    item: ItemInstance = field(until=431)
+    item: NetworkItemStackDescriptor = field(since=431)
 
 
 @packet(id=50, since=975)
@@ -417,7 +426,8 @@ class UpdateEquipPacket:
 @packet(id=31)
 class MobEquipmentPacket:
     runtime_id: ActorRuntimeID
-    item: NetworkItemStackDescriptor = field(until=975)
+    item: ItemInstance = field(until=431)
+    item: NetworkItemStackDescriptor = field(since=431, until=975)
     item: SerializedNetworkItemStackDescriptor = field(since=975)
     slot: int32 = field(type=uint8)
     selected_slot: int32 = field(type=uint8)
@@ -427,10 +437,16 @@ class MobEquipmentPacket:
 @packet(id=32, until=1001)
 class MobArmorEquipmentPacket:
     runtime_id: ActorRuntimeID
-    head: NetworkItemStackDescriptor
-    torso: NetworkItemStackDescriptor
-    legs: NetworkItemStackDescriptor
-    feet: NetworkItemStackDescriptor
+    with field(until=431):
+        head: ItemInstance
+        torso: ItemInstance
+        legs: ItemInstance
+        feet: ItemInstance
+    with field(since=431):
+        head: NetworkItemStackDescriptor
+        torso: NetworkItemStackDescriptor
+        legs: NetworkItemStackDescriptor
+        feet: NetworkItemStackDescriptor
     body: NetworkItemStackDescriptor = field(since=712)
 
 

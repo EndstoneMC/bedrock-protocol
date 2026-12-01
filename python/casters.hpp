@@ -334,12 +334,11 @@ struct type_caster<bedrock::protocol::DynamicValue> {
     }
 };
 
-template <>
-struct type_caster<bedrock::protocol::CompoundTagData> {
+template <typename Tag>
+struct compound_tag_caster {
     using CompoundTag = bedrock::protocol::CompoundTag;
-    using CompoundTagData = bedrock::protocol::CompoundTagData;
 
-    NB_TYPE_CASTER(CompoundTagData, const_name("bedrock_protocol.nbt.CompoundTag"))
+    NB_TYPE_CASTER(Tag, const_name("bedrock_protocol.nbt.CompoundTag"))
 
     bool from_python(handle src, uint8_t flags, cleanup_list *cleanup) noexcept
     {
@@ -347,15 +346,22 @@ struct type_caster<bedrock::protocol::CompoundTagData> {
         if (!caster.from_python(src, flags, cleanup)) {
             return false;
         }
-        value = CompoundTagData{caster.operator cast_t<CompoundTag>()};
+        value = Tag{caster.operator cast_t<CompoundTag>()};
         return true;
     }
 
-    static handle from_cpp(const CompoundTagData &value, rv_policy, cleanup_list *cleanup) noexcept
+    static handle from_cpp(const Tag &value, rv_policy, cleanup_list *cleanup) noexcept
     {
         return make_caster<CompoundTag>::from_cpp(static_cast<const CompoundTag &>(value), rv_policy::copy, cleanup);
     }
 };
+
+template <>
+struct type_caster<bedrock::protocol::CompoundTagData> : compound_tag_caster<bedrock::protocol::CompoundTagData> {};
+
+template <>
+struct type_caster<bedrock::protocol::LittleEndianCompoundTag>
+    : compound_tag_caster<bedrock::protocol::LittleEndianCompoundTag> {};
 
 template <>
 struct type_caster<bedrock::protocol::Tag> {

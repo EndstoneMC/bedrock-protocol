@@ -7,7 +7,13 @@ from protocol import field, int16, int32, packet, type, uint8, uint16, uvarint32
 from protocol.common import BlockRuntimeId
 from protocol.crafting import RecipeNetId, SerializedRecipeIngredient
 from protocol.inventory import ContainerEnumName, FullContainerName
-from protocol.item import CreativeItemNetId, ItemStackNetId, ItemStackRequestId, SerializedNetworkItemInstanceDescriptor
+from protocol.item import (
+    CreativeItemNetId,
+    ItemInstance,
+    ItemStackNetId,
+    ItemStackRequestId,
+    SerializedNetworkItemInstanceDescriptor,
+)
 from protocol.molang import MolangVersion
 from protocol.telemetry import LegacyTextProcessingEventOrigin, TextProcessingEventOrigin
 from protocol.text import RedactableString
@@ -565,7 +571,8 @@ class ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING:
 
 @type(until=2168)
 class ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING:
-    craft_results: list[SerializedNetworkItemInstanceDescriptor]
+    craft_results: list[ItemInstance] = field(until=431)
+    craft_results: list[SerializedNetworkItemInstanceDescriptor] = field(since=431)
     num_crafts: uint8
 
 

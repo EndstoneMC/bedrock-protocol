@@ -1,0 +1,59 @@
+[
+ {
+  "id": "empty_inputs_and_outputs",
+  "value": {
+   "container_id": 1,
+   "type": 1,
+   "uuid": "0575c61f-a5da-4b7f-9961-ffda2908861e",
+   "inputs": [],
+   "outputs": []
+  },
+  "bytes": "01027f4bdaa51fc675051e860829daff61990000"
+ },
+ {
+  "id": "items_and_empty_slot",
+  "value": {
+   "container_id": 119,
+   "type": 2,
+   "uuid": "11223344-5566-7788-99aa-bbccddeeff00",
+   "inputs": [
+    {
+     "id": 345,
+     "aux_value": 1283,
+     "nbt_size": 0,
+     "nbt_version": 0,
+     "tag": "{}",
+     "legacy_tag": "{}",
+     "can_place_on": [],
+     "can_destroy": [],
+     "blocking_ticks": 0
+    },
+    {
+     "id": 0,
+     "aux_value": 0,
+     "nbt_size": 0,
+     "nbt_version": 0,
+     "tag": "{}",
+     "legacy_tag": "{}",
+     "can_place_on": [],
+     "can_destroy": [],
+     "blocking_ticks": 0
+    }
+   ],
+   "outputs": [
+    {
+     "id": 345,
+     "aux_value": 1026,
+     "nbt_size": 0,
+     "nbt_version": 0,
+     "tag": "{}",
+     "legacy_tag": "{}",
+     "can_place_on": [],
+     "can_destroy": [],
+     "blocking_ticks": 0
+    }
+   ]
+  },
+  "bytes": "7704887766554433221100ffeeddccbbaa9902b2058614000000000001b205841000000000"
+ }
+]

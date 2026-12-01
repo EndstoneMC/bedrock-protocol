@@ -1698,8 +1698,12 @@ class ReflectionCtx:
                 return IntegerSchema(alias.primitive.name, encoded)
             case BuiltinRef(builtin=builtin) if builtin.name == "UUID":
                 return UUIDSchema()
-            case BuiltinRef(builtin=builtin) if builtin.name in ("CompoundTag", "CompoundTagData"):
-                return CompoundTagCase(CompoundTagSchema(builtin.name == "CompoundTag"))
+            case BuiltinRef(builtin=builtin) if builtin.name in (
+                "CompoundTag",
+                "CompoundTagData",
+                "LittleEndianCompoundTag",
+            ):
+                return CompoundTagCase(CompoundTagSchema(builtin.name != "CompoundTagData"))
             case BuiltinRef(builtin=builtin) if builtin.name == "DynamicValue":
                 return DynamicValueSchema()
             case EnumRef(enum=enum, encoded=encoded) if enum.name in CaseForm.PLAIN_ENUMS:

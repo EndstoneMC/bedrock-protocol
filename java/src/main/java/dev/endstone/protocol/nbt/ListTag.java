@@ -12,21 +12,22 @@ import org.jetbrains.annotations.NotNull;
 
 /** A list tag; every element has the element type, and an empty list may name any type. */
 public final class ListTag extends AbstractList<Tag> implements CollectionTag {
-  public static final @NotNull TagType<ListTag> TYPE =
-      buf -> {
-        int id = ByteBufCodec.readUnsignedByte(buf);
-        long count = ByteBufCodec.readVarint32Count(buf);
-        TagType<?> elementType = TagTypes.getType(id);
-        if (elementType == null || (count > 0 && id == TAG_END)) {
-          throw DecodeException.unknownValue(buf.readerIndex());
-        }
-        int size = ByteBufCodec.toCount(buf, count);
-        List<Tag> elements = new ArrayList<>(ByteBufCodec.initialCapacity(size));
-        for (int i = 0; i < size; i++) {
-          elements.add(elementType.decode(buf));
-        }
-        return new ListTag((byte) id, elements);
-      };
+  public static final @NotNull TagType<ListTag> TYPE = buf -> decode(buf, NbtEncoding.NETWORK);
+
+  static ListTag decode(ByteBuf buf, NbtEncoding encoding) {
+    int id = ByteBufCodec.readUnsignedByte(buf);
+    int count = encoding.readInt(buf);
+    TagType<?> elementType = TagTypes.getType(id, encoding);
+    if (elementType == null || (count > 0 && id == TAG_END)) {
+      throw DecodeException.unknownValue(buf.readerIndex());
+    }
+    int size = ByteBufCodec.toCount(buf, count);
+    List<Tag> elements = new ArrayList<>(ByteBufCodec.initialCapacity(size));
+    for (int i = 0; i < size; i++) {
+      elements.add(elementType.decode(buf));
+    }
+    return new ListTag((byte) id, elements);
+  }
 
   private final List<Tag> list = new ArrayList<>();
   private byte elementType;
@@ -48,10 +49,14 @@ public final class ListTag extends AbstractList<Tag> implements CollectionTag {
 
   @Override
   public void encode(@NotNull ByteBuf buf) {
+    encode(buf, NbtEncoding.NETWORK);
+  }
+
+  void encode(ByteBuf buf, NbtEncoding encoding) {
     buf.writeByte(elementType);
-    ByteBufCodec.writeVarInt(buf, list.size());
+    encoding.writeInt(buf, list.size());
     for (Tag element : list) {
-      element.encode(buf);
+      encoding.encodePayload(buf, element);
     }
   }
 

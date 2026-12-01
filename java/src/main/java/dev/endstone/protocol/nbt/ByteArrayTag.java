@@ -1,6 +1,5 @@
 package dev.endstone.protocol.nbt;
 
-import dev.endstone.protocol.ByteBufCodec;
 import dev.endstone.protocol.DecodeException;
 import io.netty.buffer.ByteBuf;
 import java.util.Arrays;
@@ -11,16 +10,17 @@ import org.jetbrains.annotations.Nullable;
 
 /** A byte array tag; two compare equal when their bytes do. */
 public final class ByteArrayTag implements CollectionTag {
-  public static final @NotNull TagType<ByteArrayTag> TYPE =
-      buf -> {
-        int count = ByteBufCodec.toCount(buf, ByteBufCodec.readVarint32Count(buf));
-        if (count > buf.readableBytes()) {
-          throw DecodeException.truncated(buf.readerIndex());
-        }
-        byte[] data = new byte[count];
-        buf.readBytes(data);
-        return new ByteArrayTag(data);
-      };
+  public static final @NotNull TagType<ByteArrayTag> TYPE = buf -> decode(buf, NbtEncoding.NETWORK);
+
+  static ByteArrayTag decode(ByteBuf buf, NbtEncoding encoding) {
+    int count = encoding.readCount(buf);
+    if (count > buf.readableBytes()) {
+      throw DecodeException.truncated(buf.readerIndex());
+    }
+    byte[] data = new byte[count];
+    buf.readBytes(data);
+    return new ByteArrayTag(data);
+  }
 
   private final byte @NotNull [] data;
 
@@ -30,7 +30,11 @@ public final class ByteArrayTag implements CollectionTag {
 
   @Override
   public void encode(@NotNull ByteBuf buf) {
-    ByteBufCodec.writeVarInt(buf, data.length);
+    encode(buf, NbtEncoding.NETWORK);
+  }
+
+  void encode(ByteBuf buf, NbtEncoding encoding) {
+    encoding.writeInt(buf, data.length);
     buf.writeBytes(data);
   }
 

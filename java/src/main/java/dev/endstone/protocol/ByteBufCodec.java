@@ -3,6 +3,7 @@ package dev.endstone.protocol;
 import dev.endstone.protocol.datastore.DynamicValue;
 import dev.endstone.protocol.nbt.CompoundTag;
 import dev.endstone.protocol.nbt.CompoundTagData;
+import dev.endstone.protocol.nbt.LittleEndianCompoundTag;
 import dev.endstone.protocol.nbt.Tag;
 import dev.endstone.protocol.nbt.TagType;
 import dev.endstone.protocol.nbt.TagTypes;
@@ -238,7 +239,18 @@ public final class ByteBufCodec {
 
   /** Reads a length-prefixed string; bytes that are not well-formed UTF-8 become U+DC80..U+DCFF. */
   public static @NotNull String readString(@NotNull ByteBuf buf) {
-    byte[] bytes = readByteArray(buf);
+    return decodeUtf8(readByteArray(buf));
+  }
+
+  public static @NotNull String readShortStringLE(@NotNull ByteBuf buf) {
+    int length = readUnsignedShortLE(buf);
+    need(buf, length);
+    byte[] bytes = new byte[length];
+    buf.readBytes(bytes);
+    return decodeUtf8(bytes);
+  }
+
+  private static String decodeUtf8(byte[] bytes) {
     StringBuilder out = new StringBuilder(bytes.length);
     int i = 0;
     while (i < bytes.length) {
@@ -294,6 +306,15 @@ public final class ByteBufCodec {
    */
   public static void writeString(@NotNull ByteBuf buf, @NotNull String value) {
     writeByteArray(buf, utf8(value));
+  }
+
+  public static void writeShortStringLE(@NotNull ByteBuf buf, @NotNull String value) {
+    byte[] bytes = utf8(value);
+    if (bytes.length > 0xFFFF) {
+      throw new IllegalArgumentException("string length exceeds uint16");
+    }
+    buf.writeShortLE(bytes.length);
+    buf.writeBytes(bytes);
   }
 
   public static @NotNull UUID readUuid(@NotNull ByteBuf buf) {
@@ -427,6 +448,15 @@ public final class ByteBufCodec {
 
   public static void writeCompoundTagData(@NotNull ByteBuf buf, @NotNull CompoundTagData value) {
     value.tag().encode(buf);
+  }
+
+  public static @NotNull LittleEndianCompoundTag readLittleEndianCompoundTag(@NotNull ByteBuf buf) {
+    return LittleEndianCompoundTag.decode(buf);
+  }
+
+  public static void writeLittleEndianCompoundTag(
+      @NotNull ByteBuf buf, @NotNull LittleEndianCompoundTag value) {
+    value.encode(buf);
   }
 
   public static @NotNull DynamicValue readDynamicValue(@NotNull ByteBuf buf) {

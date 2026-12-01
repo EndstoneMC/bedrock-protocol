@@ -15,6 +15,7 @@ import dev.endstone.protocol.nbt.FloatTag;
 import dev.endstone.protocol.nbt.IntArrayTag;
 import dev.endstone.protocol.nbt.IntTag;
 import dev.endstone.protocol.nbt.ListTag;
+import dev.endstone.protocol.nbt.LittleEndianCompoundTag;
 import dev.endstone.protocol.nbt.LongTag;
 import dev.endstone.protocol.nbt.ShortTag;
 import dev.endstone.protocol.nbt.StringTag;
@@ -607,6 +608,9 @@ final class CaseLoader {
     }
     if (cls == CompoundTagData.class) {
       return new CompoundTagData(compound(json, path));
+    }
+    if (cls == LittleEndianCompoundTag.class) {
+      return new LittleEndianCompoundTag(compound(json, path));
     }
     if (cls == DynamicValue.class) {
       return dynamic(json, path);

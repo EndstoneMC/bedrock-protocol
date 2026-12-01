@@ -1,0 +1,371 @@
+[
+ {
+  "id": "inventory_mismatch_with_legacy_slots",
+  "value": {
+   "legacy_request_id": -2,
+   "legacy_set_item_slots": [
+    {
+     "container_enum": 6,
+     "slots": "\\x01\\x02"
+    }
+   ],
+   "transaction": {
+    "__class__": "InventoryMismatchData",
+    "transaction": {
+     "has_net_ids": true,
+     "actions": [],
+     "actions_with_net_ids": [
+      {
+       "action": {
+        "source": {
+         "type": 1,
+         "container_id": 0,
+         "flags": 0
+        },
+        "slot": 2,
+        "from_item_descriptor": {
+         "id": 0,
+         "aux_value": 0,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        },
+        "to_item_descriptor": {
+         "id": 1,
+         "aux_value": 64,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        }
+       },
+       "net_id": {
+        "raw_id": 9
+       }
+      }
+     ]
+    }
+   }
+  },
+  "bytes": "0301060201020101010102000280010000000012"
+ },
+ {
+  "id": "odd_legacy_request_id_without_slots",
+  "value": {
+   "legacy_request_id": -3,
+   "legacy_set_item_slots": [],
+   "transaction": {
+    "__class__": "InventoryMismatchData",
+    "transaction": {
+     "has_net_ids": true,
+     "actions": [],
+     "actions_with_net_ids": [
+      {
+       "action": {
+        "source": {
+         "type": 1,
+         "container_id": 0,
+         "flags": 0
+        },
+        "slot": 2,
+        "from_item_descriptor": {
+         "id": 0,
+         "aux_value": 0,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        },
+        "to_item_descriptor": {
+         "id": 1,
+         "aux_value": 64,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        }
+       },
+       "net_id": {
+        "raw_id": 9
+       }
+      }
+     ]
+    }
+   }
+  },
+  "bytes": "050101010102000280010000000012"
+ },
+ {
+  "id": "item_use_arm",
+  "value": {
+   "legacy_request_id": 0,
+   "legacy_set_item_slots": [],
+   "transaction": {
+    "__class__": "CerealizedItemUseInventoryTransaction",
+    "transaction": {
+     "has_net_ids": true,
+     "actions": [],
+     "actions_with_net_ids": [
+      {
+       "action": {
+        "source": {
+         "type": 2,
+         "container_id": 0,
+         "flags": 1
+        },
+        "slot": 2,
+        "from_item_descriptor": {
+         "id": 0,
+         "aux_value": 0,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        },
+        "to_item_descriptor": {
+         "id": 1,
+         "aux_value": 64,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        }
+       },
+       "net_id": {
+        "raw_id": 9
+       }
+      }
+     ]
+    },
+    "action_type": 1,
+    "pos": {
+     "x": 1,
+     "y": 2,
+     "z": 3
+    },
+    "face": 4,
+    "slot": 5,
+    "item": {
+     "id": 1,
+     "aux_value": 64,
+     "nbt_size": 0,
+     "nbt_version": 0,
+     "tag": "{}",
+     "legacy_tag": "{}",
+     "can_place_on": [],
+     "can_destroy": [],
+     "blocking_ticks": 0
+    },
+    "from_pos": {
+     "x": 1.0,
+     "y": 2.0,
+     "z": 3.0
+    },
+    "click_pos": {
+     "x": 0.5,
+     "y": 0.25,
+     "z": 0.75
+    },
+    "target_block_id": 2150698529
+   }
+  },
+  "bytes": "0002010102010200028001000000001201020206080a028001000000000000803f00000040000040400000003f0000803e0000403fa19cc48108"
+ },
+ {
+  "id": "item_use_on_actor_arm",
+  "value": {
+   "legacy_request_id": 0,
+   "legacy_set_item_slots": [],
+   "transaction": {
+    "__class__": "ItemUseOnActorInventoryTransaction",
+    "transaction": {
+     "has_net_ids": true,
+     "actions": [],
+     "actions_with_net_ids": []
+    },
+    "runtime_id": 7,
+    "action_type": 1,
+    "slot": 2,
+    "item": {
+     "id": 1,
+     "aux_value": 64,
+     "nbt_size": 0,
+     "nbt_version": 0,
+     "tag": "{}",
+     "legacy_tag": "{}",
+     "can_place_on": [],
+     "can_destroy": [],
+     "blocking_ticks": 0
+    },
+    "from_pos": {
+     "x": 1.0,
+     "y": 2.0,
+     "z": 3.0
+    },
+    "hit_pos": {
+     "x": 0.5,
+     "y": 0.25,
+     "z": 0.75
+    }
+   }
+  },
+  "bytes": "00030100070104028001000000000000803f00000040000040400000003f0000803e0000403f"
+ },
+ {
+  "id": "item_release_arm",
+  "value": {
+   "legacy_request_id": 0,
+   "legacy_set_item_slots": [],
+   "transaction": {
+    "__class__": "ItemReleaseInventoryTransaction",
+    "transaction": {
+     "has_net_ids": true,
+     "actions": [],
+     "actions_with_net_ids": []
+    },
+    "action_type": 1,
+    "slot": 2,
+    "item": {
+     "id": 1,
+     "aux_value": 64,
+     "nbt_size": 0,
+     "nbt_version": 0,
+     "tag": "{}",
+     "legacy_tag": "{}",
+     "can_place_on": [],
+     "can_destroy": [],
+     "blocking_ticks": 0
+    },
+    "from_pos": {
+     "x": 1.0,
+     "y": 2.0,
+     "z": 3.0
+    }
+   }
+  },
+  "bytes": "000401000104028001000000000000803f0000004000004040"
+ },
+ {
+  "id": "item_without_net_id",
+  "value": {
+   "legacy_request_id": 0,
+   "legacy_set_item_slots": [],
+   "transaction": {
+    "__class__": "NormalTransactionData",
+    "transaction": {
+     "has_net_ids": true,
+     "actions": [],
+     "actions_with_net_ids": [
+      {
+       "action": {
+        "source": {
+         "type": 0,
+         "container_id": 12,
+         "flags": 0
+        },
+        "slot": 3,
+        "from_item_descriptor": {
+         "id": 323,
+         "aux_value": 770,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        },
+        "to_item_descriptor": {
+         "id": 1,
+         "aux_value": 64,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        }
+       },
+       "net_id": {
+        "raw_id": 0
+       }
+      }
+     ]
+    }
+   }
+  },
+  "bytes": "000001010018038605840c000000000280010000000000"
+ },
+ {
+  "id": "source_non_implemented_feature",
+  "value": {
+   "legacy_request_id": 0,
+   "legacy_set_item_slots": [],
+   "transaction": {
+    "__class__": "NormalTransactionData",
+    "transaction": {
+     "has_net_ids": true,
+     "actions": [],
+     "actions_with_net_ids": [
+      {
+       "action": {
+        "source": {
+         "type": 99999,
+         "container_id": 119,
+         "flags": 0
+        },
+        "slot": 3,
+        "from_item_descriptor": {
+         "id": 323,
+         "aux_value": 770,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        },
+        "to_item_descriptor": {
+         "id": 1,
+         "aux_value": 64,
+         "nbt_size": 0,
+         "nbt_version": 0,
+         "tag": "{}",
+         "legacy_tag": "{}",
+         "can_place_on": [],
+         "can_destroy": [],
+         "blocking_ticks": 0
+        }
+       },
+       "net_id": {
+        "raw_id": 0
+       }
+      }
+     ]
+    }
+   }
+  },
+  "bytes": "000001019f8d06ee01038605840c000000000280010000000000"
+ }
+]

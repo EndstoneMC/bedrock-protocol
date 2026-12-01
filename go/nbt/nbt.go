@@ -1,4 +1,4 @@
-// Package nbt holds the network NBT tags: little-endian, with varint ints, longs and lengths.
+// Package nbt holds the network and fixed little-endian forms of NBT tags.
 package nbt
 
 import (
@@ -28,6 +28,13 @@ const (
 
 const maxNestingDepth = 512
 
+type encoding uint8
+
+const (
+	networkEncoding encoding = iota
+	littleEndianEncoding
+)
+
 // Tag is one of the tag types this package declares.
 type Tag interface {
 	Type() Type
@@ -52,6 +59,8 @@ type (
 	IntArrayTag []int32
 	// CompoundTagData is a compound's entries and its End, with no root type or name.
 	CompoundTagData map[string]Tag
+	// LittleEndianCompoundTag is a named compound encoded with fixed-width numbers and lengths.
+	LittleEndianCompoundTag map[string]Tag
 )
 
 func (ByteTag) Type() Type      { return TypeByte }
@@ -80,13 +89,22 @@ func (IntArrayTag) isTag()  {}
 
 // ReadCompoundTag reads a root compound, dropping its name.
 func ReadCompoundTag(r *stream.Reader) CompoundTag {
+	return networkEncoding.readNamedCompound(r)
+}
+
+// ReadLittleEndianCompoundTag reads a fixed little-endian root compound, dropping its name.
+func ReadLittleEndianCompoundTag(r *stream.Reader) LittleEndianCompoundTag {
+	return LittleEndianCompoundTag(littleEndianEncoding.readNamedCompound(r))
+}
+
+func (form encoding) readNamedCompound(r *stream.Reader) CompoundTag {
 	rootType := Type(r.ReadUint8())
 	if rootType == TypeEnd || rootType > TypeIntArray {
 		r.Fail(stream.ErrUnknownValue)
 		return nil
 	}
-	r.ReadString()
-	compound, isCompound := readPayload(r, rootType, 0).(CompoundTag)
+	form.readString(r)
+	compound, isCompound := form.readPayload(r, rootType, 0).(CompoundTag)
 	if !isCompound {
 		r.Fail(stream.ErrUnknownValue)
 	}
@@ -95,20 +113,59 @@ func ReadCompoundTag(r *stream.Reader) CompoundTag {
 
 // WriteCompoundTag writes a root compound with an empty name.
 func WriteCompoundTag(w *stream.Writer, compound CompoundTag) {
+	networkEncoding.writeNamedCompound(w, compound)
+}
+
+// WriteLittleEndianCompoundTag writes a fixed little-endian root compound with an empty name.
+func WriteLittleEndianCompoundTag(w *stream.Writer, compound LittleEndianCompoundTag) {
+	littleEndianEncoding.writeNamedCompound(w, compound)
+}
+
+func (form encoding) writeNamedCompound(w *stream.Writer, compound map[string]Tag) {
 	w.WriteUint8(uint8(TypeCompound))
-	w.WriteString("")
-	writeCompound(w, compound)
+	form.writeString(w, "")
+	form.writeCompound(w, compound)
 }
 
 func ReadCompoundTagData(r *stream.Reader) CompoundTagData {
-	return CompoundTagData(readCompound(r, 0))
+	return CompoundTagData(networkEncoding.readCompound(r, 0))
 }
 
 func WriteCompoundTagData(w *stream.Writer, data CompoundTagData) {
-	writeCompound(w, data)
+	networkEncoding.writeCompound(w, data)
 }
 
-func readPayload(r *stream.Reader, tagType Type, depth int) Tag {
+func (form encoding) readInt32(r *stream.Reader) int32 {
+	if form == littleEndianEncoding {
+		return r.ReadInt32()
+	}
+	return r.ReadVarint32()
+}
+
+func (form encoding) readInt64(r *stream.Reader) int64 {
+	if form == littleEndianEncoding {
+		return r.ReadInt64()
+	}
+	return r.ReadVarint64()
+}
+
+func (form encoding) readString(r *stream.Reader) string {
+	if form == networkEncoding {
+		return r.ReadString()
+	}
+	length := int(r.ReadUint16())
+	if length > r.Remaining() {
+		r.Fail(stream.ErrTruncated)
+		return ""
+	}
+	data := make([]byte, length)
+	for i := range data {
+		data[i] = r.ReadUint8()
+	}
+	return string(data)
+}
+
+func (form encoding) readPayload(r *stream.Reader, tagType Type, depth int) Tag {
 	if depth > maxNestingDepth {
 		r.Fail(stream.ErrOutOfRange)
 		return nil
@@ -119,32 +176,36 @@ func readPayload(r *stream.Reader, tagType Type, depth int) Tag {
 	case TypeShort:
 		return ShortTag(r.ReadInt16())
 	case TypeInt:
-		return IntTag(r.ReadVarint32())
+		return IntTag(form.readInt32(r))
 	case TypeInt64:
-		return Int64Tag(r.ReadVarint64())
+		return Int64Tag(form.readInt64(r))
 	case TypeFloat:
 		return FloatTag(r.ReadFloat())
 	case TypeDouble:
 		return DoubleTag(r.ReadDouble())
 	case TypeString:
-		return StringTag(r.ReadString())
+		return StringTag(form.readString(r))
 	case TypeByteArray:
-		count := readArrayCount(r)
+		count := form.readArrayCount(r, 1)
 		out := slices.Grow(ByteArrayTag(nil), count)
 		for range count {
 			out = append(out, r.ReadUint8())
 		}
 		return out
 	case TypeIntArray:
-		count := readArrayCount(r)
+		width := 1
+		if form == littleEndianEncoding {
+			width = 4
+		}
+		count := form.readArrayCount(r, width)
 		out := slices.Grow(IntArrayTag(nil), count)
 		for range count {
-			out = append(out, r.ReadVarint32())
+			out = append(out, form.readInt32(r))
 		}
 		return out
 	case TypeList:
 		elementType := Type(r.ReadUint8())
-		count := r.ReadVarint32()
+		count := form.readInt32(r)
 		if elementType > TypeIntArray || count > 0 && elementType == TypeEnd {
 			r.Fail(stream.ErrUnknownValue)
 			return nil
@@ -155,7 +216,7 @@ func readPayload(r *stream.Reader, tagType Type, depth int) Tag {
 		}
 		out := ListTag{ElementType: elementType, Elements: slices.Grow([]Tag(nil), stream.InitialCapacity(int(count)))}
 		for range count {
-			element := readPayload(r, elementType, depth+1)
+			element := form.readPayload(r, elementType, depth+1)
 			if r.Failed() {
 				return nil
 			}
@@ -163,26 +224,26 @@ func readPayload(r *stream.Reader, tagType Type, depth int) Tag {
 		}
 		return out
 	case TypeCompound:
-		return readCompound(r, depth)
+		return form.readCompound(r, depth)
 	}
 	r.Fail(stream.ErrUnknownValue)
 	return nil
 }
 
-func readArrayCount(r *stream.Reader) int {
-	count := r.ReadVarint32()
+func (form encoding) readArrayCount(r *stream.Reader, elementWidth int) int {
+	count := form.readInt32(r)
 	if count < 0 {
 		r.Fail(stream.ErrOutOfRange)
 		return 0
 	}
-	if int(count) > r.Remaining() {
+	if int(count) > r.Remaining()/elementWidth {
 		r.Fail(stream.ErrTruncated)
 		return 0
 	}
 	return int(count)
 }
 
-func readCompound(r *stream.Reader, depth int) CompoundTag {
+func (form encoding) readCompound(r *stream.Reader, depth int) CompoundTag {
 	var out CompoundTag
 	for {
 		entryType := Type(r.ReadUint8())
@@ -193,8 +254,8 @@ func readCompound(r *stream.Reader, depth int) CompoundTag {
 			r.Fail(stream.ErrUnknownValue)
 			return nil
 		}
-		name := r.ReadString()
-		entry := readPayload(r, entryType, depth+1)
+		name := form.readString(r)
+		entry := form.readPayload(r, entryType, depth+1)
 		if r.Failed() {
 			return nil
 		}
@@ -207,31 +268,62 @@ func readCompound(r *stream.Reader, depth int) CompoundTag {
 	}
 }
 
-func writePayload(w *stream.Writer, tag Tag) {
+func (form encoding) writeInt32(w *stream.Writer, value int32) {
+	if form == littleEndianEncoding {
+		w.WriteInt32(value)
+		return
+	}
+	w.WriteVarint32(value)
+}
+
+func (form encoding) writeInt64(w *stream.Writer, value int64) {
+	if form == littleEndianEncoding {
+		w.WriteInt64(value)
+		return
+	}
+	w.WriteVarint64(value)
+}
+
+func (form encoding) writeString(w *stream.Writer, value string) {
+	if form == networkEncoding {
+		w.WriteString(value)
+		return
+	}
+	if len(value) > math.MaxUint16 {
+		w.Fail(stream.ErrOutOfRange)
+		return
+	}
+	w.WriteUint16(uint16(len(value)))
+	for i := range len(value) {
+		w.WriteUint8(value[i])
+	}
+}
+
+func (form encoding) writePayload(w *stream.Writer, tag Tag) {
 	switch tag := tag.(type) {
 	case ByteTag:
 		w.WriteUint8(uint8(tag))
 	case ShortTag:
 		w.WriteInt16(int16(tag))
 	case IntTag:
-		w.WriteVarint32(int32(tag))
+		form.writeInt32(w, int32(tag))
 	case Int64Tag:
-		w.WriteVarint64(int64(tag))
+		form.writeInt64(w, int64(tag))
 	case FloatTag:
 		w.WriteFloat(float32(tag))
 	case DoubleTag:
 		w.WriteDouble(float64(tag))
 	case StringTag:
-		w.WriteString(string(tag))
+		form.writeString(w, string(tag))
 	case ByteArrayTag:
-		writeCount(w, len(tag))
+		form.writeCount(w, len(tag))
 		for _, element := range tag {
 			w.WriteUint8(element)
 		}
 	case IntArrayTag:
-		writeCount(w, len(tag))
+		form.writeCount(w, len(tag))
 		for _, element := range tag {
-			w.WriteVarint32(element)
+			form.writeInt32(w, element)
 		}
 	case ListTag:
 		elementType := tag.ElementType
@@ -243,30 +335,30 @@ func writePayload(w *stream.Writer, tag Tag) {
 			return
 		}
 		w.WriteUint8(uint8(elementType))
-		writeCount(w, len(tag.Elements))
+		form.writeCount(w, len(tag.Elements))
 		for _, element := range tag.Elements {
 			if element == nil || element.Type() != elementType {
 				w.Fail(stream.ErrUnknownValue)
 				return
 			}
-			writePayload(w, element)
+			form.writePayload(w, element)
 		}
 	case CompoundTag:
-		writeCompound(w, tag)
+		form.writeCompound(w, tag)
 	default:
 		w.Fail(stream.ErrUnknownValue)
 	}
 }
 
-func writeCount(w *stream.Writer, count int) {
+func (form encoding) writeCount(w *stream.Writer, count int) {
 	if count > math.MaxInt32 {
 		w.Fail(stream.ErrOutOfRange)
 		return
 	}
-	w.WriteVarint32(int32(count))
+	form.writeInt32(w, int32(count))
 }
 
-func writeCompound(w *stream.Writer, compound map[string]Tag) {
+func (form encoding) writeCompound(w *stream.Writer, compound map[string]Tag) {
 	for _, name := range slices.Sorted(maps.Keys(compound)) {
 		entry := compound[name]
 		if entry == nil {
@@ -274,8 +366,8 @@ func writeCompound(w *stream.Writer, compound map[string]Tag) {
 			return
 		}
 		w.WriteUint8(uint8(entry.Type()))
-		w.WriteString(name)
-		writePayload(w, entry)
+		form.writeString(w, name)
+		form.writePayload(w, entry)
 	}
 	w.WriteUint8(uint8(TypeEnd))
 }

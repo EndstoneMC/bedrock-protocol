@@ -9,7 +9,9 @@ from protocol.common import BlockPos, BlockRuntimeId, Vec3
 from protocol.inventory import ContainerEnumName, ContainerID
 from protocol.item import (
     HandSlot,
+    ItemInstance,
     ItemStackLegacyRequestId,
+    ItemStackNetId,
     NetworkItemStackDescriptor,
     SerializedNetworkItemStackDescriptor,
 )
@@ -63,7 +65,7 @@ class InventorySource:
     flags: InventorySourceFlags | None
 
 
-@type(cereal=False, until=2168)
+@type(cereal=False, since=431, until=2168)
 class InventorySource:
     class InventorySourceFlags(IntEnum, uint32):
         NO_FLAG = 0
@@ -82,7 +84,10 @@ class InventorySource:
 class InventoryAction:
     source: InventorySource
     slot: uvarint32
-    with field(until=1001):
+    with field(until=431):
+        from_item_descriptor: ItemInstance
+        to_item_descriptor: ItemInstance
+    with field(since=431, until=1001):
         from_item_descriptor: NetworkItemStackDescriptor
         to_item_descriptor: NetworkItemStackDescriptor
     with field(since=1001):
@@ -90,7 +95,7 @@ class InventoryAction:
         to_item_descriptor: SerializedNetworkItemStackDescriptor
 
 
-@type(cereal=False, until=2168)
+@type(cereal=False, since=431, until=2168)
 class InventoryAction:
     source: InventorySource = field(cereal=False)
     slot: uvarint32
@@ -98,6 +103,20 @@ class InventoryAction:
     to_item_descriptor: NetworkItemStackDescriptor
 
 
+@type(until=431)
+class InventoryActionWithNetId:
+    action: InventoryAction
+    net_id: ItemStackNetId
+
+
+@type(until=431)
+class InventoryTransaction:
+    has_net_ids: bool
+    actions: list[InventoryAction] = field(when=lambda t: not t.has_net_ids)
+    actions_with_net_ids: list[InventoryActionWithNetId] = field(when=lambda t: t.has_net_ids)
+
+
+@type(since=431)
 class InventoryTransaction:
     _true: Literal[True] = field(since=1001, until=2193)
     actions: list[InventoryAction]
@@ -138,7 +157,8 @@ class ItemUseInventoryTransaction:
     pos: NetworkBlockPosition
     face: varint32
     slot: varint32
-    item: NetworkItemStackDescriptor
+    item: ItemInstance = field(until=431)
+    item: NetworkItemStackDescriptor = field(since=431)
     from_pos: Vec3
     click_pos: Vec3
     target_block_id: BlockRuntimeId
@@ -219,13 +239,15 @@ class ItemUseInventoryTransaction:
 
 @type(cereal=False, until=944)
 class ItemUseInventoryTransaction:
-    actions: list[InventoryAction] = field(cereal=False)
+    transaction: InventoryTransaction = field(until=431)
+    actions: list[InventoryAction] = field(cereal=False, since=431)
     action_type: ItemUseInventoryTransaction.ActionType = field(type=uvarint32)
     trigger_type: ItemUseInventoryTransaction.TriggerType = field(type=uvarint32, since=712)
     pos: NetworkBlockPosition
     face: varint32
     slot: varint32
-    item: NetworkItemStackDescriptor
+    item: ItemInstance = field(until=431)
+    item: NetworkItemStackDescriptor = field(since=431)
     from_pos: Vec3
     click_pos: Vec3
     target_block_id: BlockRuntimeId
@@ -260,7 +282,8 @@ class ItemUseOnActorInventoryTransaction:
     runtime_id: ActorRuntimeID
     action_type: ActionType = field(type=uvarint32)
     slot: varint32
-    item: NetworkItemStackDescriptor
+    item: ItemInstance = field(until=431)
+    item: NetworkItemStackDescriptor = field(since=431)
     from_pos: Vec3
     hit_pos: Vec3
 
@@ -291,7 +314,8 @@ class ItemReleaseInventoryTransaction:
     transaction: InventoryTransaction
     action_type: ActionType = field(type=uvarint32)
     slot: varint32
-    item: NetworkItemStackDescriptor
+    item: ItemInstance = field(until=431)
+    item: NetworkItemStackDescriptor = field(since=431)
     from_pos: Vec3
 
 
