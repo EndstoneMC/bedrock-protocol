@@ -655,7 +655,7 @@ class ActorType(IntEnum, int32):
     HOGLIN = 4988
     STRIDER = 4989
     ZOGLIN = 68478
-    PIGLIN_BRUTE = 383
+    PIGLIN_BRUTE = value(383, since=408)
     GOAT = value(4992, since=422)
     with value(since=440):
         GLOW_SQUID = 9089

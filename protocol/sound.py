@@ -332,7 +332,7 @@ class LevelSoundEvent(IntEnum, uint32):
     RECORD_PIGSTEP = 314
     LINK_COMPASS_TO_LODESTONE = 315
     USE_SMITHING_TABLE = 316
-    EQUIP_NETHERITE = 317
+    EQUIP_NETHERITE = value(317, since=408)
     with value(since=428):
         AMBIENT_LOOP_WARPED_FOREST = 318
         AMBIENT_LOOP_SOULSAND_VALLEY = 319
