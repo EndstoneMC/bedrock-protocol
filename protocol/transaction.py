@@ -237,7 +237,7 @@ class ItemUseInventoryTransaction:
     client_cooldown_state: ClientCooldownState
 
 
-@type(cereal=False, until=944)
+@type(cereal=False, since=428, until=944)
 class ItemUseInventoryTransaction:
     transaction: InventoryTransaction = field(until=431)
     actions: list[InventoryAction] = field(cereal=False, since=431)

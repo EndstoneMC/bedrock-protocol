@@ -209,7 +209,7 @@ class DebugInfoPacket:
     data: str
 
 
-@packet(id=164, until=898)
+@packet(id=164, since=428, until=898)
 class ClientboundDebugRendererPacket:
     class Type(IntEnum, uint32):
         INVALID = 0

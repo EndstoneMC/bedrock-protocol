@@ -75,8 +75,9 @@ class PlayerActionType(IntEnum, int32):
     START_SPIN_ATTACK = 23
     STOP_SPIN_ATTACK = 24
     INTERACT_WITH_BLOCK = 25
-    PREDICT_DESTROY_BLOCK = 26
-    CONTINUE_DESTROY_BLOCK = 27
+    with value(since=428):
+        PREDICT_DESTROY_BLOCK = 26
+        CONTINUE_DESTROY_BLOCK = 27
     with value(since=527):
         START_ITEM_USE_ON = 28
         STOP_ITEM_USE_ON = 29
@@ -98,7 +99,7 @@ class PlayerActionType(IntEnum, int32):
     COUNT = auto()
 
 
-@type(until=2168)
+@type(since=428, until=2168)
 class PlayerBlockActionData:
     player_action_type: PlayerActionType
 
@@ -125,7 +126,7 @@ class PlayerBlockActionData:
     facing: varint32
 
 
-@type(until=2168)
+@type(since=428, until=2168)
 class PackedItemUseLegacyInventoryTransaction:
     id: varint32
     slots: list[LegacySetSlot] = field(when=lambda t: t.id < -1 and t.id & 1 == 0)
@@ -168,18 +169,19 @@ class PlayerAuthInputPacket:
         DESCEND_BLOCK = 22
         SNEAK_TOGGLE_DOWN = 23
         PERSIST_SNEAK = 24
-        START_SPRINTING = 25
-        STOP_SPRINTING = 26
-        START_SNEAKING = 27
-        STOP_SNEAKING = 28
-        START_SWIMMING = 29
-        STOP_SWIMMING = 30
-        START_JUMPING = 31
-        START_GLIDING = 32
-        STOP_GLIDING = 33
-        PERFORM_ITEM_INTERACTION = 34
-        PERFORM_BLOCK_ACTIONS = 35
-        PERFORM_ITEM_STACK_REQUEST = 36
+        with value(since=428):
+            START_SPRINTING = 25
+            STOP_SPRINTING = 26
+            START_SNEAKING = 27
+            STOP_SNEAKING = 28
+            START_SWIMMING = 29
+            STOP_SWIMMING = 30
+            START_JUMPING = 31
+            START_GLIDING = 32
+            STOP_GLIDING = 33
+            PERFORM_ITEM_INTERACTION = 34
+            PERFORM_BLOCK_ACTIONS = 35
+            PERFORM_ITEM_STACK_REQUEST = 36
         with value(since=567):
             HANDLED_TELEPORT = 37
         with value(since=575):
@@ -238,13 +240,13 @@ class PlayerAuthInputPacket:
     client_tick: PlayerInputTick
     pos_delta: Vec3
     item_use_transaction: PackedItemUseLegacyInventoryTransaction = field(
-        when=lambda p: p.input_data.test(InputData.PERFORM_ITEM_INTERACTION)
+        since=428, when=lambda p: p.input_data.test(InputData.PERFORM_ITEM_INTERACTION)
     )
     item_stack_request: ItemStackRequestData = field(
-        when=lambda p: p.input_data.test(InputData.PERFORM_ITEM_STACK_REQUEST)
+        since=428, when=lambda p: p.input_data.test(InputData.PERFORM_ITEM_STACK_REQUEST)
     )
     player_block_actions: list[PlayerBlockActionData] = field(
-        when=lambda p: p.input_data.test(InputData.PERFORM_BLOCK_ACTIONS), prefix=varint32
+        since=428, when=lambda p: p.input_data.test(InputData.PERFORM_BLOCK_ACTIONS), prefix=varint32
     )
 
     with field(since=649, when=lambda p: p.input_data.test(InputData.IS_IN_CLIENT_PREDICTED_VEHICLE)):

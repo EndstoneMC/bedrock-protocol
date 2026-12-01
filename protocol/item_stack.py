@@ -51,6 +51,16 @@ class ItemStackRequestActionType(IntEnum, uint8):
     with value(until=486):
         SCREEN_LAB_TABLE_COMBINE = 7
         SCREEN_BEACON_PAYMENT = 8
+    with value(until=428):
+        CRAFT_RECIPE = 9
+        CRAFT_RECIPE_AUTO = 10
+        CRAFT_CREATIVE = 11
+        CRAFT_RECIPE_OPTIONAL = 12
+        CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
+            13, "CraftNonImplemented_DEPRECATEDASKTYLAING", deprecated=True
+        )
+        CRAFT_RESULTS_DEPRECATEDASKTYLAING = value(14, "CraftResults_DEPRECATEDASKTYLAING", deprecated=True)
+    with value(since=428, until=486):
         SCREEN_HUD_MINE_BLOCK = value(9, cpp_name="ScreenHUDMineBlock")
         CRAFT_RECIPE = 10
         CRAFT_RECIPE_AUTO = 11
@@ -63,7 +73,7 @@ class ItemStackRequestActionType(IntEnum, uint8):
             16, "CraftNonImplemented_DEPRECATEDASKTYLAING", deprecated=True
         )
         CRAFT_RESULTS_DEPRECATEDASKTYLAING = value(17, "CraftResults_DEPRECATEDASKTYLAING", deprecated=True)
-    with value(until=471):
+    with value(since=428, until=471):
         CRAFT_NON_IMPLEMENTED_DEPRECATEDASKTYLAING = value(
             14, "CraftNonImplemented_DEPRECATEDASKTYLAING", deprecated=True
         )
@@ -146,7 +156,7 @@ class ItemStackNetResult(IntEnum, uint8):
     INVALID_CRAFT_RESULT_STACK_SIZE = 64
     CANNOT_REMOVE_ITEM = 65
     CANNOT_CONSUME_ITEM = 66
-    SCREEN_STACK_ERROR = 67
+    SCREEN_STACK_ERROR = value(67, since=428)
 
 
 @type(until=2168)
@@ -157,7 +167,7 @@ class ItemStackResponseSlotInfo:
     item_stack_net_id: ItemStackNetId
     custom_name: str = field(until=766)
     custom_name: RedactableString = field(since=766)
-    durability_correction: int16 = field(type=varint32)
+    durability_correction: int16 = field(type=varint32, since=428)
 
 
 @type(since=2168)
@@ -517,7 +527,7 @@ class ItemStackRequestActionBeaconPayment:
     secondary_effect_id: varint32
 
 
-@type(until=2168)
+@type(since=428, until=2168)
 class ItemStackRequestActionMineBlock:
     slot: varint32
     predicted_durability: varint32
@@ -589,6 +599,23 @@ class ItemStackRequestData:
         | ItemStackRequestActionCreate
         | ItemStackRequestActionLabTableCombine
         | ItemStackRequestActionBeaconPayment
+        | ItemStackRequestActionCraftRecipe
+        | ItemStackRequestActionCraftRecipeAuto
+        | ItemStackRequestActionCraftCreative
+        | ItemStackRequestActionCraftRecipeOptional
+        | ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING
+        | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
+    ] = field(until=428)
+    actions: list[
+        ItemStackRequestActionTake
+        | ItemStackRequestActionPlace
+        | ItemStackRequestActionSwap
+        | ItemStackRequestActionDrop
+        | ItemStackRequestActionDestroy
+        | ItemStackRequestActionConsume
+        | ItemStackRequestActionCreate
+        | ItemStackRequestActionLabTableCombine
+        | ItemStackRequestActionBeaconPayment
         | ItemStackRequestActionMineBlock
         | ItemStackRequestActionCraftRecipe
         | ItemStackRequestActionCraftRecipeAuto
@@ -596,7 +623,7 @@ class ItemStackRequestData:
         | ItemStackRequestActionCraftRecipeOptional
         | ItemStackRequestActionCraftNonImplemented_DEPRECATEDASKTYLAING
         | ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING
-    ] = field(until=471)
+    ] = field(since=428, until=471)
     actions: list[
         ItemStackRequestActionTake
         | ItemStackRequestActionPlace

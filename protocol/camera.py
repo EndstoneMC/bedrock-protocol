@@ -96,6 +96,7 @@ class CameraShakeType(IntEnum, uint8):
     ROTATIONAL = 1
 
 
+@type(since=428)
 class CameraShakeAction(IntEnum, uint8):
     ADD = 0
     STOP = 1
@@ -106,7 +107,7 @@ class CameraShakePacket:
     intensity: float
     seconds: float
     shake_type: CameraShakeType
-    shake_action: CameraShakeAction
+    shake_action: CameraShakeAction = field(since=428)
 
 
 class PriorityData:

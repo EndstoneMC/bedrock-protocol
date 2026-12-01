@@ -185,7 +185,8 @@ class MinecraftPacketIds(IntEnum, int32):
         ITEM_REGISTRY_PACKET = 162
     with value(until=671):
         FILTER_TEXT_PACKET = 163
-    CLIENT_BOUND_DEBUG_RENDERER_PACKET = 164
+    with value(since=428):
+        CLIENT_BOUND_DEBUG_RENDERER_PACKET = 164
     with value(since=440):
         SYNC_ACTOR_PROPERTY = 165
         ADD_VOLUME_ENTITY_PACKET = 166

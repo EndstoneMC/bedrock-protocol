@@ -68,7 +68,8 @@ class ActorDamageCause(IntEnum, int32):
     LIGHTNING = 24
     CHARGING = 25
     TEMPERATURE = 26
-    FREEZING = 27
+    with value(since=428):
+        FREEZING = 27
     with value(since=431):
         STALACTITE = 28
         STALAGMITE = 29
@@ -387,8 +388,9 @@ class DeathInfoPacket:
 
 class SyncedPlayerMovementSettings:
     authority_mode: ServerAuthMovementMode = field(type=varint32, until=818)
-    rewind_history_size: varint32
-    server_auth_block_breaking: bool
+    with field(since=428):
+        rewind_history_size: varint32
+        server_auth_block_breaking: bool
 
 
 class PlayerPartyInfo:

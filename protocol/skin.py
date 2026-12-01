@@ -160,7 +160,7 @@ class TintMapColor:
 @type(until=465)
 class SerializedSkinRef:
     id: str
-    play_fab_id: str
+    play_fab_id: str = field(since=428)
     resource_patch: str
     image_width: uint32
     image_height: uint32
