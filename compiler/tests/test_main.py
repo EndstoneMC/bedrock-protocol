@@ -482,7 +482,7 @@ go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 class E(IntEnum, int32):
     Old = value(1, until=3)
     Mid = 2
-    New = value(1, since=3)
+    New = value(1, since=2, synonym=True)
     Alias = value(2, synonym=True)
 
 class H:

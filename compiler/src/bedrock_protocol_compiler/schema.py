@@ -746,11 +746,7 @@ class Schema:
                     ]
                     if alike:
                         number = alike[0]
-                    elif any(
-                        own.get(place, there) != there
-                        for other in holders.get(number, [])
-                        for place, there in placements[other].items()
-                    ):
+                    elif holders.get(number):
                         number = max(seen) + 1
                         if number > HIGHEST[underlying.name]:
                             raise CompilerError(

@@ -1361,13 +1361,13 @@ def test_a_library_value_is_the_members_number_at_the_newest_version(build_packa
     assert model.values == {"A": 2, "B": 1}
 
 
-def test_names_that_never_coexist_share_their_number_as_a_value(build_package):
-    source = HEADER + "class E(IntEnum, uint8):\n    A = value(5, until=3)\n    B = value(5, since=3)\n"
+def test_a_name_whose_number_a_later_name_takes_gets_a_value_above_every_number(build_package):
+    source = HEADER + "class E(IntEnum, uint8):\n    A = value(5, until=3)\n    B = value(5, since=3)\n    C = 4\n"
     schema = Schema(build_package({"a": source}))
     (family,) = schema.order
     (model,) = schema.models(family)
 
-    assert model.values == {"A": 5, "B": 5}
+    assert model.values == {"A": 6, "B": 5, "C": 4}
 
 
 def test_members_numbered_alike_share_a_value(build_package):
@@ -1656,7 +1656,7 @@ def test_an_alias_holds_no_value_a_member_can_clash_with(build_package):
 def test_a_member_beside_the_second_holder_of_a_value_with_no_room_is_rejected(build_package):
     source = (
         HEADER
-        + "class E(IntEnum, uint8):\n    X = value(255, since=4)\n    Z = value(255, since=3, until=4)\n"
+        + "class E(IntEnum, uint8):\n    X = value(255, since=3)\n    Z = value(255, since=3, until=4, synonym=True)\n"
         + "    Z = value(254, until=2)\n    Y = value(255, until=3)\n"
     )
     package = build_package({"a": source})
@@ -2272,14 +2272,14 @@ def test_two_struct_versions_differing_only_in_an_enum_that_gains_a_member_have_
 @pytest.mark.parametrize(
     ("members", "order"),
     [
-        pytest.param("    A = value(5, until=3)\n    B = value(5, since=3)\n", ["B", "A"], id="never live together"),
         pytest.param(
             "    A = value(5, until=5)\n    B = value(5, since=2, synonym=True)\n", ["B", "A"], id="live together"
         ),
         pytest.param(
-            "    A = value(5, until=3)\n    B = value(5, since=2, until=4, synonym=True)\n    C = value(5, since=4)\n",
+            "    A = value(5, until=3)\n    B = value(5, since=2, until=4, synonym=True)\n"
+            "    C = value(5, since=2, synonym=True)\n",
             ["C", "B", "A"],
-            id="one pair live together",
+            id="three live together",
         ),
     ],
 )
@@ -2301,7 +2301,11 @@ def test_members_sharing_a_value_live_at_the_same_newest_version_keep_their_decl
 
 
 def test_members_sharing_a_value_are_reordered_only_within_the_positions_they_hold(build_package):
-    source = HEADER + "class E(IntEnum, uint8):\n    A = value(5, until=3)\n    C = 7\n    B = value(5, since=3)\n"
+    source = (
+        HEADER
+        + "class E(IntEnum, uint8):\n    A = value(5, until=3)\n    C = 7\n"
+        + "    B = value(5, since=2, synonym=True)\n"
+    )
     schema = Schema(build_package({"a": source}))
     (family,) = schema.order
     (model,) = schema.models(family)

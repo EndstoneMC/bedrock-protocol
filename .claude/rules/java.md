@@ -36,7 +36,7 @@ paths:
 - Name a packet's id accessor `getPacketId()`, and fail the compile when a generated accessor, selector, codec class or codec constant would equal another generated member.
 - Define a type live at the latest version in the bare `java_package`, and any other in the `v<N>` package of the first protocol that held it as `<Name>_v<N>`, `<Name>` being the name the C++ backend declares; a nested type keeps its own name and lives in the model `Schema.owner` names.
 - Fail the compile when two generated files would share a path, as two enums' `<Enum>Numbering` in `internal` can.
-- Make every enum one class holding every member any protocol has, each member valued by its library value, its number at the newest protocol that has it.
+- Make every enum one class holding every member any protocol has, each member valued by its library value (`cpp.md`).
 - Keep `SerializationMode` in `<java_package>.internal`, named by no public member.
 - Give an enum whose members or numbers change at some protocol, when a field or a literal reaches that numbering, a public `<java_package>.internal.<Enum>Numbering` class that maps a library value to the protocol's number, never in the API; the codec throws `IllegalArgumentException` encoding a value the protocol lacks and `DecodeException.unknownValue` decoding a number it cannot place.
 - Check a value on encode only where its encoding is narrower than its field, throwing `IllegalArgumentException` naming the field and the value for one whose cast back differs, or for a packed colour's channel outside 0 to 1.

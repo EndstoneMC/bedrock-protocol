@@ -1644,8 +1644,9 @@ RENUMBERED = (
 NAME_CODED = (
     "class Mode(IntEnum, uint8):\n    A = 0\n    B = 1\n\n@packet(id=7)\nclass P:\n    m: Mode = field(type=str)\n"
 )
-SUCCEEDED = (
-    "class Id(IntEnum, uint8):\n    OLD = value(5, until=3)\n    NEW = value(5, since=3)\n    OTHER = 6\n\n"
+SYNONYMS = (
+    "class Id(IntEnum, uint8):\n    OLD = value(5, until=3)\n    NEW = value(5, since=2, synonym=True)\n"
+    "    OTHER = 6\n\n"
     "@packet(id=7)\nclass P:\n    i: Id\n"
 )
 
@@ -1758,26 +1759,26 @@ def test_a_message_that_differed_only_by_a_nested_growing_enum_is_one_class(java
     assert sorted(path.relative_to(root).as_posix() for path in found) == ["P.java"]
 
 
-def test_members_that_share_a_value_without_being_live_together_make_the_newest_the_constant(java):
-    text = (java(SUCCEEDED) / "Id.java").read_text()
+def test_synonyms_make_the_one_live_at_the_newest_version_the_constant(java):
+    text = (java(SYNONYMS) / "Id.java").read_text()
 
     assert "    NEW(5),\n    OTHER(6),\n    UNRECOGNIZED(-1);\n" in text
 
 
-def test_members_that_share_a_value_without_being_live_together_make_the_older_an_alias(java):
-    text = (java(SUCCEEDED) / "Id.java").read_text()
+def test_synonyms_make_the_one_that_leaves_first_an_alias(java):
+    text = (java(SYNONYMS) / "Id.java").read_text()
 
     assert "    public static final @NotNull Id OLD = NEW;\n" in text
 
 
-def test_for_number_gives_the_newest_live_member_of_a_shared_value(java):
-    text = (java(SUCCEEDED) / "Id.java").read_text()
+def test_for_number_gives_the_newest_live_synonym(java):
+    text = (java(SYNONYMS) / "Id.java").read_text()
 
     assert "            case 5 -> NEW;\n            case 6 -> OTHER;\n" in text
 
 
-def test_a_literal_of_a_member_succeeded_by_another_names_the_newest_constant(emitted):
-    source = SUCCEEDED + "class Q:\n    c: Literal[Id.OLD] = field(until=3)\n    x: uint8\n"
+def test_a_literal_of_a_synonym_that_leaves_first_names_the_newest_constant(emitted):
+    source = SYNONYMS + "class Q:\n    c: Literal[Id.OLD] = field(until=3)\n    x: uint8\n"
 
     assert (
         "        public static final @NotNull dev.endstone.protocol.Id C = dev.endstone.protocol.Id.NEW;\n"

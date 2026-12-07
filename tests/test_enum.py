@@ -132,7 +132,7 @@ def test_an_enum_holds_a_member_added_later(enum, member, value):
 
 
 def test_a_member_removed_later_exists_after_it():
-    assert bp.MinecraftPacketIds.ITEM_COMPONENT_PACKET.value == 162
+    assert bp.MinecraftPacketIds.PASSENGER_JUMP.value == 20
 
 
 @pytest.mark.parametrize(
@@ -164,29 +164,32 @@ def test_an_enum_the_latest_protocol_has_belongs_to_the_package():
 
 
 @pytest.mark.parametrize(
-    ("number", "name"),
+    ("enum", "number", "name"),
     [
-        pytest.param(162, "ITEM_REGISTRY_PACKET", id="162"),
-        pytest.param(328, "PRIMITIVE_SHAPES_PACKET", id="328"),
-        pytest.param(330, "CLIENTBOUND_DATA_STORE", id="330"),
-        pytest.param(334, "CLIENTBOUND_DATA_DRIVEN_UI_CLOSE_SCREEN", id="334"),
+        pytest.param("MinecraftPacketIds", 162, "ITEM_REGISTRY_PACKET", id="162"),
+        pytest.param("MinecraftPacketIds", 328, "PRIMITIVE_SHAPES_PACKET", id="328"),
+        pytest.param("MinecraftPacketIds", 330, "CLIENTBOUND_DATA_STORE", id="330"),
+        pytest.param("MinecraftPacketIds", 334, "CLIENTBOUND_DATA_DRIVEN_UI_CLOSE_SCREEN", id="334"),
+        pytest.param("LevelSoundEvent", 614, "CONVERT_TO_FROSTBITE", id="614"),
     ],
 )
-def test_a_value_shared_by_members_never_live_together_finds_the_newest_live_member(number, name):
-    assert bp.MinecraftPacketIds(number) is bp.MinecraftPacketIds[name]
+def test_a_number_another_member_held_before_finds_the_member_live_at_the_latest_protocol(enum, number, name):
+    assert getattr(bp, enum)(number) is getattr(bp, enum)[name]
 
 
 def test_a_value_a_pointer_shares_finds_the_pointer():
     assert bp.EditorLevelMigrationVersion(1) is bp.EditorLevelMigrationVersion.CURRENT
 
 
-def test_a_member_sharing_a_value_with_a_newer_one_equals_it():
-    ids = bp.MinecraftPacketIds
-    assert ids.ITEM_COMPONENT_PACKET == ids.ITEM_REGISTRY_PACKET
-
-
-def test_a_member_sharing_a_value_with_a_newer_one_keeps_its_own_name():
-    assert bp.MinecraftPacketIds.ITEM_COMPONENT_PACKET.name == "ITEM_COMPONENT_PACKET"
+@pytest.mark.parametrize(
+    ("enum", "older", "newer"),
+    [
+        pytest.param("MinecraftPacketIds", "ITEM_COMPONENT_PACKET", "ITEM_REGISTRY_PACKET", id="packet-id-162"),
+        pytest.param("LevelSoundEvent", "ICE_BALL_BREAK", "CONVERT_TO_FROSTBITE", id="sound-614"),
+    ],
+)
+def test_a_member_whose_number_a_later_member_took_differs_from_it(enum, older, newer):
+    assert getattr(bp, enum)[older] != getattr(bp, enum)[newer]
 
 
 def test_a_trailing_count_is_its_library_value():
