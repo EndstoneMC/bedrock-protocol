@@ -43,6 +43,7 @@ paths:
 - Gate an appended value with `value(N, since=)` and let the trailing count (`auto()` or `sentinel()`) follow it.
 - Gate a removed value with `value(N, until=)` and make every member after it `auto()`; an insertion and a removal in one span can cancel, so redeclare only when that fails.
 - For a rename, take the new spelling at every era and declare the member once per value; a C++ name and an encoded name each belong to one member across every era, the `cereal=False` sibling included.
+- Treat an `_OBSOLETE` or `_DEPRECATED` suffix BDS adds to or drops from a member of an enum no field codes by name as a rename: one member, under the newest spelling, numbered alike at every era.
 - A pointer, a member whose newest declaration names another member, takes at every version it is live the number of a live member that is neither a pointer nor a sentinel; two pointers live at one version share a number there only if they share a value.
 - Treat any change to a name-coded member's spelling as an encoding change.
 - Add a value that only gained a name, with no other member moved, ungated once bedrock-headers confirms it existed, and carry the sentinel with it.
