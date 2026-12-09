@@ -63,7 +63,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Check `v1001/` with BDS 1.26.36.1.
 - Check `v2193/` with BDS 1.26.51.1.
 - Check `v2225/` with BDS 1.26.60.6.
-- Check `v2259/` with BDS 1.26.70.26.
+- Check `v2259/` with BDS 1.26.70.3.
 - Seed a folder's cases from the neighbour's and change only the leaves its encoding change needs; a class that differs only in an enum's members gets no file.
 - Keep a seeded case's id unless the encoding change adds or removes the branch or the member it names, such as an optional's side; then rename it to the state it reaches, and never name a leaf's value in it.
 - Write `value` exactly as `save` in `tests/conftest.py` returns it, key order included, and `bytes` as the lowercase hex of the library's encoding of `value`; never type `bytes` by hand.
