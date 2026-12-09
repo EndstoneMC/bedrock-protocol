@@ -268,7 +268,7 @@ class EmotePacket:
     flags: uint8
 
 
-@packet(id=152)
+@packet(id=152, since=407)
 class EmoteListPacket:
     runtime_id: ActorRuntimeID
     emote_piece_ids: list[uuid.UUID]

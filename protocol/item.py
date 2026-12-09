@@ -231,7 +231,7 @@ class CreativeItemEntryPayload:
     group_index: uvarint32 = field(since=776)
 
 
-@packet(id=145)
+@packet(id=145, since=407)
 class CreativeContentPacket:
     groups: list[CreativeGroupInfoPayload] = field(since=776)
     entries: list[CreativeItemEntryPayload]

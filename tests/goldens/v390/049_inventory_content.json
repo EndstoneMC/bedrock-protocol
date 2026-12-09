@@ -1,0 +1,33 @@
+[
+ {
+  "id": "item_stack_and_empty_slot",
+  "value": {
+   "inventory_id": 119,
+   "slots": [
+    {
+     "id": 345,
+     "aux_value": 1283,
+     "nbt_size": 0,
+     "nbt_version": 0,
+     "tag": "{}",
+     "legacy_tag": "{}",
+     "can_place_on": [],
+     "can_destroy": [],
+     "blocking_ticks": 0
+    },
+    {
+     "id": 0,
+     "aux_value": 0,
+     "nbt_size": 0,
+     "nbt_version": 0,
+     "tag": "{}",
+     "legacy_tag": "{}",
+     "can_place_on": [],
+     "can_destroy": [],
+     "blocking_ticks": 0
+    }
+   ]
+  },
+  "bytes": "7702b20586140000000000"
+ }
+]

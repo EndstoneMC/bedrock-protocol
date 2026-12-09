@@ -203,7 +203,7 @@ class ServerboundDiagnosticsPacket:
     whisker_data: list[ScopeDataSummary] = field(since=1001)
 
 
-@packet(id=155)
+@packet(id=155, since=407)
 class DebugInfoPacket:
     actor_id: ActorUniqueID
     data: str

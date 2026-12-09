@@ -1,0 +1,14 @@
+[
+ {
+  "id": "code_builder_with_quiz",
+  "value": {
+   "education_level_settings": {
+    "code_builder_default_uri": "https://code.builder/",
+    "local_settings": {
+     "has_quiz": true
+    }
+   }
+  },
+  "bytes": "1568747470733a2f2f636f64652e6275696c6465722f01"
+ }
+]

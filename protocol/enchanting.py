@@ -79,6 +79,6 @@ class ItemEnchantOption:
     enchant_net_id: RecipeNetId
 
 
-@packet(id=146)
+@packet(id=146, since=407)
 class PlayerEnchantOptionsPacket:
     options: list[ItemEnchantOption]

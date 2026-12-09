@@ -38,7 +38,7 @@ class StartGamePacket:
     block_properties: list[BlockEntry] = field(since=419)
     items: list[StartGameItemEntry] = field(until=776)
     multiplayer_correlation_id: str
-    enable_item_stack_net_manager: bool
+    enable_item_stack_net_manager: bool = field(since=407)
     server_version: str = field(since=440)
     player_property_data: CompoundTag = field(since=527)
     server_block_type_registry_checksum: uint64 = field(since=475)
@@ -128,7 +128,7 @@ class MultiplayerSettingsPacket:
     packet_type: MultiplayerSettingsPacketType
 
 
-@packet(id=151)
+@packet(id=151, since=407)
 class UpdatePlayerGameTypePacket:
     player_game_type: GameType
     target_player: ActorUniqueID

@@ -181,8 +181,9 @@ class LegacyTelemetryEventPacket:
         PLAYER_MOVEMENT_ANOMALY_OBSOLETE = 20
         PLAYER_MOVEMENT_CORRECTED_OBSOLETE = 21
         HONEY_HARVESTED = 22
-        TARGET_BLOCK_HIT = 23
-        PIGLIN_BARTER = 24
+        with value(since=407):
+            TARGET_BLOCK_HIT = 23
+            PIGLIN_BARTER = 24
         with value(since=440):
             PLAYER_WAXED_OR_UNWAXED_COPPER = 25
         with value(since=465):
@@ -315,9 +316,11 @@ class LegacyTelemetryEventPacket:
         threshold_distance: float
         threshold_duration_ms: varint32
 
+    @type(since=407)
     class TargetBlockHit:
         redstone_level: varint32
 
+    @type(since=407)
     class PiglinBarter:
         item_id: varint32
         was_targeting_bartering_player: bool
@@ -374,8 +377,8 @@ class LegacyTelemetryEventPacket:
     player_movement_corrected_obsolete: PlayerMovementCorrectedObsolete = field(
         until=649, when=lambda p: p.type == Type.PLAYER_MOVEMENT_CORRECTED_OBSOLETE
     )
-    target_block_hit: TargetBlockHit = field(until=898, when=lambda p: p.type == Type.TARGET_BLOCK_HIT)
-    piglin_barter: PiglinBarter = field(until=898, when=lambda p: p.type == Type.PIGLIN_BARTER)
+    target_block_hit: TargetBlockHit = field(since=407, until=898, when=lambda p: p.type == Type.TARGET_BLOCK_HIT)
+    piglin_barter: PiglinBarter = field(since=407, until=898, when=lambda p: p.type == Type.PIGLIN_BARTER)
     player_waxed_or_unwaxed_copper: PlayerWaxedOrUnwaxedCopper = field(
         since=440, until=898, when=lambda p: p.type == Type.PLAYER_WAXED_OR_UNWAXED_COPPER
     )

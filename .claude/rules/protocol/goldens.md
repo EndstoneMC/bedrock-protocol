@@ -15,6 +15,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Name a case's `id` for the state it reaches, in lower_with_under, as the `<state>` of Google's `test_<method_under_test>_<state>` (`every_optional_absent`, `item_use_arm`), unique within its file; a packet's only case names what it holds (`player_spawn`), never `basic`, `default`, `full` or a number.
 - Hold every packet live at 2168 in `v2168/`, checked by BDS 1.26.40.8; another protocol's folder holds a packet only when its encoding differs from the neighbour's toward 2168, whatever its codec's number, and never a file identical to the neighbour's.
 - Leave a packet out of a folder before 2168 when that build cannot run both its read and its write: a stub, a write of a member its read never fills, a cereal schema the build binds into no packet context, or an id its factory builds nothing for; have the sides it has checked against the DSL statically instead.
+- Check `v390/` with BDS 1.14.60.5.
 - Check `v408/` with BDS 1.16.40.02.
 - Check `v419/` with BDS 1.16.101.01.
 - Check `v422/` with BDS 1.16.201.03.
@@ -123,6 +124,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Give every non-empty `InventorySlotPacket` and `InventoryContentPacket` item a net id from 686 to 776; BDS sets its include-net-id flag before writing it.
 - Give a recipe ingredient's descriptor only `name`, `tags` or `item_tag`, and an `item_tag` only a registered item carries.
 - Give a recipe ingredient before 2168 no `DEFERRED` descriptor and no `DEFAULT` descriptor with id 0; BDS resolves a deferred name to a default or an invalid descriptor, and writes a default id 0 as invalid.
+- At 390, give a multi recipe a registered special recipe UUID. BDS reconstructs the recipe from that UUID. Check the shapeless user-data recipe and both chemistry recipes against the native reader and writer, as BDS regenerates their UUIDs.
 - Give a craft results action before 2168 only non-empty results; BDS reads one with an empty result as no action and writes nothing for it.
 - Use only `query.any_tag` and `query.all_tags` in the `tag_expression` of a Molang descriptor inside `PlayerAuthInputPacket.item_stack_request`.
 - Fill `AvailableActorIdentifiersPacket`'s tag with an `idlist` ListTag of actor entries, each `bid` as `minecraft:` when it has no other id.
@@ -131,6 +133,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Write a `SemVersion` as `X.Y.Z`; a min engine version, a skin's `geometry_data_min_engine_version` included, as `X.Y.Z` with optional pre-release and build suffixes, never four parts or `*`; a base game version as `X.Y.Z` or `*`, without a pre-release suffix or a fourth part.
 - Write JSON BDS parses as jsoncpp's FastWriter prints it: keys sorted, no spaces, a trailing newline (`{}` comes back as `{}\n` in a skin's `geometry_data` and a command output's `data`), numbers in its form (`1000.0` for `1e3`); `form_json` and `json_input` stay as written.
 - Fill `StartGamePacket`'s game rules with exactly the list BDS writes, in its order.
+- At 390, set `StartGamePacket`'s `education_edition_offer` to 0 and `education_features_enabled` to false. BDS reads the two fields in the opposite order from its writer.
 - Give `StructureSettings.integrity_seed` a value a float holds exactly.
 - List an item-use transaction's actions in ascending `InventorySource` type order.
 - Keep `RequestAbilityPacket`'s bool false for `FLOAT` and its float 0.0 for `BOOL`.
@@ -149,7 +152,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Give `LevelChunkPacket.sub_chunks_count` a finite count at 465. BDS 1.17.34.02 writes the 471 unlimited marker back as 32.
 - Give an `ItemStackRequestData` before 2168 a negative odd `client_request_id`; BDS reads nothing after any other id.
 - Leave actions `PLACE_IN_ITEM_CONTAINER_DEPRECATED` and `TAKE_FROM_ITEM_CONTAINER_DEPRECATED`, and `TEST` at 776, out of an `ItemStackRequestData` from 712 to 2168; BDS reads their type byte as no action and writes nothing for it.
-- Check `AddPlayerPacket` at 486 against the native reader and writer. The reader fills unpacked metadata. The writer needs live actor data for `packAll`.
+- Check `AddPlayerPacket` at 390 and 486, and `AddActorPacket` at 390, against the native reader and writer. The reader fills unpacked metadata. The writer needs live actor data for `packAll`.
 - At 527, use `Abilities`-backed bits and `unique_id` `-1` for `AddPlayerPacket.adventure_settings`. BDS retains the `Abilities` bits on read and rebuilds the packet with `ActorUniqueID::INVALID_ID` on write.
 
 ## Login and handshake

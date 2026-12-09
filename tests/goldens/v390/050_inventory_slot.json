@@ -1,0 +1,40 @@
+[
+ {
+  "id": "item_without_user_data",
+  "value": {
+   "inventory_id": 119,
+   "slot": 3,
+   "item": {
+    "id": 345,
+    "aux_value": 1283,
+    "nbt_size": 0,
+    "nbt_version": 0,
+    "tag": "{}",
+    "legacy_tag": "{}",
+    "can_place_on": [],
+    "can_destroy": [],
+    "blocking_ticks": 0
+   }
+  },
+  "bytes": "7703b205861400000000"
+ },
+ {
+  "id": "item_with_nbt_and_block_lists",
+  "value": {
+   "inventory_id": 0,
+   "slot": 5,
+   "item": {
+    "id": 5,
+    "aux_value": 259,
+    "nbt_size": -1,
+    "nbt_version": 1,
+    "tag": "{display:{Name:\"Legacy item\"}}",
+    "legacy_tag": "{}",
+    "can_place_on": ["stone"],
+    "can_destroy": ["dirt"],
+    "blocking_ticks": 0
+   }
+  },
+  "bytes": "00050a8604ffff010a000a07646973706c617908044e616d650b4c6567616379206974656d0000020573746f6e65020464697274"
+ }
+]

@@ -1,0 +1,385 @@
+[
+ {
+  "id": "shapeless_recipe_with_mixes",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 0,
+     "shapeless_recipe": {
+      "recipe_id": "oak_planks",
+      "ingredients": [
+       {
+        "id": 17,
+        "aux_value": 0,
+        "stack_size": 1
+       }
+      ],
+      "results": [
+       {
+        "id": 5,
+        "aux_value": 4,
+        "nbt_size": 0,
+        "nbt_version": 0,
+        "tag": "{}",
+        "legacy_tag": "{}",
+        "can_place_on": [],
+        "can_destroy": [],
+        "blocking_ticks": 0
+       }
+      ],
+      "uuid": "00112233-4455-6677-8899-aabbccddeeff",
+      "tag": "crafting_table",
+      "priority": 1
+     },
+     "shapeless_chemistry_recipe": {
+      "recipe_id": "",
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shaped_recipe": {
+      "recipe_id": "",
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shaped_chemistry_recipe": {
+      "recipe_id": "",
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "item_data": 0,
+     "item_aux": 0,
+     "item_result": {
+      "id": 0,
+      "aux_value": 0,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     },
+     "tag": ""
+    }
+   ],
+   "potion_mix_entries": [
+    {
+     "from_item_aux": 0,
+     "reagent_item_id": 372,
+     "to_item_aux": 16
+    }
+   ],
+   "container_mix_entries": [
+    {
+     "from_item_id": 373,
+     "reagent_item_id": 289,
+     "to_item_id": 438
+    }
+   ],
+   "clear_recipes": true
+  },
+  "bytes": "01000a6f616b5f706c616e6b7301220002010a08000000007766554433221100ffeeddccbbaa99880e6372616674696e675f7461626c65020100e8052001ea05c204ec0601"
+ },
+ {
+  "id": "shaped_recipe_without_mixes",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 1,
+     "shapeless_recipe": {
+      "recipe_id": "",
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shapeless_chemistry_recipe": {
+      "recipe_id": "",
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shaped_recipe": {
+      "recipe_id": "oak_button",
+      "width": 1,
+      "height": 1,
+      "ingredients": [
+       {
+        "id": 5,
+        "aux_value": 0,
+        "stack_size": 1
+       }
+      ],
+      "results": [
+       {
+        "id": 143,
+        "aux_value": 1,
+        "nbt_size": 0,
+        "nbt_version": 0,
+        "tag": "{}",
+        "legacy_tag": "{}",
+        "can_place_on": [],
+        "can_destroy": [],
+        "blocking_ticks": 0
+       }
+      ],
+      "uuid": "ffeeddcc-bbaa-9988-7766-554433221100",
+      "tag": "crafting_table",
+      "priority": 2
+     },
+     "shaped_chemistry_recipe": {
+      "recipe_id": "",
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "item_data": 0,
+     "item_aux": 0,
+     "item_result": {
+      "id": 0,
+      "aux_value": 0,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     },
+     "tag": ""
+    }
+   ],
+   "potion_mix_entries": [],
+   "container_mix_entries": [],
+   "clear_recipes": true
+  },
+  "bytes": "01020a6f616b5f627574746f6e02020a0002019e0202000000008899aabbccddeeff00112233445566770e6372616674696e675f7461626c6504000001"
+ },
+ {
+  "id": "furnace_recipe",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 2,
+     "shapeless_recipe": {
+      "recipe_id": "",
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shapeless_chemistry_recipe": {
+      "recipe_id": "",
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shaped_recipe": {
+      "recipe_id": "",
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shaped_chemistry_recipe": {
+      "recipe_id": "",
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "item_data": 15,
+     "item_aux": 0,
+     "item_result": {
+      "id": 265,
+      "aux_value": 1,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     },
+     "tag": "furnace"
+    }
+   ],
+   "potion_mix_entries": [],
+   "container_mix_entries": [],
+   "clear_recipes": false
+  },
+  "bytes": "01041e92040200000000076675726e616365000000"
+ },
+ {
+  "id": "furnace_recipe_with_aux",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 3,
+     "shapeless_recipe": {
+      "recipe_id": "",
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shapeless_chemistry_recipe": {
+      "recipe_id": "",
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shaped_recipe": {
+      "recipe_id": "",
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shaped_chemistry_recipe": {
+      "recipe_id": "",
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "item_data": 17,
+     "item_aux": 1,
+     "item_result": {
+      "id": 263,
+      "aux_value": 257,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     },
+     "tag": "furnace"
+    }
+   ],
+   "potion_mix_entries": [],
+   "container_mix_entries": [],
+   "clear_recipes": false
+  },
+  "bytes": "010622028e04820400000000076675726e616365000000"
+ },
+ {
+  "id": "repair_item_special_recipe",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 4,
+     "shapeless_recipe": {
+      "recipe_id": "",
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shapeless_chemistry_recipe": {
+      "recipe_id": "",
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shaped_recipe": {
+      "recipe_id": "",
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "shaped_chemistry_recipe": {
+      "recipe_id": "",
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000",
+      "tag": "",
+      "priority": 0
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000001"
+     },
+     "item_data": 0,
+     "item_aux": 0,
+     "item_result": {
+      "id": 0,
+      "aux_value": 0,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     },
+     "tag": ""
+    }
+   ],
+   "potion_mix_entries": [],
+   "container_mix_entries": [],
+   "clear_recipes": false
+  },
+  "bytes": "010800000000000000000100000000000000000000"
+ }
+]

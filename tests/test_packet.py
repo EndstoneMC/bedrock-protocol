@@ -2,6 +2,7 @@ import pytest
 
 import bedrock_protocol as bp
 from bedrock_protocol import (
+    v390,
     v407,
     v408,
     v419,
@@ -72,6 +73,10 @@ def test_a_packet_whose_enum_changes_its_numbers_resolves_to_one_class(version):
     assert version.packets[packet.ID] is packet
 
 
+def test_protocol_390_matches_the_bds_factory():
+    assert v390.packets.keys() == set(range(1, 145)) - {16, 116}
+
+
 @pytest.mark.parametrize("version", [v407, v408], ids=["v407", "v408"])
 def test_nether_update_protocols_match_the_bds_factory(version):
     gaps = {16, 116, 126}
@@ -84,18 +89,20 @@ def test_protocol_419_matches_the_bds_factory():
 
 
 @pytest.mark.parametrize(
-    ("packet_id", "body"),
+    ("version", "packet_id", "body"),
     [
-        (37, "00044a106d616c666f726d6564207061636b6574"),
-        (134, "00048c02106d616c666f726d6564207061636b6574"),
+        pytest.param(v407, 126, "0004fc01106d616c666f726d6564207061636b6574", id="v407-video-stream"),
+        pytest.param(v408, 126, "0004fc01106d616c666f726d6564207061636b6574", id="v408-video-stream"),
+        pytest.param(v419, 37, "00044a106d616c666f726d6564207061636b6574", id="v419-actor-fall"),
+        pytest.param(v419, 134, "00048c02106d616c666f726d6564207061636b6574", id="v419-block-properties"),
     ],
 )
-def test_packet_violation_warning_keeps_retired_packet_ids(packet_id, body):
+def test_packet_violation_warning_keeps_retired_packet_ids(version, packet_id, body):
     raw = bytes.fromhex(body)
-    warning = v419.decode(v419.packets[156], raw)
+    warning = version.decode(version.packets[156], raw)
     assert int(warning.violating_packet_id) == packet_id
-    assert v419.encode(warning) == raw
-    assert packet_id not in v419.packets
+    assert version.encode(warning) == raw
+    assert packet_id not in version.packets
 
 
 def test_protocol_422_matches_the_bds_factory():
@@ -203,6 +210,7 @@ def test_protocol_475_does_not_encode_packet_ids_added_in_486(packet_id):
 @pytest.mark.parametrize(
     ("version", "end_id"),
     [
+        pytest.param(v390, 145, id="v390"),
         pytest.param(v407, 157, id="v407"),
         pytest.param(v408, 157, id="v408"),
         pytest.param(v419, 163, id="v419"),

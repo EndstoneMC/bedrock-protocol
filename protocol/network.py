@@ -149,6 +149,10 @@ class MinecraftPacketIds(IntEnum, int32):
     LEVEL_SOUND_EVENT = 123
     LEVEL_EVENT_GENERIC = 124
     LECTERN_UPDATE = 125
+    with value(until=407):
+        VIDEO_STREAM_CONNECT = 126
+    with value(since=407):
+        VIDEO_STREAM_CONNECT = value(126, deprecated=True)
     with value(until=649):
         ADD_ENTITY = 127
         REMOVE_ENTITY = 128
@@ -171,18 +175,19 @@ class MinecraftPacketIds(IntEnum, int32):
     COMPLETED_USING_ITEM = 142
     NETWORK_SETTINGS = 143
     PLAYER_AUTH_INPUT_PACKET = 144
-    CREATIVE_CONTENT = 145
-    PLAYER_ENCHANT_OPTIONS = 146
-    ITEM_STACK_REQUEST = 147
-    ITEM_STACK_RESPONSE = 148
-    PLAYER_ARMOR_DAMAGE = 149
-    CODE_BUILDER_PACKET = 150
-    UPDATE_PLAYER_GAME_TYPE = 151
-    EMOTE_LIST = 152
-    POSITION_TRACKING_DB_SERVER_BROADCAST = value(153, cpp_name="PositionTrackingDBServerBroadcast")
-    POSITION_TRACKING_DB_CLIENT_REQUEST = value(154, cpp_name="PositionTrackingDBClientRequest")
-    DEBUG_INFO_PACKET = 155
-    PACKET_VIOLATION_WARNING = 156
+    with value(since=407):
+        CREATIVE_CONTENT = 145
+        PLAYER_ENCHANT_OPTIONS = 146
+        ITEM_STACK_REQUEST = 147
+        ITEM_STACK_RESPONSE = 148
+        PLAYER_ARMOR_DAMAGE = 149
+        CODE_BUILDER_PACKET = 150
+        UPDATE_PLAYER_GAME_TYPE = 151
+        EMOTE_LIST = 152
+        POSITION_TRACKING_DB_SERVER_BROADCAST = value(153, cpp_name="PositionTrackingDBServerBroadcast")
+        POSITION_TRACKING_DB_CLIENT_REQUEST = value(154, cpp_name="PositionTrackingDBClientRequest")
+        DEBUG_INFO_PACKET = 155
+        PACKET_VIOLATION_WARNING = 156
     with value(since=419):
         MOTION_PREDICTION_HINTS = 157
         TRIGGER_ANIMATION = 158
@@ -588,7 +593,7 @@ class DisconnectPacket:
     messages: Union[DisconnectPacketMessages, None]
 
 
-@packet(id=156)
+@packet(id=156, since=407)
 class PacketViolationWarningPacket:
     violation_type: PacketViolationType
     violation_severity: PacketViolationSeverity
@@ -630,6 +635,19 @@ class WebSocketPacketData:
 @packet(id=95)
 class AutomationClientConnectPacket:
     web_socket_data: WebSocketPacketData
+
+
+@packet(id=126, until=407)
+class VideoStreamConnectPacket:
+    class Action(IntEnum, uint8):
+        OPEN = 0
+        CLOSE = 1
+
+    web_socket_data: WebSocketPacketData
+    screenshot_frequency: float
+    action: Action
+    width: int32
+    height: int32
 
 
 class MissingBlobData:

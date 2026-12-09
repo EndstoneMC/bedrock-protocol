@@ -124,17 +124,19 @@ class ActorFlags(IntEnum, int32):
     ROARING = auto()
     DELAYED_ATTACK = auto()
     IS_AVOIDING_MOBS = auto()
-    IS_AVOIDING_BLOCK = auto()
+    with value(since=407):
+        IS_AVOIDING_BLOCK = auto()
     FACING_TARGET_TO_RANGE_ATTACK = auto()
     HIDDEN_WHEN_INVISIBLE = auto()
     IS_IN_UI = auto()
     STALKING = auto()
     EMOTING = auto()
     CELEBRATING = auto()
-    ADMIRING = auto()
-    CELEBRATING_SPECIAL = auto()
-    OUT_OF_CONTROL = auto()
-    RAM_ATTACK = auto()
+    with value(since=407):
+        ADMIRING = auto()
+        CELEBRATING_SPECIAL = auto()
+        OUT_OF_CONTROL = auto()
+        RAM_ATTACK = auto()
     with value(since=440):
         PLAYING_DEAD = auto()
     with value(since=448):
@@ -311,13 +313,14 @@ class ActorDataIDs(IntEnum, uint8):
     FALL_DAMAGE_MULTIPLIER = auto()
     NAME_RAW_TEXT = auto()
     RESERVED_113 = auto()
-    LOW_TIER_CURED_TRADE_DISCOUNT = auto()
-    HIGH_TIER_CURED_TRADE_DISCOUNT = auto()
-    NEARBY_CURED_TRADE_DISCOUNT = auto()
-    NEARBY_CURED_DISCOUNT_TIME_STAMP = auto()
-    HITBOX = auto()
-    IS_BUOYANT = auto()
-    with value(until=428):
+    with value(since=407):
+        LOW_TIER_CURED_TRADE_DISCOUNT = auto()
+        HIGH_TIER_CURED_TRADE_DISCOUNT = auto()
+        NEARBY_CURED_TRADE_DISCOUNT = auto()
+        NEARBY_CURED_DISCOUNT_TIME_STAMP = auto()
+        HITBOX = auto()
+        IS_BUOYANT = auto()
+    with value(since=407, until=428):
         BUOYANCY_DATA = 119
     with value(since=428, until=440):
         FREEZING_EFFECT_STRENGTH = 120
@@ -471,7 +474,7 @@ class ActorLink:
     b: ActorUniqueID
     type: ActorLinkType
     immediate: bool
-    passenger_initiated: bool
+    passenger_initiated: bool = field(since=407)
     vehicle_angular_velocity: float = field(since=712)
 
 
@@ -651,10 +654,11 @@ class ActorType(IntEnum, int32):
     ELDER_GUARDIAN_GHOST = 2936
     FOX = 4985
     BEE = 378
-    PIGLIN = 379
-    HOGLIN = 4988
-    STRIDER = 4989
-    ZOGLIN = 68478
+    with value(since=407):
+        PIGLIN = 379
+        HOGLIN = 4988
+        STRIDER = 4989
+        ZOGLIN = 68478
     PIGLIN_BRUTE = value(383, since=408)
     GOAT = value(4992, since=422)
     with value(since=440):

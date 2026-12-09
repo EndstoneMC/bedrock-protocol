@@ -103,13 +103,18 @@ class InventoryAction:
     to_item_descriptor: NetworkItemStackDescriptor
 
 
-@type(until=431)
+@type(since=407, until=431)
 class InventoryActionWithNetId:
     action: InventoryAction
     net_id: ItemStackNetId
 
 
-@type(until=431)
+@type(until=407)
+class InventoryTransaction:
+    actions: list[InventoryAction]
+
+
+@type(since=407, until=431)
 class InventoryTransaction:
     has_net_ids: bool
     actions: list[InventoryAction] = field(when=lambda t: not t.has_net_ids)
@@ -335,10 +340,11 @@ class ItemReleaseInventoryTransaction:
 
 @packet(id=30, until=1001)
 class InventoryTransactionPacket:
-    legacy_request_id: varint32
-    legacy_set_item_slots: list[LegacySetSlot] = field(
-        when=lambda p: p.legacy_request_id < -1 and p.legacy_request_id & 1 == 0
-    )
+    with field(since=407):
+        legacy_request_id: varint32
+        legacy_set_item_slots: list[LegacySetSlot] = field(
+            when=lambda p: p.legacy_request_id < -1 and p.legacy_request_id & 1 == 0
+        )
     transaction: (
         NormalTransactionData
         | InventoryMismatchData

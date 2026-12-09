@@ -101,7 +101,8 @@ class Experiments:
 class LevelSettings:
     seed: varint32 = field(until=503)
     seed: uint64 = field(since=503)
-    spawn_settings: SpawnSettings
+    dimension: DimensionType = field(until=407)
+    spawn_settings: SpawnSettings = field(since=407)
     generator: GeneratorType
     game_type: GameType
     is_hardcore: bool = field(since=671)
@@ -116,7 +117,7 @@ class LevelSettings:
     time: varint32
     education_edition_offer: EducationEditionOffer = field(type=varint32)
     education_features_enabled: bool
-    education_product_id: str
+    education_product_id: str = field(since=407)
     rain_level: float
     lightning_level: float
     confirmed_platform_locked_content: bool
@@ -146,11 +147,12 @@ class LevelSettings:
         custom_skins_disabled: bool
     emote_chat_muted: bool = field(since=567)
     base_game_version: str
-    limited_world_width: int32
-    limited_world_depth: int32
-    nether_type: NetherWorldType
+    with field(since=407):
+        limited_world_width: int32
+        limited_world_depth: int32
+        nether_type: NetherWorldType
     edu_shared_uri_resource: EduSharedUriResource = field(since=465)
-    override_force_experimental_gameplay_flag: bool
+    override_force_experimental_gameplay_flag: bool = field(since=407)
     with field(since=544):
         chat_restriction_level: ChatRestrictionLevel
         disable_player_interactions: bool
@@ -320,7 +322,7 @@ class SyncWorldClocksPacket:
 type PositionTrackingId = varint32
 
 
-@packet(id=153)
+@packet(id=153, since=407)
 class PositionTrackingDBServerBroadcastPacket:
     class Action(IntEnum, uint8):
         UPDATE = 0
@@ -332,7 +334,7 @@ class PositionTrackingDBServerBroadcastPacket:
     data: CompoundTag
 
 
-@packet(id=154)
+@packet(id=154, since=407)
 class PositionTrackingDBClientRequestPacket:
     class Action(IntEnum, uint8):
         QUERY = 0
@@ -353,7 +355,7 @@ class AgentCapabilities:
 
 
 class EducationLocalLevelSettings:
-    code_builder_override_uri: str | None
+    code_builder_override_uri: str | None = field(since=407)
     has_quiz: bool = field(until=649)
 
 
@@ -365,8 +367,9 @@ class ExternalLinkSettings:
 
 class EducationLevelSettings:
     code_builder_default_uri: str
-    code_builder_title: str
-    can_resize_code_builder: bool
+    with field(since=407):
+        code_builder_title: str
+        can_resize_code_builder: bool
     with field(since=465):
         disable_legacy_title_bar: bool
         post_process_filter: str

@@ -76,7 +76,7 @@ class ShapedRecipePayload:
     priority: varint32
     assume_symmetry: bool = field(since=671)
     unlocking_requirement: SerializedRecipeUnlockingRequirement = field(since=685)
-    net_id: RecipeNetId
+    net_id: RecipeNetId = field(since=407)
 
 
 @type(since=2168)
@@ -104,7 +104,7 @@ class ShapelessRecipePayload:
     tag: str
     priority: varint32
     unlocking_requirement: SerializedRecipeUnlockingRequirement = field(since=685)
-    net_id: RecipeNetId
+    net_id: RecipeNetId = field(since=407)
 
 
 @type(since=2168)
@@ -121,7 +121,7 @@ class ShapelessRecipePayload:
 
 class MultiRecipePayload:
     uuid: uuid.UUID
-    net_id: RecipeNetId
+    net_id: RecipeNetId = field(since=407)
 
 
 @type(since=567)
@@ -146,11 +146,11 @@ class SmithingTrimRecipePayload:
 
 
 class PotionMixDataEntry:
-    from_item_id: varint32
+    from_item_id: varint32 = field(since=407)
     from_item_aux: varint32
     reagent_item_id: varint32
-    reagent_item_aux: varint32
-    to_item_id: varint32
+    reagent_item_aux: varint32 = field(since=407)
+    to_item_id: varint32 = field(since=407)
     to_item_aux: varint32
 
 
@@ -228,7 +228,7 @@ class ShapedChemistryRecipePayload:
     tag: str
     priority: varint32
     assume_symmetry: bool = field(since=671)
-    net_id: RecipeNetId
+    net_id: RecipeNetId = field(since=407)
 
 
 @type(until=2168)
@@ -240,7 +240,7 @@ class ShapelessChemistryRecipePayload:
     uuid: uuid.UUID
     tag: str
     priority: varint32
-    net_id: RecipeNetId
+    net_id: RecipeNetId = field(since=407)
 
 
 @type(until=2168)

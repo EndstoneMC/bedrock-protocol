@@ -116,7 +116,7 @@ class FullContainerName:
     dynamic_id: uint32 | None = field(since=729)
 
 
-@type(until=431)
+@type(since=407, until=431)
 class InventoryContentItem:
     net_id: ItemStackNetId
     item: ItemInstance
@@ -125,7 +125,8 @@ class InventoryContentItem:
 @packet(id=49, until=1001)
 class InventoryContentPacket:
     inventory_id: ContainerID = field(type=uvarint32)
-    slots: list[InventoryContentItem] = field(until=431)
+    slots: list[ItemInstance] = field(until=407)
+    slots: list[InventoryContentItem] = field(since=407, until=431)
     slots: list[NetworkItemStackDescriptor] = field(since=431)
     dynamic_container_id: uvarint32 = field(since=712, until=729)
     with field(since=729):
@@ -151,7 +152,7 @@ class InventorySlotPacket:
         full_container_name: FullContainerName
         dynamic_container_size: uvarint32 = field(until=748)
     storage_item: NetworkItemStackDescriptor = field(since=748)
-    net_id: ItemStackNetId = field(until=431)
+    net_id: ItemStackNetId = field(since=407, until=431)
     item: ItemInstance = field(until=431)
     item: NetworkItemStackDescriptor = field(since=431)
 

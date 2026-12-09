@@ -92,7 +92,7 @@ class ActorDamageCause(IntEnum, int32):
 
 @packet(id=38)
 class HurtArmorPacket:
-    cause: ActorDamageCause
+    cause: ActorDamageCause = field(since=407)
     dmg: varint32
     armor_slots: bitset[ArmorSlot.COUNT] = field(since=465)
 
@@ -145,8 +145,9 @@ class SetSpawnPositionPacket:
     spawn_pos_type: SpawnPositionType
     pos: NetworkBlockPosition = field(until=944)
     pos: BlockPos = field(since=944)
-    dimension_type: DimensionType
-    spawn_block_pos: NetworkBlockPosition = field(until=944)
+    spawn_forced: bool = field(until=407)
+    dimension_type: DimensionType = field(since=407)
+    spawn_block_pos: NetworkBlockPosition = field(since=407, until=944)
     spawn_block_pos: BlockPos = field(since=944)
 
 
@@ -171,7 +172,7 @@ class ArmorSlotAndDamagePair:
     damage: int16
 
 
-@packet(id=149, until=844)
+@packet(id=149, since=407, until=844)
 class PlayerArmorDamagePacket:
     slots: uint8
     head_damage: varint32 = field(when=lambda p: p.slots & 1 != 0)

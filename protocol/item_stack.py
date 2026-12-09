@@ -215,7 +215,7 @@ class ItemStackResponseInfo:
     containers: list[ItemStackResponseContainerInfo] | None
 
 
-@packet(id=148)
+@packet(id=148, since=407)
 class ItemStackResponsePacket:
     responses: list[ItemStackResponseInfo]
 
@@ -457,7 +457,7 @@ class ItemStackRequestPacketData:
         strings_to_filter_origin: TextProcessingEventOrigin = field(type=int32)
 
 
-@packet(id=147, until=2168)
+@packet(id=147, since=407, until=2168)
 class ItemStackRequestPacket:
     requests: list[ItemStackRequestData]
 

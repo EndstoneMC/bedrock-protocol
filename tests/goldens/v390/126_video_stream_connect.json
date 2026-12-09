@@ -1,0 +1,15 @@
+[
+ {
+  "id": "open_with_resolution",
+  "value": {
+   "web_socket_data": {
+    "ip": "ws://x"
+   },
+   "screenshot_frequency": 2.5,
+   "action": 0,
+   "width": 320,
+   "height": 240
+  },
+  "bytes": "0677733a2f2f78000020400040010000f0000000"
+ }
+]

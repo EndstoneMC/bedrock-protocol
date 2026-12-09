@@ -11,7 +11,7 @@ java_package = "dev.endstone.protocol"
 go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 
 
-@packet(id=150)
+@packet(id=150, since=407)
 class CodeBuilderPacket:
     url: str
     should_open_code_builder: bool
