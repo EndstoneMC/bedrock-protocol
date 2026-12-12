@@ -240,6 +240,7 @@ class PlayerListPacket:
     entries: list[PlayerListEntry] = field(when=lambda p: p.action == PlayerListPacketType.ADD)
     removed_entries: list[uuid.UUID] = field(when=lambda p: p.action == PlayerListPacketType.REMOVE)
     trusted_skins: list[bool] = field(
+        since=390,
         when=lambda p: p.action == PlayerListPacketType.ADD,
         count=lambda p: len(p.entries),
     )

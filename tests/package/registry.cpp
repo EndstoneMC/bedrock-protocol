@@ -13,7 +13,11 @@ constexpr int newest = bp::ProtocolVersion::MAXIMUM_VERSION.getProtocol();
 }  // namespace
 
 static_assert(std::same_as<bp::packet_of_t<newest, 11>, bp::StartGamePacket>);
-static_assert(std::same_as<bp::packet_of_t<oldest, 11>, bp::v390::StartGamePacket>);
+static_assert(std::same_as<bp::packet_of_t<oldest, 11>, bp::v389::StartGamePacket>);
+static_assert(std::same_as<bp::packet_of_t<389, 63>, bp::v389::PlayerListPacket>);
+static_assert(std::same_as<bp::packet_of_t<390, 63>, bp::v390::PlayerListPacket>);
+static_assert(std::same_as<bp::packet_of_t<389, 93>, bp::v389::PlayerSkinPacket>);
+static_assert(std::same_as<bp::packet_of_t<390, 93>, bp::v390::PlayerSkinPacket>);
 static_assert(bp::has_packet_v<390, 126>);
 static_assert(!bp::has_packet_v<407, 126>);
 static_assert(std::same_as<bp::packet_of_t<545, 11>, bp::v544::StartGamePacket>);

@@ -15,6 +15,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Name a case's `id` for the state it reaches, in lower_with_under, as the `<state>` of Google's `test_<method_under_test>_<state>` (`every_optional_absent`, `item_use_arm`), unique within its file; a packet's only case names what it holds (`player_spawn`), never `basic`, `default`, `full` or a number.
 - Hold every packet live at 2168 in `v2168/`, checked by BDS 1.26.40.8; another protocol's folder holds a packet only when its encoding differs from the neighbour's toward 2168, whatever its codec's number, and never a file identical to the neighbour's.
 - Leave a packet out of a folder before 2168 when that build cannot run both its read and its write: a stub, a write of a member its read never fills, a cereal schema the build binds into no packet context, or an id its factory builds nothing for; have the sides it has checked against the DSL statically instead.
+- Check `v389/` with BDS 1.14.32.1.
 - Check `v390/` with BDS 1.14.60.5.
 - Check `v408/` with BDS 1.16.40.02.
 - Check `v419/` with BDS 1.16.101.01.
@@ -133,6 +134,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Write a `SemVersion` as `X.Y.Z`; a min engine version, a skin's `geometry_data_min_engine_version` included, as `X.Y.Z` with optional pre-release and build suffixes, never four parts or `*`; a base game version as `X.Y.Z` or `*`, without a pre-release suffix or a fourth part.
 - Write JSON BDS parses as jsoncpp's FastWriter prints it: keys sorted, no spaces, a trailing newline (`{}` comes back as `{}\n` in a skin's `geometry_data` and a command output's `data`), numbers in its form (`1000.0` for `1e3`); `form_json` and `json_input` stay as written.
 - Fill `StartGamePacket`'s game rules with exactly the list BDS writes, in its order.
+- At 389, leave `PlayerListPacket` entries' `skin.animation_data` empty. BDS clears the string when copying the entry after reading it.
 - At 390, set `StartGamePacket`'s `education_edition_offer` to 0 and `education_features_enabled` to false. BDS reads the two fields in the opposite order from its writer.
 - Give `StructureSettings.integrity_seed` a value a float holds exactly.
 - List an item-use transaction's actions in ascending `InventorySource` type order.

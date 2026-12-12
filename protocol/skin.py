@@ -128,7 +128,7 @@ class AnimatedImageData:
     animation_expression: AnimationExpression
 
 
-@type(until=2168)
+@type(since=390, until=2168)
 class SerializedPersonaPieceHandle:
     piece_id: str
     piece_type: PieceType = field(type=str)
@@ -146,7 +146,7 @@ class SerializedPersonaPieceHandle:
     product_id: str
 
 
-@type(until=2168)
+@type(since=390, until=2168)
 class TintMapColor:
     piece_type: PieceType = field(type=str)
     colors: list[Color] = field(type=str, prefix=uint32)
@@ -176,10 +176,11 @@ class SerializedSkinRef:
     is_persona_cape_on_classic_skin: bool
     cape_id: str
     full_id: str
-    arm_size: ArmSizeType = field(type=str)
-    skin_color: Color = field(type=str)
-    persona_pieces: list[SerializedPersonaPieceHandle] = field(prefix=uint32)
-    piece_tint_colors: list[TintMapColor] = field(prefix=uint32)
+    with field(since=390):
+        arm_size: ArmSizeType = field(type=str)
+        skin_color: Color = field(type=str)
+        persona_pieces: list[SerializedPersonaPieceHandle] = field(prefix=uint32)
+        piece_tint_colors: list[TintMapColor] = field(prefix=uint32)
 
 
 @type(since=465, until=2168)
@@ -242,7 +243,7 @@ class PlayerSkinPacket:
     skin: SerializedSkinRef
     localized_new_skin_name: str
     localized_old_skin_name: str
-    trusted_skin: bool
+    trusted_skin: bool = field(since=390)
 
 
 @packet(id=93, since=2168)

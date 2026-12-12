@@ -10,6 +10,7 @@ import pytest
 import bedrock_protocol as bp
 from bedrock_protocol import (
     _core,
+    v389,
     v390,
     v407,
     v408,
@@ -90,7 +91,7 @@ def test_a_protocol_holds_only_the_types_it_introduced(protocol):
 
 
 def test_a_packet_names_the_protocol_that_introduced_it_as_its_module():
-    assert v390.MovePlayerPacket.__module__ == "bedrock_protocol.v390"
+    assert v389.MovePlayerPacket.__module__ == "bedrock_protocol.v389"
     assert v419.MovePlayerPacket.__module__ == "bedrock_protocol.v419"
 
 
@@ -168,7 +169,7 @@ def test_a_keyword_the_schema_does_not_name_is_rejected():
             id="optional-enum",
         ),
         pytest.param(bp.GameRule, "value", True, id="variant-with-monostate"),
-        pytest.param(v390.DataStoreChange, "new_data", 3, id="dynamic-value"),
+        pytest.param(v389.DataStoreChange, "new_data", 3, id="dynamic-value"),
     ],
 )
 def test_a_nullable_field_takes_none(cls, field, value):
@@ -219,12 +220,12 @@ def test_an_enum_argument_also_takes_an_int():
     ("function", "shown"),
     [
         pytest.param(
-            v390.DataStoreChange.__init__,
+            v389.DataStoreChange.__init__,
             "new_data: bool | int | float | str | list[typing.Any] | dict[str, typing.Any] | None = ...",
             id="argument",
         ),
         pytest.param(
-            v390.DataStoreChange.new_data.fget,
+            v389.DataStoreChange.new_data.fget,
             "-> bool | int | float | str | list[typing.Any] | dict[str, typing.Any] | None",
             id="return",
         ),
@@ -433,11 +434,11 @@ def test_a_piece_type_name_another_protocol_gives_is_an_unknown_value(data, mess
 
 @pytest.mark.parametrize(
     "version",
-    [v390, v407, v408, v419, v422, v428, v431, v440, v448, v465, v471, v475],
+    [v389, v390, v407, v408, v419, v422, v428, v431, v440, v448, v465, v471, v475],
     ids=lambda module: module.__name__,
 )
 def test_boss_event_query_requires_protocol_486(version):
-    query = v390.BossEventPacket(boss_id=-3, event_type=bp.BossEventUpdateType.QUERY, player_id=11)
+    query = v389.BossEventPacket(boss_id=-3, event_type=bp.BossEventUpdateType.QUERY, player_id=11)
     with pytest.raises(bp.EncodeError, match=r"^BossEventPacket\.event_type: unknown value$"):
         version.encode(query)
     assert v486.encode(query) == bytes.fromhex("050816")
@@ -445,32 +446,32 @@ def test_boss_event_query_requires_protocol_486(version):
 
 
 def test_level_sound_event_block_click_requires_465_and_keeps_undefined_at_363():
-    undefined = v390.LevelSoundEventPacket(event_id=bp.LevelSoundEvent.UNDEFINED)
+    undefined = v389.LevelSoundEventPacket(event_id=bp.LevelSoundEvent.UNDEFINED)
     assert v448.encode(undefined)[:2] == bytes.fromhex("eb02")
-    assert v448.decode(v390.LevelSoundEventPacket, v448.encode(undefined)).event_id is bp.LevelSoundEvent.UNDEFINED
+    assert v448.decode(v389.LevelSoundEventPacket, v448.encode(undefined)).event_id is bp.LevelSoundEvent.UNDEFINED
     for member in (
         bp.LevelSoundEvent.BLOCK_CLICK,
         bp.LevelSoundEvent.BLOCK_CLICK_FAIL,
     ):
-        packet = v390.LevelSoundEventPacket(event_id=member)
+        packet = v389.LevelSoundEventPacket(event_id=member)
         raw = v465.encode(packet)
-        assert v465.decode(v390.LevelSoundEventPacket, raw).event_id is member
+        assert v465.decode(v389.LevelSoundEventPacket, raw).event_id is member
         with pytest.raises(bp.EncodeError, match=r"^LevelSoundEventPacket\.event_id: unknown value$"):
             v448.encode(packet)
         if member is bp.LevelSoundEvent.BLOCK_CLICK:
-            assert v448.decode(v390.LevelSoundEventPacket, raw).event_id is bp.LevelSoundEvent.UNDEFINED
+            assert v448.decode(v389.LevelSoundEventPacket, raw).event_id is bp.LevelSoundEvent.UNDEFINED
         else:
             with pytest.raises(
                 bp.DecodeError, match=r"^LevelSoundEventPacket\.event_id: unknown value at byte 2 of 18$"
             ):
-                v448.decode(v390.LevelSoundEventPacket, raw)
+                v448.decode(v389.LevelSoundEventPacket, raw)
 
 
 def test_level_sound_event_sculk_range_requires_471_and_keeps_undefined_at_371():
-    undefined = v390.LevelSoundEventPacket(event_id=bp.LevelSoundEvent.UNDEFINED)
+    undefined = v389.LevelSoundEventPacket(event_id=bp.LevelSoundEvent.UNDEFINED)
     assert v465.encode(undefined)[:2] == bytes.fromhex("f302")
     assert v471.encode(undefined)[:2] == bytes.fromhex("f302")
-    assert v465.decode(v390.LevelSoundEventPacket, v465.encode(undefined)).event_id is bp.LevelSoundEvent.UNDEFINED
+    assert v465.decode(v389.LevelSoundEventPacket, v465.encode(undefined)).event_id is bp.LevelSoundEvent.UNDEFINED
     for member in (
         bp.LevelSoundEvent.SCULK_CATALYST_BLOOM,
         bp.LevelSoundEvent.SCULK_SHRIEKER_SHRIEK,
@@ -479,13 +480,13 @@ def test_level_sound_event_sculk_range_requires_471_and_keeps_undefined_at_371()
         bp.LevelSoundEvent.NEARBY_CLOSEST,
         bp.LevelSoundEvent.AGITATED,
     ):
-        packet = v390.LevelSoundEventPacket(event_id=member)
+        packet = v389.LevelSoundEventPacket(event_id=member)
         raw = v471.encode(packet)
-        assert v471.decode(v390.LevelSoundEventPacket, raw).event_id is member
+        assert v471.decode(v389.LevelSoundEventPacket, raw).event_id is member
         with pytest.raises(bp.EncodeError, match=r"^LevelSoundEventPacket\.event_id: unknown value$"):
             v465.encode(packet)
         with pytest.raises(bp.DecodeError, match=r"^LevelSoundEventPacket\.event_id: unknown value at byte 2 of 18$"):
-            v465.decode(v390.LevelSoundEventPacket, raw)
+            v465.decode(v389.LevelSoundEventPacket, raw)
 
 
 @pytest.mark.parametrize(
@@ -493,7 +494,7 @@ def test_level_sound_event_sculk_range_requires_471_and_keeps_undefined_at_371()
     [
         pytest.param(
             v448,
-            v390.ActorEventPacket(event_id=bp.ActorEvent.ACTOR_GROW_UP),
+            v389.ActorEventPacket(event_id=bp.ActorEvent.ACTOR_GROW_UP),
             r"^ActorEventPacket\.event_id: unknown value$",
             id="actor-event-grow-up-v448",
         ),
@@ -625,7 +626,7 @@ def test_a_piece_type_is_written_as_the_protocol_codes_it(version, value, data):
         pytest.param(bp.DisconnectPacket, bp.DisconnectPacket, id="disconnect"),
         pytest.param(bp.MovementEffectPacket, bp.MovementEffectPacket, id="movement-effect-748"),
         pytest.param(bp.MovementEffectPacket, bp.MovementEffectPacket, id="movement-effect-776"),
-        pytest.param(v390.AnimatePacket, v390.AnimatePacket, id="animate"),
+        pytest.param(v389.AnimatePacket, v389.AnimatePacket, id="animate"),
         pytest.param(bp.SetLastHurtByPacket, bp.SetLastHurtByPacket, id="set-last-hurt-by"),
         pytest.param(bp.CommandRequestPacket, bp.CommandRequestPacket, id="command-request"),
         pytest.param(bp.HurtArmorPacket, bp.HurtArmorPacket, id="hurt-armor"),
@@ -904,10 +905,10 @@ def test_the_hand_written_and_the_cereal_form_with_equal_members_share_a_class()
     assert _core.modes[v1001.VERSION][bp.SubChunkPos].keys() == {SerializationMode.CEREAL, SerializationMode.MANUAL}
 
 
-def test_game_rule_forms_with_different_fields_use_distinct_classes_at_390():
-    modes = _core.modes[v390.VERSION]
-    assert dict(modes[v390.GameRule]) == {SerializationMode.MANUAL: 390}
-    assert dict(modes[v390.CerealizedGameRule]) == {SerializationMode.CEREAL: 390}
+def test_game_rule_forms_with_different_fields_use_distinct_classes_at_389():
+    modes = _core.modes[v389.VERSION]
+    assert dict(modes[v389.GameRule]) == {SerializationMode.MANUAL: 389}
+    assert dict(modes[v389.CerealizedGameRule]) == {SerializationMode.CEREAL: 389}
     assert bp.GameRule not in modes
 
 
@@ -920,12 +921,12 @@ def test_no_cerealized_sub_chunk_pos_exists(protocol):
 
 
 def test_a_cerealized_game_rule_exists_where_the_forms_hold_different_members():
-    assert hasattr(v390, "CerealizedGameRule")
+    assert hasattr(v389, "CerealizedGameRule")
 
 
 @pytest.mark.parametrize("version", [v844, v975, v1001], ids=lambda module: module.__name__)
 def test_no_cerealized_game_rule_exists_where_the_forms_hold_equal_members(version):
-    assert v390.CerealizedGameRule not in _core.modes[version.VERSION]
+    assert v389.CerealizedGameRule not in _core.modes[version.VERSION]
 
 
 @pytest.mark.parametrize("version", [v729, v844, v975], ids=lambda module: module.__name__)
@@ -934,7 +935,7 @@ def test_no_cerealized_inventory_source_exists_where_the_forms_differ_only_in_an
 
 
 def test_a_cerealized_inventory_source_exists_where_the_forms_hold_different_members():
-    assert {v390.InventorySource, bp.InventorySource} <= _core.modes[v1001.VERSION].keys()
+    assert {v389.InventorySource, bp.InventorySource} <= _core.modes[v1001.VERSION].keys()
 
 
 LATE_VERSIONS = [importlib.import_module(f"bedrock_protocol.v{number}") for number in _core.modes if number >= 2168]
@@ -1003,19 +1004,19 @@ def test_a_class_after_the_mixed_range_has_its_default_encoding():
 
 
 def test_a_cerealized_class_belongs_to_the_protocol_that_introduced_it():
-    assert v390.CerealizedGameRule.__module__ == "bedrock_protocol.v390"
+    assert v389.CerealizedGameRule.__module__ == "bedrock_protocol.v389"
 
 
 def test_a_nested_enum_is_shared_by_the_cerealized_class_and_the_plain_one():
-    assert bp.InventorySource.InventorySourceFlags is v390.InventorySource.InventorySourceFlags
+    assert bp.InventorySource.InventorySourceFlags is v389.InventorySource.InventorySourceFlags
 
 
 def test_encode_rejects_a_cerealized_class_of_another_version():
     with pytest.raises(
         TypeError,
-        match=r"^value: <class 'bedrock_protocol\.v390\.CerealizedGameRule'> is not a type at protocol 1001$",
+        match=r"^value: <class 'bedrock_protocol\.v389\.CerealizedGameRule'> is not a type at protocol 1001$",
     ):
-        _core.encode(v1001.VERSION, v390.CerealizedGameRule(), mode=SerializationMode.CEREAL)
+        _core.encode(v1001.VERSION, v389.CerealizedGameRule(), mode=SerializationMode.CEREAL)
 
 
 def test_encode_rejects_a_name_the_schema_does_not_hold():
