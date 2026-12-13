@@ -445,6 +445,15 @@ def test_boss_event_query_requires_protocol_486(version):
     assert v503.encode(query) == bytes.fromhex("050816")
 
 
+def test_fish_bucketed_drops_its_payload_at_419():
+    header = bytes.fromhex("0e1800")
+    with pytest.raises(bp.DecodeError, match=r"^LegacyTelemetryEventPacket\.fish_bucketed\.pattern: truncated"):
+        v408.decode(v407.LegacyTelemetryEventPacket, header)
+    event = v419.decode(v419.LegacyTelemetryEventPacket, header)
+    assert event.type is bp.LegacyTelemetryEventPacket.Type.FISH_BUCKETED_OBSOLETE
+    assert v419.encode(event) == header
+
+
 def test_level_sound_event_block_click_requires_465_and_keeps_undefined_at_363():
     undefined = v389.LevelSoundEventPacket(event_id=bp.LevelSoundEvent.UNDEFINED)
     assert v448.encode(undefined)[:2] == bytes.fromhex("eb02")

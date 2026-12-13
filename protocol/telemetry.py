@@ -262,6 +262,13 @@ class LegacyTelemetryEventPacket:
         command_name: str
         error_list: str
 
+    @type(until=419)
+    class FishBucketed:
+        pattern: varint32
+        preset: varint32
+        bucketed_entity_type: varint32
+        release_event: bool
+
     class MobBorn:
         baby_type: varint32
         baby_variant: varint32
@@ -364,6 +371,7 @@ class LegacyTelemetryEventPacket:
     )
     pattern_removed: PatternRemoved = field(until=527, when=lambda p: p.type == Type.PATTERN_REMOVED_OBSOLETE)
     slash_command: SlashCommand = field(until=898, when=lambda p: p.type == Type.SLASH_COMMAND)
+    fish_bucketed: FishBucketed = field(until=419, when=lambda p: p.type == Type.FISH_BUCKETED_OBSOLETE)
     mob_born: MobBorn = field(until=898, when=lambda p: p.type == Type.MOB_BORN)
     pet_died: PetDied = field(until=527, when=lambda p: p.type == Type.PET_DIED_OBSOLETE)
     poi_cauldron_used: POICauldronUsed = field(until=898, when=lambda p: p.type == Type.POI_CAULDRON_USED)
