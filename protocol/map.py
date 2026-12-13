@@ -176,7 +176,13 @@ class MapInfoRequestPacket:
     client_pixels: list[ClientPixelsProxy] = field(prefix=uint32, since=544)
 
 
-@packet(id=131)
+@packet(id=126, until=361)
+class MapCreateLockedCopyPacketV1:
+    original_map_id: ActorUniqueID
+    new_map_id: ActorUniqueID
+
+
+@packet(id=131, since=361)
 class MapCreateLockedCopyPacket:
     original_map_id: ActorUniqueID
     new_map_id: ActorUniqueID

@@ -149,26 +149,34 @@ class MinecraftPacketIds(IntEnum, int32):
     NETWORK_CHUNK_PUBLISHER_UPDATE = 121
     BIOME_DEFINITION_LIST = 122
     LEVEL_SOUND_EVENT = 123
-    LEVEL_EVENT_GENERIC = 124
-    LECTERN_UPDATE = 125
-    with value(until=407):
+    with value(until=361):
+        LECTERN_UPDATE = 124
+        VIDEO_STREAM_CONNECT = 125
+        MAP_CREATE_LOCKED_COPY = 126
+        ON_SCREEN_TEXTURE_ANIMATION = 127
+    with value(since=361):
+        LEVEL_EVENT_GENERIC = 124
+        LECTERN_UPDATE = 125
+    with value(since=361, until=407):
         VIDEO_STREAM_CONNECT = 126
     with value(since=407):
         VIDEO_STREAM_CONNECT = value(126, deprecated=True)
-    with value(until=649):
+    with value(since=361, until=649):
         ADD_ENTITY = 127
         REMOVE_ENTITY = 128
-    CLIENT_CACHE_STATUS = 129
-    ON_SCREEN_TEXTURE_ANIMATION = 130
-    MAP_CREATE_LOCKED_COPY = 131
-    STRUCTURE_TEMPLATE_DATA_EXPORT_REQUEST = 132
-    STRUCTURE_TEMPLATE_DATA_EXPORT_RESPONSE = 133
-    with value(until=419):
+    with value(since=361):
+        CLIENT_CACHE_STATUS = 129
+        ON_SCREEN_TEXTURE_ANIMATION = 130
+        MAP_CREATE_LOCKED_COPY = 131
+        STRUCTURE_TEMPLATE_DATA_EXPORT_REQUEST = 132
+        STRUCTURE_TEMPLATE_DATA_EXPORT_RESPONSE = 133
+    with value(since=361, until=419):
         UPDATE_BLOCK_PROPERTIES = 134
     with value(since=419):
         UPDATE_BLOCK_PROPERTIES = value(134, deprecated=True)
-    CLIENT_CACHE_BLOB_STATUS_PACKET = 135
-    CLIENT_CACHE_MISS_RESPONSE_PACKET = 136
+    with value(since=361):
+        CLIENT_CACHE_BLOB_STATUS_PACKET = 135
+        CLIENT_CACHE_MISS_RESPONSE_PACKET = 136
     with value(since=388):
         EDUCATION_SETTINGS_PACKET = 137
         EMOTE = 138
@@ -620,7 +628,7 @@ class NetworkStackLatencyPacket:
     from_server: bool
 
 
-@packet(id=129)
+@packet(id=129, since=361)
 class ClientCacheStatusPacket:
     enabled: bool
 
@@ -640,7 +648,18 @@ class AutomationClientConnectPacket:
     web_socket_data: WebSocketPacketData
 
 
-@packet(id=126, until=407)
+@packet(id=125, until=361)
+class VideoStreamConnectPacketV1:
+    class Action(IntEnum, uint8):
+        OPEN = 0
+        CLOSE = 1
+
+    web_socket_data: WebSocketPacketData
+    screenshot_frequency: float
+    action: Action
+
+
+@packet(id=126, since=361, until=407)
 class VideoStreamConnectPacket:
     class Action(IntEnum, uint8):
         OPEN = 0
@@ -653,12 +672,13 @@ class VideoStreamConnectPacket:
     height: int32
 
 
+@type(since=361)
 class MissingBlobData:
     blob_id: uint64
     blob_data: bytes
 
 
-@packet(id=136)
+@packet(id=136, since=361)
 class ClientCacheMissResponsePacket:
     blobs: list[MissingBlobData]
 
@@ -693,7 +713,7 @@ class SubClientLoginPacket:
     connection_request: bytes
 
 
-@packet(id=135, until=1001)
+@packet(id=135, since=361, until=1001)
 class ClientCacheBlobStatusPacket:
     missing_count: uvarint32
     found_count: uvarint32

@@ -1,0 +1,13 @@
+[
+ {
+  "id": "serialized_chunk",
+  "value": {
+   "pos": {
+    "x": 2,
+    "z": 3
+   },
+   "serialized_chunk": "\\xaa\\xbb"
+  },
+  "bytes": "040602aabb"
+ }
+]

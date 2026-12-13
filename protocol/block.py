@@ -40,7 +40,7 @@ class AnvilDamagePacket:
     position: BlockPos = field(since=944)
 
 
-@packet(id=134, until=419)
+@packet(id=134, since=361, until=419)
 class UpdateBlockPropertiesPacket:
     properties: CompoundTag
 
@@ -94,7 +94,15 @@ class UpdateBlockSyncedPacket:
     message: ActorBlockSyncMessage.MessageId = field(type=uvarint64)
 
 
-@packet(id=125)
+@packet(id=124, until=361)
+class LecternUpdatePacketV1:
+    page: int32 = field(type=uint8)
+    total_pages: int32 = field(type=uint8)
+    pos: NetworkBlockPosition
+    drop_book: bool
+
+
+@packet(id=125, since=361)
 class LecternUpdatePacket:
     page: int32 = field(type=uint8)
     total_pages: int32 = field(type=uint8)
@@ -140,7 +148,7 @@ class LevelEventPacket:
     data: varint32
 
 
-@packet(id=124)
+@packet(id=124, since=361)
 class LevelEventGenericPacket:
     event_id: varint32
     data: CompoundTagData
@@ -240,11 +248,11 @@ class ItemFrameDropItemPacket:
     pos: NetworkBlockPosition
 
 
-@packet(id=127, until=649)
+@packet(id=127, since=361, until=649)
 class AddEntityPacket:
     entity_net_id: EntityNetId
 
 
-@packet(id=128, until=649)
+@packet(id=128, since=361, until=649)
 class RemoveEntityPacket:
     entity_net_id: EntityNetId

@@ -455,6 +455,7 @@ class LiteralField:
 
 class OptionalField:
     def __init__(self, schema: Schema, node: Optional, encoding: Encoding, where: str, depth: int) -> None:
+        self.trailing = node.trailing
         self.element = make_field_generator(schema, node.element, encoding, where, depth)
         self.where = where
         self.depth = depth
@@ -466,7 +467,8 @@ class OptionalField:
         return {"<optional>"} | self.element.includes()
 
     def write(self, p: Printer, value: str) -> None:
-        p.emit(names.write("bool", None, f"{value}.has_value()"))
+        if not self.trailing:
+            p.emit(names.write("bool", None, f"{value}.has_value()"))
         p.emit(
             """
             if ($value$.has_value()) {
@@ -478,6 +480,18 @@ class OptionalField:
         )
 
     def read(self, p: Printer, target: str) -> None:
+        if self.trailing:
+            p.emit(
+                """
+                if (stream.getUnreadLength() != 0) {
+                    $target$.emplace();
+                    $body$
+                }
+                """,
+                target=target,
+                body=lambda: self.element.read(p, f"(*{target})"),
+            )
+            return
         p.emit(
             """
             {

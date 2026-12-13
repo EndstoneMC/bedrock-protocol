@@ -615,7 +615,7 @@ class Schema:
             case Test(field=tested, member=MemberRef(enum=family, name=name)):
                 return Test, tested, self.enum_models[family, version], name, self.numbers[family, version][name]
             case Optional(element=element):
-                return Optional, self.coded(element, version, reached)
+                return Optional, self.coded(element, version, reached), node.trailing
             case List(element=element, prefix=prefix, count=count):
                 return List, self.coded(element, version, reached), prefix, self.coded(count, version, reached)
             case Array(element=element, size=size):

@@ -184,8 +184,8 @@ class FieldContext:
                 slot = LiteralSlot(
                     self.field, encoded, literal(written, CLASSES[encoded]), literal(written, CLASSES[underlying])
                 )
-            case Optional(element=element):
-                slot = OptionalSlot(self.field, self.value(element))
+            case Optional(element=element, trailing=trailing):
+                slot = OptionalSlot(self.field, self.value(element), trailing)
             case List(element=element, prefix=prefix, count=count):
                 blob = element == Primitive("uint8")
                 slot = ListSlot(self.field, ListValue(self.value(element), prefix, None, self.where, blob), count)
@@ -321,9 +321,10 @@ class ValueSlot(Slot):
 
 
 class OptionalSlot(Slot):
-    def __init__(self, field: Field, element: Value) -> None:
+    def __init__(self, field: Field, element: Value, trailing: bool) -> None:
         super().__init__(field)
         self.element = element
+        self.trailing = trailing
         self.held = isinstance(element, Reference)
         self.go = element.go if self.held else f"*{element.go}"
 
@@ -333,7 +334,8 @@ class OptionalSlot(Slot):
 
     @override
     def write(self, body: Body) -> None:
-        body.line(f"w.WriteBool(x.{self.pascal} != nil)")
+        if not self.trailing:
+            body.line(f"w.WriteBool(x.{self.pascal} != nil)")
         value = self.present(body)
         with body.p.indent():
             self.element.write(body, value)
@@ -341,7 +343,7 @@ class OptionalSlot(Slot):
 
     @override
     def read(self, body: Body, renderer: Renderer) -> None:
-        body.p.emit("if r.ReadBool() {")
+        body.p.emit("if r.Remaining() != 0 {" if self.trailing else "if r.ReadBool() {")
         with body.p.indent():
             value = self.element.read(body)
             if self.held:

@@ -52,6 +52,7 @@ class EnumName:
 @dataclass(frozen=True)
 class Optional:
     element: "Type"
+    trailing: bool = False
 
 
 @dataclass(frozen=True)

@@ -24,6 +24,7 @@ from protocol.common import BlockPos, Vec2, Vec3
 from protocol.item import HandSlot, ItemInstance, NetworkItemStackDescriptor, SerializedNetworkItemStackDescriptor
 from protocol.molang import MolangVersion
 from protocol.nbt import CompoundTag
+from protocol.network import NetworkBlockPosition
 
 package = "bedrock.protocol"
 java_package = "dev.endstone.protocol"
@@ -236,26 +237,28 @@ class ActorDataIDs(IntEnum, uint8):
     LEASH_HOLDER = 37
     RESERVED_038 = 38
     HAS_NPC = 39
-    NPC_DATA = 40
-    ACTIONS = 41
-    AIR_SUPPLY_MAX = 42
-    MARK_VARIANT = 43
-    CONTAINER_TYPE = 44
-    CONTAINER_SIZE = 45
-    CONTAINER_STRENGTH_MODIFIER = 46
-    BLOCK_TARGET = 47
-    INV = 48
-    TARGET_A = 49
-    TARGET_B = 50
-    TARGET_C = 51
-    AERIAL_ATTACK = 52
-    RESERVED_053 = 53
-    RESERVED_054 = 54
-    FUSE_TIME = 55
-    RESERVED_056 = 56
-    SEAT_LOCK_PASSENGER_ROTATION = 57
-    SEAT_LOCK_PASSENGER_ROTATION_DEGREES = 58
-    SEAT_ROTATION_OFFSET = 59
+    with value(until=361):
+        SKIN_ID = 40
+    NPC_DATA = auto()
+    ACTIONS = auto()
+    AIR_SUPPLY_MAX = auto()
+    MARK_VARIANT = auto()
+    CONTAINER_TYPE = auto()
+    CONTAINER_SIZE = auto()
+    CONTAINER_STRENGTH_MODIFIER = auto()
+    BLOCK_TARGET = auto()
+    INV = auto()
+    TARGET_A = auto()
+    TARGET_B = auto()
+    TARGET_C = auto()
+    AERIAL_ATTACK = auto()
+    RESERVED_053 = auto()
+    RESERVED_054 = auto()
+    FUSE_TIME = auto()
+    RESERVED_056 = auto()
+    SEAT_LOCK_PASSENGER_ROTATION = auto()
+    SEAT_LOCK_PASSENGER_ROTATION_DEGREES = auto()
+    SEAT_ROTATION_OFFSET = auto()
     with value(since=428):
         SEAT_ROTATION_OFFSET_DEGREES = 60
     DATA_RADIUS = auto()
@@ -293,7 +296,9 @@ class ActorDataIDs(IntEnum, uint8):
     LAYING_AMOUNT = auto()
     LAYING_AMOUNT_PREVIOUS = auto()
     DATA_DURATION = auto()
-    with value(until=428):
+    with value(until=361):
+        DATA_SPAWN_TIME_DEPRECATED = value(96, deprecated=True)
+    with value(since=361, until=428):
         DATA_SPAWN_TIME_DEPRECATED = value(95, deprecated=True)
     with value(since=428):
         DATA_SPAWN_TIME_DEPRECATED = value(96, deprecated=True)
@@ -304,13 +309,14 @@ class ActorDataIDs(IntEnum, uint8):
     TRADE_TIER = auto()
     MAX_TRADE_TIER = auto()
     TRADE_EXPERIENCE = auto()
-    SKIN_ID = auto()
-    SPAWNING_FRAMES = auto()
-    COMMAND_BLOCK_TICK_DELAY = auto()
-    COMMAND_BLOCK_EXECUTE_ON_FIRST_TICK = auto()
-    AMBIENT_SOUND_INTERVAL = auto()
-    AMBIENT_SOUND_INTERVAL_RANGE = auto()
-    AMBIENT_SOUND_EVENT_NAME = auto()
+    with value(since=361):
+        SKIN_ID = auto()
+        SPAWNING_FRAMES = auto()
+        COMMAND_BLOCK_TICK_DELAY = auto()
+        COMMAND_BLOCK_EXECUTE_ON_FIRST_TICK = auto()
+        AMBIENT_SOUND_INTERVAL = auto()
+        AMBIENT_SOUND_INTERVAL_RANGE = auto()
+        AMBIENT_SOUND_EVENT_NAME = auto()
     with value(since=388):
         FALL_DAMAGE_MULTIPLIER = auto()
         NAME_RAW_TEXT = auto()
@@ -372,7 +378,8 @@ class DataItemType(IntEnum, uint8):
     INT = 2
     FLOAT = 3
     STRING = 4
-    COMPOUND_TAG = 5
+    ITEM_STACK = value(5, until=361)
+    COMPOUND_TAG = value(5, since=361)
     POS = 6
     INT64 = 7
     VEC3 = 8
@@ -404,6 +411,12 @@ class DataItemStringPayload:
     value: str
 
 
+@type(until=361)
+class DataItemStackPayload:
+    value: ItemInstance
+
+
+@type(since=361)
 class DataItemCompoundTagPayload:
     type: Literal[DataItemType.COMPOUND_TAG] = field(since=2168)
     value: CompoundTag
@@ -424,6 +437,23 @@ class DataItemVec3Payload:
     value: Vec3
 
 
+@type(until=361)
+class DataItemEntry:
+    id: uvarint32
+    payload: (
+        DataItemBytePayload
+        | DataItemShortPayload
+        | DataItemIntPayload
+        | DataItemFloatPayload
+        | DataItemStringPayload
+        | DataItemStackPayload
+        | DataItemPosPayload
+        | DataItemInt64Payload
+        | DataItemVec3Payload
+    )
+
+
+@type(since=361)
 class DataItemEntry:
     id: uvarint32
     payload: (
@@ -756,7 +786,8 @@ class TakeItemActorPacket:
 class AddPaintingPacket:
     entity_id: ActorUniqueID
     runtime_id: ActorRuntimeID
-    pos: Vec3
+    pos: NetworkBlockPosition = field(until=361)
+    pos: Vec3 = field(since=361)
     dir: varint32
     motif: str
 

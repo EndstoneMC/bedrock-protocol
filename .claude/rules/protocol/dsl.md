@@ -32,7 +32,8 @@ paths:
 - Turn a pre-cereal switch into `when=`: `field(when=...)` for one field, `with field(when=...):` for a run.
 - Write a run of fields that share one gate as `with field(since=, until=):`, and keep a field that narrows the gate inside the run with its own `since=`, `until=` or `when=`; a block never nests in another and takes `when=` beside the gate.
 - Swap a field's type at one version by declaring it twice in place, `x: A = field(until=N)` then `x: B = field(since=N)`; swap a run as a `with field(until=N):` block directly followed by a `with field(since=N):` block with the same names in the same order.
-- Use `when=` for any implicit presence rule, such as a field gated on a sentinel value. Never use an optional for it, because an optional adds a byte BDS never wrote.
+- Use `T | None = field(trailing=True)` for a final packet field whose presence BDS infers from unread bytes. It has no presence byte.
+- Use `when=` for an implicit presence rule based on an earlier field, such as a field gated on a sentinel value. Never use an optional for it, because an optional adds a byte BDS never wrote.
 
 ## Constants
 

@@ -1,0 +1,105 @@
+[
+ {
+  "id": "one_actor_data_item",
+  "value": {
+   "id": 2,
+   "packed_items": {
+    "data": [
+     {
+      "id": 54,
+      "payload": {
+       "__class__": "DataItemFloatPayload",
+       "value": 0.5
+      }
+     }
+    ]
+   }
+  },
+  "bytes": "020136030000003f"
+ },
+ {
+  "id": "one_of_each_actor_data_arm",
+  "value": {
+   "id": 2,
+   "packed_items": {
+    "data": [
+     {
+      "id": 2,
+      "payload": {
+       "__class__": "DataItemIntPayload",
+       "value": 7
+      }
+     },
+     {
+      "id": 3,
+      "payload": {
+       "__class__": "DataItemBytePayload",
+       "value": 3
+      }
+     },
+     {
+      "id": 4,
+      "payload": {
+       "__class__": "DataItemStringPayload",
+       "value": "Bob"
+      }
+     },
+     {
+      "id": 5,
+      "payload": {
+       "__class__": "DataItemInt64Payload",
+       "value": -4000000000
+      }
+     },
+     {
+      "id": 7,
+      "payload": {
+       "__class__": "DataItemShortPayload",
+       "value": 300
+      }
+     },
+     {
+      "id": 16,
+      "payload": {
+       "__class__": "DataItemStackPayload",
+       "value": {
+        "id": 401,
+        "aux_value": 1,
+        "nbt_size": 0,
+        "nbt_version": 0,
+        "tag": "{}",
+        "legacy_tag": "{}",
+        "can_place_on": [],
+        "can_destroy": [],
+        "blocking_ticks": 0
+       }
+      }
+     },
+     {
+      "id": 28,
+      "payload": {
+       "__class__": "DataItemPosPayload",
+       "value": {
+        "x": 1,
+        "y": -2,
+        "z": 3
+       }
+      }
+     },
+     {
+      "id": 57,
+      "payload": {
+       "__class__": "DataItemVec3Payload",
+       "value": {
+        "x": 0.5,
+        "y": 1.5,
+        "z": 2.5
+       }
+      }
+     }
+    ]
+   }
+  },
+  "bytes": "020802020e030003040403426f620507ff9fd9e61d07012c011005a20602000000001c0602030639080000003f0000c03f00002040"
+ }
+]

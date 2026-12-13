@@ -1,0 +1,37 @@
+[
+ {
+  "id": "block_command_data_arm",
+  "value": {
+   "target": {
+    "__class__": "BlockCommandData",
+    "block_pos": {
+     "x": 1,
+     "y": 4294967294,
+     "z": 300
+    },
+    "mode": 2,
+    "redstone_mode": true,
+    "is_conditional": true
+   },
+   "command": "say hi",
+   "last_output": "done",
+   "name": "greeter",
+   "track_output": true
+  },
+  "bytes": "0102feffffff0fd8040201010673617920686904646f6e65076772656574657201"
+ },
+ {
+  "id": "entity_command_target_arm",
+  "value": {
+   "target": {
+    "__class__": "EntityCommandTarget",
+    "entity_id": 300
+   },
+   "command": "say hi",
+   "last_output": "ok",
+   "name": "n",
+   "track_output": true
+  },
+  "bytes": "00ac0206736179206869026f6b016e01"
+ }
+]

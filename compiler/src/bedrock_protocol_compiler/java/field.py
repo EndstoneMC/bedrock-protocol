@@ -211,8 +211,8 @@ class FieldContext:
                     f"{enum}.{canonical.name}",
                     deprecated,
                 )
-            case Optional(element=element):
-                slot = OptionalSlot(self.field, label, self.value(element, label))
+            case Optional(element=element, trailing=trailing):
+                slot = OptionalSlot(self.field, label, self.value(element, label), trailing)
             case List(element=element, prefix=prefix, count=count):
                 slot = ListSlot(self.field, label, ListValue(self.value(element, label), prefix, None, label), count)
             case Array(element=element, size=size):
@@ -459,9 +459,10 @@ class EnumSlot(ScalarSlot):
 
 
 class OptionalSlot(StoredSlot):
-    def __init__(self, field: Field, label: str, element: Value) -> None:
+    def __init__(self, field: Field, label: str, element: Value, trailing: bool) -> None:
         super().__init__(field, label)
         self.element = element
+        self.trailing = trailing
         self.message_type = element.boxed
 
     @override
@@ -548,7 +549,8 @@ class OptionalSlot(StoredSlot):
     @override
     def write(self, body: Body, receiver: str) -> None:
         member = f"{receiver}{self.member}"
-        body.line(f"buf.writeBoolean({member} != null);")
+        if not self.trailing:
+            body.line(f"buf.writeBoolean({member} != null);")
         body.p.emit(
             """
             if ($member$ != null) {
@@ -563,10 +565,11 @@ class OptionalSlot(StoredSlot):
     def read(self, body: Body, renderer: Renderer) -> None:
         body.p.emit(
             """
-            if (ByteBufCodec.readBoolean(buf)) {
+            if ($present$) {
                 $body$
             }
             """,
+            present="buf.isReadable()" if self.trailing else "ByteBufCodec.readBoolean(buf)",
             body=lambda: body.line(f"out.{self.member} = {self.element.read(body)};"),
         )
 

@@ -1011,6 +1011,12 @@ class Builder:
             own = self.read_range(source, call, name, arguments) if call is not None else Range(None, None)
             field_range = self.narrow(source, statement, name, own, within)
             for existing in fields:
+                if (
+                    isinstance(existing.type, Optional)
+                    and existing.type.trailing
+                    and existing.range.overlaps(field_range)
+                ):
+                    raise error(source, statement, name, f"follows trailing field {existing.name}")
                 if existing.name == name and existing.range.overlaps(field_range):
                     raise error(source, statement, name, "is declared twice over overlapping versions")
             live: list[int | None] = [version for version in self.versions if field_range.contains(version)] or [None]
@@ -1113,6 +1119,12 @@ class Builder:
                             if reencoded is None:
                                 raise error(source, statement, name, REENCODE_ERROR)
                             field_type = reencoded
+                if call is not None and "trailing" in arguments and literal(source, arguments["trailing"], bool, name):
+                    if pending.struct.packet_id is None or not isinstance(field_type, Optional):
+                        raise error(source, statement, name, "trailing requires an optional packet field")
+                    if "duplicate" in arguments:
+                        raise error(source, statement, name, "a trailing field cannot be duplicated")
+                    field_type = replace(field_type, trailing=True)
                 if not spans or spans[-1][1] != field_type:
                     spans.append((version, field_type))
             self.at = None

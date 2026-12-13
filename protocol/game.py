@@ -37,8 +37,9 @@ class StartGamePacket:
     block_palette: list[BlockPaletteSerializationData] = field(until=388)
     block_palette: ListTag = field(since=388, until=419)
     block_properties: list[BlockEntry] = field(since=419)
-    items: list[StartGameItemEntry] = field(until=776)
+    items: list[StartGameItemEntry] = field(since=361, until=776)
     multiplayer_correlation_id: str
+    spawn_v1_villagers: bool | None = field(until=361, trailing=True)
     enable_item_stack_net_manager: bool = field(since=407)
     server_version: str = field(since=440)
     player_property_data: CompoundTag = field(since=527)
@@ -165,10 +166,10 @@ class SimpleEventPacket:
 class BlockPaletteSerializationData:
     name: str
     meta: int16
-    id: int16
+    id: int16 = field(since=361)
 
 
-@type(until=776)
+@type(since=361, until=776)
 class StartGameItemEntry:
     name: str
     id: int16

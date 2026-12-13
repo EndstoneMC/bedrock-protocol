@@ -149,8 +149,9 @@ class ResourcePackDataInfoPacket:
     nb_chunks: int32 = field(type=uint32)
     file_size: uint64
     file_hash: bytes
-    is_premium: bool
-    pack_type: PackType
+    with field(since=361):
+        is_premium: bool
+        pack_type: PackType
 
 
 @packet(id=83)

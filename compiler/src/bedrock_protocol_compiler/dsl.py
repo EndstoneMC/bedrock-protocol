@@ -50,6 +50,7 @@ def field(
     count: Any = None,
     cereal: bool = True,
     duplicate: Any = None,
+    trailing: bool = False,
     exclude: str | None = None,
     args: Any = None,
 ) -> Any:

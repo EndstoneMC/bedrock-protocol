@@ -1,0 +1,13 @@
+[
+ {
+  "id": "open_stream",
+  "value": {
+   "web_socket_data": {
+    "ip": "ws://x"
+   },
+   "screenshot_frequency": 2.5,
+   "action": 0
+  },
+  "bytes": "0677733a2f2f780000204000"
+ }
+]

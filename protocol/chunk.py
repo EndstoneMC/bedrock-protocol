@@ -29,7 +29,13 @@ class ChunkPos:
     z: varint32
 
 
-@packet(id=58, until=2168)
+@packet(id=58, until=361)
+class FullChunkDataPacket:
+    pos: ChunkPos
+    serialized_chunk: bytes
+
+
+@packet(id=58, since=361, until=2168)
 class LevelChunkPacket:
     class SubChunkMetadata:
         blob_id: uint64

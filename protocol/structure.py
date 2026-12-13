@@ -2,7 +2,7 @@
 
 from enum import IntEnum
 
-from protocol import field, packet, sentinel, type, uint8, uint32, value, varint32
+from protocol import field, packet, sentinel, type, uint8, uint32, uvarint32, value, varint32
 from protocol.actor import ActorUniqueID
 from protocol.block import StructureBlockType
 from protocol.common import BlockPos, Vec3
@@ -49,6 +49,18 @@ class AnimationMode(IntEnum, uint8):
     BLOCKS = 2
 
 
+@type(until=361)
+class LegacyStructureSettings:
+    integrity_value: float
+    integrity_seed: RandomSeed = field(type=uvarint32)
+    mirror: Mirror = field(type=uvarint32)
+    rotation: Rotation = field(type=uvarint32)
+    ignore_structure_blocks: bool
+    min: BlockPos
+    max: BlockPos
+
+
+@type(since=361)
 class StructureSettings:
     palette_name: str
     ignore_entities: bool
@@ -71,7 +83,20 @@ class StructureSettings:
     pivot: Vec3 = field(since=388)
 
 
-@type(until=2168)
+@type(until=361)
+class StructureEditorData:
+    structure_name: str
+    data_field: str
+    structure_offset: NetworkBlockPosition
+    structure_size: NetworkBlockPosition
+    ignore_entities: bool
+    ignore_blocks: bool
+    include_players: bool
+    show_air: bool
+    settings: LegacyStructureSettings
+
+
+@type(since=361, until=2168)
 class StructureEditorData:
     structure_name: str = field(until=776)
     structure_name: RedactableString = field(since=776)
@@ -94,7 +119,16 @@ class StructureEditorData:
     redstone_save_mode: StructureRedstoneSaveMode
 
 
-@packet(id=90)
+@packet(id=90, until=361)
+class StructureBlockUpdatePacket:
+    block_pos: NetworkBlockPosition
+    type: StructureBlockType = field(type=uvarint32)
+    data: StructureEditorData
+    show_bounding_box: bool
+    trigger: bool
+
+
+@packet(id=90, since=361)
 class StructureBlockUpdatePacket:
     block_pos: NetworkBlockPosition = field(until=944)
     block_pos: BlockPos = field(since=944)
@@ -122,7 +156,7 @@ class StructureTemplateRequestOperation(IntEnum, uint8):
     IMPORT = value(4, until=712)
 
 
-@packet(id=132)
+@packet(id=132, since=361)
 class StructureTemplateDataRequestPacket:
     structure_name: str
     structure_block_pos: NetworkBlockPosition = field(until=944)
@@ -138,7 +172,7 @@ class StructureTemplateResponseType(IntEnum, uint8):
     IMPORT = value(3, until=712)
 
 
-@packet(id=133)
+@packet(id=133, since=361)
 class StructureTemplateDataResponsePacket:
     structure_name: str
     structure_tag: CompoundTag | None

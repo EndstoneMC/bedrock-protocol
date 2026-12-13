@@ -155,8 +155,9 @@ class CommandBlockUpdatePacket:
     name: str
     filtered_name: str = field(since=776)
     track_output: bool
-    tick_delay: uint32
-    execute_on_first_tick: bool
+    with field(since=361):
+        tick_delay: uint32
+        execute_on_first_tick: bool
 
 
 @packet(id=78, since=944, until=2168)

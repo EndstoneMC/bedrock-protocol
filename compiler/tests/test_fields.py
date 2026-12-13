@@ -324,6 +324,42 @@ def test_a_pre_cereal_family_declared_before_its_cereal_sibling_is_reached(build
     assert field_types(package) == [StructRef(pre_cereal)]
 
 
+def test_only_the_trailing_optional_omits_its_presence_byte(build_package):
+    source = (
+        HEADER
+        + """
+@packet(id=1)
+class A:
+    first: bool | None
+    last: bool | None = field(trailing=True)
+"""
+    )
+    first, last = field_types(build_package({"a": source}))
+    assert isinstance(first, Optional)
+    assert not first.trailing
+    assert last == Optional(first.element, trailing=True)
+
+
+@pytest.mark.parametrize(
+    ("declaration", "message"),
+    [
+        ("class A:\n    x: bool | None = field(trailing=True)", "trailing requires an optional packet field"),
+        ("@packet(id=1)\nclass A:\n    x: bool = field(trailing=True)", "trailing requires an optional packet field"),
+        (
+            "@packet(id=1)\nclass A:\n    x: bool | None = field(trailing=True)\n    y: bool",
+            "y: follows trailing field x",
+        ),
+        (
+            "@packet(id=1)\nclass A:\n    x: bool | None = field(trailing=True, duplicate=2)",
+            "a trailing field cannot be duplicated",
+        ),
+    ],
+)
+def test_rejects_invalid_trailing_fields(build_package, declaration, message):
+    with pytest.raises(CompilerError, match=message):
+        build_package({"a": HEADER + declaration + "\n"})
+
+
 def test_duplicate_counts_the_copies_of_a_field(build_package):
     package = build_package({"a": HEADER + "class A:\n    x: uint8 = field(duplicate=2)\n    y: uint8\n"})
 

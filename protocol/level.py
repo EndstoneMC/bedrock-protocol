@@ -142,7 +142,7 @@ class LevelSettings:
     use_msa_gamertags_only: bool
     is_from_world_template: bool
     is_world_template_option_locked: bool
-    spawn_v1_villagers: bool
+    spawn_v1_villagers: bool = field(since=361)
     with field(since=544):
         persona_disabled: bool
         custom_skins_disabled: bool

@@ -63,7 +63,17 @@ class SerializedRecipeUnlockingRequirement:
     ingredients: list[SerializedRecipeIngredient] | None
 
 
-@type(until=2168)
+@type(until=361)
+class ShapedRecipePayload:
+    width: varint32
+    height: varint32
+    ingredients: list[ItemInstance] = field(count=lambda r: r.width * r.height)
+    results: list[ItemInstance]
+    uuid: uuid.UUID
+    tag: str
+
+
+@type(since=361, until=2168)
 class ShapedRecipePayload:
     recipe_id: str
     width: varint32
@@ -94,7 +104,15 @@ class ShapedRecipePayload:
     net_id: RecipeNetId
 
 
-@type(until=2168)
+@type(until=361)
+class ShapelessRecipePayload:
+    ingredients: list[ItemInstance]
+    results: list[ItemInstance]
+    uuid: uuid.UUID
+    tag: str
+
+
+@type(since=361, until=2168)
 class ShapelessRecipePayload:
     recipe_id: str
     ingredients: list[SerializedRecipeIngredient]
@@ -219,7 +237,17 @@ class UnlockedRecipesPacket:
     unlocked_recipes: list[str]
 
 
-@type(until=2168)
+@type(until=361)
+class ShapedChemistryRecipePayload:
+    width: varint32
+    height: varint32
+    ingredients: list[ItemInstance] = field(count=lambda r: r.width * r.height)
+    results: list[ItemInstance]
+    uuid: uuid.UUID
+    tag: str
+
+
+@type(since=361, until=2168)
 class ShapedChemistryRecipePayload:
     recipe_id: str
     width: varint32
@@ -234,7 +262,15 @@ class ShapedChemistryRecipePayload:
     net_id: RecipeNetId = field(since=407)
 
 
-@type(until=2168)
+@type(until=361)
+class ShapelessChemistryRecipePayload:
+    ingredients: list[ItemInstance]
+    results: list[ItemInstance]
+    uuid: uuid.UUID
+    tag: str
+
+
+@type(since=361, until=2168)
 class ShapelessChemistryRecipePayload:
     recipe_id: str
     ingredients: list[SerializedRecipeIngredient]
