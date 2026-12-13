@@ -115,7 +115,8 @@ class LevelSettings:
         is_created_in_editor: bool
         is_exported_from_editor: bool
     time: varint32
-    education_edition_offer: EducationEditionOffer = field(type=varint32)
+    is_education_world: bool = field(until=388)
+    education_edition_offer: EducationEditionOffer = field(type=varint32, since=388)
     education_features_enabled: bool
     education_product_id: str = field(since=407)
     rain_level: float
@@ -146,7 +147,7 @@ class LevelSettings:
         persona_disabled: bool
         custom_skins_disabled: bool
     emote_chat_muted: bool = field(since=567)
-    base_game_version: str
+    base_game_version: str = field(since=388)
     with field(since=407):
         limited_world_width: int32
         limited_world_depth: int32

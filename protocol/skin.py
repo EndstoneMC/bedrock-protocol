@@ -110,7 +110,7 @@ class SkinImage:
     image_bytes: bytes
 
 
-@type(until=2168)
+@type(since=388, until=2168)
 class AnimatedImageData:
     image_width: uint32
     image_height: uint32
@@ -157,7 +157,7 @@ class TintMapColor:
     colors: array[Color, 4] = field(type=int32)
 
 
-@type(until=465)
+@type(since=388, until=465)
 class SerializedSkinRef:
     id: str
     play_fab_id: str = field(since=428)
@@ -237,7 +237,20 @@ class SerializedSkinRef:
     profile_hash: str
 
 
-@packet(id=93, until=2168)
+@packet(id=93, until=388)
+class PlayerSkinPacket:
+    uuid: uuid.UUID
+    skin_id: str
+    localized_new_skin_name: str
+    localized_old_skin_name: str
+    skin_data: bytes
+    cape_data: bytes
+    geometry_name: str
+    geometry_data: str
+    is_premium: bool
+
+
+@packet(id=93, since=388, until=2168)
 class PlayerSkinPacket:
     uuid: uuid.UUID
     skin: SerializedSkinRef
@@ -254,7 +267,7 @@ class PlayerSkinPacket:
     localized_old_skin_name: str
 
 
-@packet(id=138)
+@packet(id=138, since=388)
 class EmotePacket:
     class Flags(IntEnum, uint8):
         SERVER_SIDE = 1

@@ -31,10 +31,11 @@ class StartGamePacket:
     level_name: str
     template_content_identity: str
     is_trial: bool
-    movement_settings: SyncedPlayerMovementSettings
+    movement_settings: SyncedPlayerMovementSettings = field(since=388)
     level_current_time: uint64
     enchantment_seed: varint32
-    block_palette: ListTag = field(until=419)
+    block_palette: list[BlockPaletteSerializationData] = field(until=388)
+    block_palette: ListTag = field(since=388, until=419)
     block_properties: list[BlockEntry] = field(since=419)
     items: list[StartGameItemEntry] = field(until=776)
     multiplayer_correlation_id: str
@@ -123,7 +124,7 @@ class MultiplayerSettingsPacketType(IntEnum, int32):
     REFRESH_JOINCODE = 2
 
 
-@packet(id=139)
+@packet(id=139, since=388)
 class MultiplayerSettingsPacket:
     packet_type: MultiplayerSettingsPacketType
 
@@ -158,6 +159,13 @@ class SimpleEventPacket:
         UNLOCK_WORLD_TEMPLATE_SETTINGS = 3
 
     subtype: Subtype = field(type=uint16)
+
+
+@type(until=388)
+class BlockPaletteSerializationData:
+    name: str
+    meta: int16
+    id: int16
 
 
 @type(until=776)

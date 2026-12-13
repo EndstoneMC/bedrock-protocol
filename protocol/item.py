@@ -237,7 +237,7 @@ class CreativeContentPacket:
     entries: list[CreativeItemEntryPayload]
 
 
-@packet(id=142)
+@packet(id=142, since=388)
 class CompletedUsingItemPacket:
     item_id: int16
     item_use_method: int32

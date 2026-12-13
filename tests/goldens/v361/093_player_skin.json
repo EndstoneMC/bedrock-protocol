@@ -1,0 +1,17 @@
+[
+ {
+  "id": "player_skin_update",
+  "value": {
+   "uuid": "9e688c58-a548-3b8e-af69-c9e1005ad0bf",
+   "skin_id": "sid",
+   "localized_new_skin_name": "new",
+   "localized_old_skin_name": "old",
+   "skin_data": "\\x01\\x02\\x03\\x04",
+   "cape_data": "\\x05\\x06\\x07\\x08",
+   "geometry_name": "geometry.a",
+   "geometry_data": "{}\n",
+   "is_premium": true
+  },
+  "bytes": "8e3b48a5588c689ebfd05a00e1c969af03736964036e6577036f6c64040102030404050607080a67656f6d657472792e61037b7d0a01"
+ }
+]

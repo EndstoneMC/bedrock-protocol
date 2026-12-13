@@ -128,10 +128,11 @@ class ActorFlags(IntEnum, int32):
         IS_AVOIDING_BLOCK = auto()
     FACING_TARGET_TO_RANGE_ATTACK = auto()
     HIDDEN_WHEN_INVISIBLE = auto()
-    IS_IN_UI = auto()
-    STALKING = auto()
-    EMOTING = auto()
-    CELEBRATING = auto()
+    with value(since=388):
+        IS_IN_UI = auto()
+        STALKING = auto()
+        EMOTING = auto()
+        CELEBRATING = auto()
     with value(since=407):
         ADMIRING = auto()
         CELEBRATING_SPECIAL = auto()
@@ -310,9 +311,10 @@ class ActorDataIDs(IntEnum, uint8):
     AMBIENT_SOUND_INTERVAL = auto()
     AMBIENT_SOUND_INTERVAL_RANGE = auto()
     AMBIENT_SOUND_EVENT_NAME = auto()
-    FALL_DAMAGE_MULTIPLIER = auto()
-    NAME_RAW_TEXT = auto()
-    RESERVED_113 = auto()
+    with value(since=388):
+        FALL_DAMAGE_MULTIPLIER = auto()
+        NAME_RAW_TEXT = auto()
+        RESERVED_113 = auto()
     with value(since=407):
         LOW_TIER_CURED_TRADE_DISCOUNT = auto()
         HIGH_TIER_CURED_TRADE_DISCOUNT = auto()
@@ -651,8 +653,9 @@ class ActorType(IntEnum, int32):
     SHIELD = 117
     WANDERING_TRADER = 886
     LECTERN = 119
-    ELDER_GUARDIAN_GHOST = 2936
-    FOX = 4985
+    with value(since=388):
+        ELDER_GUARDIAN_GHOST = 2936
+        FOX = 4985
     with value(since=389):
         BEE = 378
     with value(since=407):
@@ -813,8 +816,8 @@ class ActorEvent(IntEnum, uint8):
     BALLOON_POP = 71
     TREASURE_HUNT = 72
     SUMMON_AGENT = 73
-    FINISHED_CHARGING_ITEM = 74
-    LANDED_ON_GROUND = value(75, until=622)
+    FINISHED_CHARGING_ITEM = value(74, since=388)
+    LANDED_ON_GROUND = value(75, since=388, until=622)
     ACTOR_GROW_UP = value(76, since=465)
     VIBRATION_DETECTED = value(77, since=503)
     DRINK_MILK = value(78, since=534)

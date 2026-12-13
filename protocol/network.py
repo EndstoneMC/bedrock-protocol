@@ -35,7 +35,9 @@ class MinecraftPacketIds(IntEnum, int32):
         PASSENGER_JUMP = 20
     UPDATE_BLOCK = 21
     ADD_PAINTING = 22
-    with value(until=685):
+    with value(until=388):
+        EXPLODE = 23
+    with value(since=388, until=685):
         TICK_SYNC = 23
     with value(until=786):
         LEVEL_SOUND_EVENT_V1 = 24
@@ -167,14 +169,15 @@ class MinecraftPacketIds(IntEnum, int32):
         UPDATE_BLOCK_PROPERTIES = value(134, deprecated=True)
     CLIENT_CACHE_BLOB_STATUS_PACKET = 135
     CLIENT_CACHE_MISS_RESPONSE_PACKET = 136
-    EDUCATION_SETTINGS_PACKET = 137
-    EMOTE = 138
-    MULTIPLAYER_SETTINGS_PACKET = 139
-    SETTINGS_COMMAND_PACKET = 140
-    ANVIL_DAMAGE = 141
-    COMPLETED_USING_ITEM = 142
-    NETWORK_SETTINGS = 143
-    PLAYER_AUTH_INPUT_PACKET = 144
+    with value(since=388):
+        EDUCATION_SETTINGS_PACKET = 137
+        EMOTE = 138
+        MULTIPLAYER_SETTINGS_PACKET = 139
+        SETTINGS_COMMAND_PACKET = 140
+        ANVIL_DAMAGE = 141
+        COMPLETED_USING_ITEM = 142
+        NETWORK_SETTINGS = 143
+        PLAYER_AUTH_INPUT_PACKET = 144
     with value(since=407):
         CREATIVE_CONTENT = 145
         PLAYER_ENCHANT_OPTIONS = 146
@@ -674,7 +677,7 @@ class SctpRecoveryProfile(IntEnum, uint8):
     BALANCED = 2
 
 
-@packet(id=143)
+@packet(id=143, since=388)
 class NetworkSettingsPacket:
     compression_threshold: uint16
     with field(since=554):
@@ -723,7 +726,7 @@ class NetworkBlockPosition:
     z: varint32
 
 
-@packet(id=23, until=685)
+@packet(id=23, since=388, until=685)
 class TickSyncPacket:
     client_request_timestamp: int64
     server_reception_response_timestamp: int64

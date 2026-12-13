@@ -145,6 +145,7 @@ class SmithingTrimRecipePayload:
     net_id: RecipeNetId
 
 
+@type(since=388)
 class PotionMixDataEntry:
     from_item_id: varint32 = field(since=407)
     from_item_aux: varint32
@@ -154,6 +155,7 @@ class PotionMixDataEntry:
     to_item_aux: varint32
 
 
+@type(since=388)
 class ContainerMixDataEntry:
     from_item_id: varint32
     reagent_item_id: varint32
@@ -175,8 +177,9 @@ class MaterialReducerDataEntry:
 @packet(id=52, until=2168)
 class CraftingDataPacket:
     crafting_entries: list[CraftingDataEntry]
-    potion_mix_entries: list[PotionMixDataEntry]
-    container_mix_entries: list[ContainerMixDataEntry]
+    with field(since=388):
+        potion_mix_entries: list[PotionMixDataEntry]
+        container_mix_entries: list[ContainerMixDataEntry]
     material_reducer_entries: list[MaterialReducerDataEntry] = field(since=465)
     clear_recipes: bool
 

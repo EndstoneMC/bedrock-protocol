@@ -2,7 +2,20 @@
 
 from enum import IntEnum
 
-from protocol import field, int32, packet, sentinel, type, uint8, uint16, uint32, uvarint32, uvarint64, varint32
+from protocol import (
+    field,
+    int32,
+    packet,
+    sentinel,
+    type,
+    uint8,
+    uint16,
+    uint32,
+    uvarint32,
+    uvarint64,
+    varint32,
+    varint64,
+)
 from protocol.actor import ActorUniqueID
 from protocol.common import BlockPos, BlockRuntimeId, DimensionType, Vec3
 from protocol.nbt import CompoundTag, CompoundTagData
@@ -13,7 +26,14 @@ java_package = "dev.endstone.protocol"
 go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 
 
-@packet(id=141)
+@packet(id=23, until=388)
+class ExplodePacket:
+    pos: Vec3
+    radius_times_32: varint64
+    block_offsets: list[BlockPos]
+
+
+@packet(id=141, since=388)
 class AnvilDamagePacket:
     damage: int32 = field(type=uint8, until=2168)
     position: NetworkBlockPosition = field(until=944)

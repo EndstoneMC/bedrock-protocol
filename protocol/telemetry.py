@@ -78,7 +78,8 @@ class MinecraftEventing:
         SOUND_THE_ALARM = 87
         BUY_LOW_SELL_HIGH = 88
         DISENCHANTED = 89
-        TIME_FOR_STEW = 90
+        with value(since=388):
+            TIME_FOR_STEW = 90
         with value(since=389):
             BEE_OUR_GUEST = 91
             TOTAL_BEE_LOCATION = 92
@@ -178,10 +179,11 @@ class LegacyTelemetryEventPacket:
         POI_CAULDRON_USED = value(15, cpp_name="POICauldronUsed")
         COMPOSTER_USED = 16
         BELL_USED = 17
-        ACTOR_DEFINITION = 18
-        RAID_UPDATE = 19
-        PLAYER_MOVEMENT_ANOMALY_OBSOLETE = 20
-        PLAYER_MOVEMENT_CORRECTED_OBSOLETE = 21
+        with value(since=388):
+            ACTOR_DEFINITION = 18
+            RAID_UPDATE = 19
+            PLAYER_MOVEMENT_ANOMALY_OBSOLETE = 20
+            PLAYER_MOVEMENT_CORRECTED_OBSOLETE = 21
         with value(since=389):
             HONEY_HARVESTED = 22
         with value(since=407):
@@ -228,7 +230,7 @@ class LegacyTelemetryEventPacket:
     class MobKilled:
         killer_entity_id: ActorUniqueID
         killed_mob_id: ActorUniqueID
-        damage_child_type: ActorType
+        damage_child_type: ActorType = field(since=388)
         damage_source: varint32
         trader_tier: varint32
         trader_name: str
@@ -301,15 +303,17 @@ class LegacyTelemetryEventPacket:
         item_id: int16 = field(type=varint32, until=898)
         item_id: int16 = field(since=898)
 
+    @type(since=388)
     class ActorDefinition:
         event_name: str
 
+    @type(since=388)
     class RaidUpdate:
         current_wave: varint32
         total_waves: varint32
         success: bool
 
-    @type(until=649)
+    @type(since=388, until=649)
     class PlayerMovementAnomalyObsolete:
         event_type: uint8  # TODO: MovementEventType enumerators
         observed_score: float
@@ -318,7 +322,7 @@ class LegacyTelemetryEventPacket:
         min_pos_delta: float
         max_pos_delta: float
 
-    @type(until=649)
+    @type(since=388, until=649)
     class PlayerMovementCorrectedObsolete:
         position_delta: float
         observed_score: float
@@ -380,13 +384,13 @@ class LegacyTelemetryEventPacket:
     poi_cauldron_used: POICauldronUsed = field(until=898, when=lambda p: p.type == Type.POI_CAULDRON_USED)
     composter_used: ComposterUsed = field(until=898, when=lambda p: p.type == Type.COMPOSTER_USED)
     bell_used: BellUsed = field(until=898, when=lambda p: p.type == Type.BELL_USED)
-    actor_definition: ActorDefinition = field(until=898, when=lambda p: p.type == Type.ACTOR_DEFINITION)
-    raid_update: RaidUpdate = field(until=898, when=lambda p: p.type == Type.RAID_UPDATE)
+    actor_definition: ActorDefinition = field(since=388, until=898, when=lambda p: p.type == Type.ACTOR_DEFINITION)
+    raid_update: RaidUpdate = field(since=388, until=898, when=lambda p: p.type == Type.RAID_UPDATE)
     player_movement_anomaly_obsolete: PlayerMovementAnomalyObsolete = field(
-        until=649, when=lambda p: p.type == Type.PLAYER_MOVEMENT_ANOMALY_OBSOLETE
+        since=388, until=649, when=lambda p: p.type == Type.PLAYER_MOVEMENT_ANOMALY_OBSOLETE
     )
     player_movement_corrected_obsolete: PlayerMovementCorrectedObsolete = field(
-        until=649, when=lambda p: p.type == Type.PLAYER_MOVEMENT_CORRECTED_OBSOLETE
+        since=388, until=649, when=lambda p: p.type == Type.PLAYER_MOVEMENT_CORRECTED_OBSOLETE
     )
     target_block_hit: TargetBlockHit = field(since=407, until=898, when=lambda p: p.type == Type.TARGET_BLOCK_HIT)
     piglin_barter: PiglinBarter = field(since=407, until=898, when=lambda p: p.type == Type.PIGLIN_BARTER)

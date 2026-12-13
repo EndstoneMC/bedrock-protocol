@@ -28,7 +28,8 @@ class MovePlayerTeleportData:
 @type(until=419)
 class MoveActorDeltaData:
     runtime_id: ActorRuntimeID
-    header: uint16
+    header: uint8 = field(until=388)
+    header: uint16 = field(since=388)
     delta_x: varint32 = field(when=lambda d: d.header & 1 != 0)
     delta_y: varint32 = field(when=lambda d: d.header & 2 != 0)
     delta_z: varint32 = field(when=lambda d: d.header & 4 != 0)

@@ -31,7 +31,7 @@ class LessonProgressPacket:
     activity_id: str
 
 
-@packet(id=137)
+@packet(id=137, since=388)
 class EducationSettingsPacket:
     education_level_settings: EducationLevelSettings
 

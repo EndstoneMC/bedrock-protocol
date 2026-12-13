@@ -23,7 +23,7 @@ class CommandPermissionLevel(IntEnum, uint8):
     INTERNAL = 5
 
 
-@packet(id=140)
+@packet(id=140, since=388)
 class SettingsCommandPacket:
     command_string: str
     suppress_output: bool
@@ -50,6 +50,7 @@ class AvailableCommandsPacket:
         name: str
         values: list[str]
 
+    @type(since=388)
     class ConstrainedValueData:
         enum_value_symbol: uint32
         enum_symbol: uint32
@@ -82,7 +83,7 @@ class AvailableCommandsPacket:
     chained_subcommands: list[ChainedSubcommandData] = field(since=594)
     commands: list[CommandData]
     soft_enums: list[SoftEnumData]
-    constraints: list[ConstrainedValueData]
+    constraints: list[ConstrainedValueData] = field(since=388)
 
 
 @packet(id=76, since=898)
@@ -249,7 +250,8 @@ class CurrentCmdVersion(IntEnum, int32):
     ENTITY_SELECTOR_USES_VEC3 = 7
     CONTAINERS_DONT_DROP_ITEMS_ANYMORE = 8
     FILTERS_OBEY_DIMENSIONS = 9
-    EXECUTE_AND_BLOCK_COMMAND_AND_SELF_SELECTOR_FIXES = 10
+    with value(since=388):
+        EXECUTE_AND_BLOCK_COMMAND_AND_SELF_SELECTOR_FIXES = 10
     with value(since=407):
         INSTANT_EFFECTS_USE_TICKS = 11
         DONT_REGISTER_BROKEN_FUNCTION_COMMANDS = 12

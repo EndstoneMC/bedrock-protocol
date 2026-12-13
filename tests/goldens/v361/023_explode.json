@@ -1,0 +1,21 @@
+[
+ {
+  "id": "affected_block_offset",
+  "value": {
+   "pos": {
+    "x": 1.25,
+    "y": 2.5,
+    "z": 3.75
+   },
+   "radius_times_32": 48,
+   "block_offsets": [
+    {
+     "x": -1,
+     "y": 2,
+     "z": 3
+    }
+   ]
+  },
+  "bytes": "0000a03f00002040000070406001010406"
+ }
+]

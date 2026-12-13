@@ -2,6 +2,7 @@ import pytest
 
 import bedrock_protocol as bp
 from bedrock_protocol import (
+    v361,
     v388,
     v389,
     v390,
@@ -73,6 +74,23 @@ def test_a_packet_whose_forms_differ_only_in_an_enums_members_resolves_to_one_cl
 def test_a_packet_whose_enum_changes_its_numbers_resolves_to_one_class(version):
     packet = bp.SetLastHurtByPacket
     assert version.packets[packet.ID] is packet
+
+
+def test_protocol_361_matches_the_bds_factory():
+    assert v361.packets.keys() == set(range(1, 137)) - {16, 116}
+
+
+def test_protocol_407_rejects_the_retired_owner_of_packet_23():
+    packet = bp.PacketViolationWarningPacket(violating_packet_id=bp.MinecraftPacketIds.EXPLODE)
+    with pytest.raises(bp.EncodeError, match=r"^PacketViolationWarningPacket\.violating_packet_id: unknown value$"):
+        v407.encode(packet)
+    packet.violating_packet_id = bp.MinecraftPacketIds.TICK_SYNC
+    assert v407.decode(type(packet), v407.encode(packet)) == packet
+
+
+def test_packet_23_changes_from_explode_to_tick_sync_at_388():
+    assert v361.packets[23] is v361.ExplodePacket
+    assert v388.packets[23] is v388.TickSyncPacket
 
 
 @pytest.mark.parametrize("version", [v388, v389, v390], ids=["v388", "v389", "v390"])
@@ -213,6 +231,7 @@ def test_protocol_475_does_not_encode_packet_ids_added_in_486(packet_id):
 @pytest.mark.parametrize(
     ("version", "end_id"),
     [
+        pytest.param(v361, 137, id="v361"),
         pytest.param(v388, 145, id="v388"),
         pytest.param(v389, 145, id="v389"),
         pytest.param(v390, 145, id="v390"),

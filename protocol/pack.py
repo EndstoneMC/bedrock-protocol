@@ -4,7 +4,7 @@ import uuid
 from enum import IntEnum
 from typing import Literal
 
-from protocol import field, int8, int32, packet, sentinel, type, uint16, uint32, uint64
+from protocol import field, int8, int32, packet, sentinel, type, uint8, uint16, uint32, uint64, value
 from protocol.editor import EditorPackType
 from protocol.level import Experiments
 
@@ -114,7 +114,7 @@ class ResourcePackStackPacket:
     add_on_ids_and_versions: list[PackInstanceId] = field(until=898)
     texture_pack_ids_and_versions: list[PackInstanceId]
     experimental: bool = field(until=419)
-    base_game_version: str
+    base_game_version: str = field(since=388)
     experiments: Experiments = field(since=419)
     include_editor_packs: bool = field(since=671, until=2259)
     editor_pack_types: EditorPackType = field(since=2259)
@@ -122,14 +122,23 @@ class ResourcePackStackPacket:
 
 class PackType(IntEnum, int8):
     INVALID = 0
-    ADDON = 1
-    CACHED = 2
-    COPY_PROTECTED = 3
-    BEHAVIOR = 4
-    PERSONA_PIECE = 5
-    RESOURCES = 6
-    SKINS = 7
-    WORLD_TEMPLATE = 8
+    with value(until=388):
+        RESOURCES = 1
+        BEHAVIOR = 2
+        WORLD_TEMPLATE = 3
+        ADDON = 4
+        SKINS = 5
+        CACHED = 6
+        COPY_PROTECTED = 7
+    with value(since=388):
+        ADDON = 1
+        CACHED = 2
+        COPY_PROTECTED = 3
+        BEHAVIOR = 4
+        PERSONA_PIECE = 5
+        RESOURCES = 6
+        SKINS = 7
+        WORLD_TEMPLATE = 8
     COUNT = sentinel()
 
 
@@ -149,7 +158,8 @@ class ResourcePackChunkDataPacket:
     resource_name: str
     chunk_id: int32 = field(type=uint32)
     byte_offset: uint64
-    data: bytes
+    data: list[uint8] = field(prefix=uint32, until=388)
+    data: bytes = field(since=388)
 
 
 @packet(id=84, until=2168)

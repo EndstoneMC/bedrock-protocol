@@ -68,7 +68,7 @@ class StructureSettings:
         animation_seconds: float
     integrity_value: float
     integrity_seed: RandomSeed
-    pivot: Vec3
+    pivot: Vec3 = field(since=388)
 
 
 @type(until=2168)
@@ -80,7 +80,7 @@ class StructureEditorData:
     show_bounding_box: bool
     type: StructureBlockType
     settings: StructureSettings
-    redstone_save_mode: StructureRedstoneSaveMode = field(type=varint32)
+    redstone_save_mode: StructureRedstoneSaveMode = field(type=varint32, since=388)
 
 
 @type(since=2168)
@@ -142,7 +142,7 @@ class StructureTemplateResponseType(IntEnum, uint8):
 class StructureTemplateDataResponsePacket:
     structure_name: str
     structure_tag: CompoundTag | None
-    response_type: StructureTemplateResponseType
+    response_type: StructureTemplateResponseType = field(since=388)
 
 
 @packet(id=313, since=712)

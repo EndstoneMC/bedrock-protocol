@@ -1,0 +1,17 @@
+[
+ {
+  "id": "with_structure_tag",
+  "value": {
+   "structure_name": "mystructure",
+   "structure_tag": "{format_version:1}"
+  },
+  "bytes": "0b6d79737472756374757265010a00030e666f726d61745f76657273696f6e0200"
+ },
+ {
+  "id": "without_structure_tag",
+  "value": {
+   "structure_name": "mystructure"
+  },
+  "bytes": "0b6d7973747275637475726500"
+ }
+]

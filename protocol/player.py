@@ -26,6 +26,7 @@ java_package = "dev.endstone.protocol"
 go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 
 
+@type(since=388)
 class PlayerRespawnState(IntEnum, uint8):
     SEARCHING_FOR_SPAWN = 0
     READY_TO_SPAWN = 1
@@ -35,8 +36,9 @@ class PlayerRespawnState(IntEnum, uint8):
 @packet(id=45)
 class RespawnPacket:
     pos: Vec3
-    state: PlayerRespawnState
-    runtime_id: ActorRuntimeID
+    with field(since=388):
+        state: PlayerRespawnState
+        runtime_id: ActorRuntimeID
 
 
 class ActorDamageCause(IntEnum, int32):
@@ -118,7 +120,8 @@ class InteractPacket:
 
     action: Action
     target_id: ActorRuntimeID
-    pos: Vec3 = field(when=lambda p: p.action in {Action.STOP_RIDING, Action.INTERACT_UPDATE})
+    pos: Vec3 = field(until=388, when=lambda p: p.action == Action.INTERACT_UPDATE)
+    pos: Vec3 = field(since=388, when=lambda p: p.action in {Action.STOP_RIDING, Action.INTERACT_UPDATE})
 
 
 @packet(id=33, since=898)
@@ -355,7 +358,7 @@ class AddPlayerPacket:
     abilities_data: SerializedAbilitiesData = field(since=534)
     links: list[ActorLink]
     device_id: str
-    build_platform: BuildPlatform = field(type=int32)
+    build_platform: BuildPlatform = field(type=int32, since=388)
 
 
 @packet(id=12, since=2168)
@@ -388,6 +391,7 @@ class DeathInfoPacket:
     death_cause_message: DeathCauseMessage
 
 
+@type(since=388)
 class SyncedPlayerMovementSettings:
     authority_mode: bool = field(until=419)
     authority_mode: ServerAuthMovementMode = field(type=varint32, since=419, until=818)
@@ -401,7 +405,21 @@ class PlayerPartyInfo:
     is_leader: bool
 
 
-@type(until=2168)
+@type(until=388)
+class PlayerListEntry:
+    uuid: uuid.UUID
+    id: ActorUniqueID
+    name: str
+    skin_id: str
+    skin_data: bytes
+    cape_data: bytes
+    geometry_name: str
+    geometry_data: str
+    xuid: str
+    platform_online_id: str
+
+
+@type(since=388, until=2168)
 class PlayerListEntry:
     uuid: uuid.UUID
     id: ActorUniqueID

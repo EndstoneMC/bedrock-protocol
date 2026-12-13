@@ -141,7 +141,7 @@ class PackedItemUseLegacyInventoryTransaction:
     transaction: ItemUseInventoryTransaction
 
 
-@packet(id=144, until=2168)
+@packet(id=144, since=388, until=2168)
 class PlayerAuthInputPacket:
     class InputData(IntEnum, int32):
         ASCEND = 0
