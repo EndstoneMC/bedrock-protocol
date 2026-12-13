@@ -2,6 +2,7 @@ import pytest
 
 import bedrock_protocol as bp
 from bedrock_protocol import (
+    v388,
     v389,
     v390,
     v407,
@@ -74,8 +75,8 @@ def test_a_packet_whose_enum_changes_its_numbers_resolves_to_one_class(version):
     assert version.packets[packet.ID] is packet
 
 
-@pytest.mark.parametrize("version", [v389, v390], ids=["v389", "v390"])
-def test_buzzy_bees_protocols_match_the_bds_factory(version):
+@pytest.mark.parametrize("version", [v388, v389, v390], ids=["v388", "v389", "v390"])
+def test_pre_nether_update_protocols_match_the_bds_factory(version):
     assert version.packets.keys() == set(range(1, 145)) - {16, 116}
 
 
@@ -212,6 +213,7 @@ def test_protocol_475_does_not_encode_packet_ids_added_in_486(packet_id):
 @pytest.mark.parametrize(
     ("version", "end_id"),
     [
+        pytest.param(v388, 145, id="v388"),
         pytest.param(v389, 145, id="v389"),
         pytest.param(v390, 145, id="v390"),
         pytest.param(v407, 157, id="v407"),

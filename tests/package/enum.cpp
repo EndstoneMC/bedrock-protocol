@@ -53,6 +53,17 @@ static_assert(std::ranges::none_of(bp::enum_values_<2193, bp::ContainerType>(),
                                    [](bp::ContainerType type) { return type == bp::ContainerType::DiscPress; }));
 static_assert(bp::enum_count_<2193, bp::ContainerType>() + 1 == bp::enum_count_<2225, bp::ContainerType>());
 static_assert(bp::enum_count_<2225, bp::ContainerType>() == bp::enum_values_<2225, bp::ContainerType>().size());
+static_assert(bp::enum_integer_<388>(bp::ActorType::Fox) == 4985);
+static_assert(!bp::enum_integer_<388>(bp::ActorType::Bee));
+static_assert(bp::enum_integer_<389>(bp::ActorType::Bee) == 378);
+static_assert(!bp::enum_integer_<388>(bp::LegacyTelemetryEventPacket::Type::HoneyHarvested));
+static_assert(bp::enum_integer_<389>(bp::LegacyTelemetryEventPacket::Type::HoneyHarvested) == 22);
+static_assert(!bp::enum_integer_<388>(bp::MinecraftEventing::AchievementIds::BeeOurGuest));
+static_assert(bp::enum_integer_<389>(bp::MinecraftEventing::AchievementIds::BeeOurGuest) == 91);
+static_assert(bp::enum_integer_<388>(bp::LevelSoundEvent::Undefined) == 287);
+static_assert(!bp::enum_integer_<388>(bp::LevelSoundEvent::JumpPrevent));
+static_assert(bp::enum_integer_<389>(bp::LevelSoundEvent::JumpPrevent) == 287);
+static_assert(bp::enum_integer_<389>(bp::LevelSoundEvent::Undefined) == 295);
 static_assert(bp::enum_integer_<422>(bp::LevelSoundEvent::Undefined) == 318);
 static_assert(!bp::enum_integer_<422>(bp::LevelSoundEvent::AmbientLoopWarpedForest));
 static_assert(bp::enum_integer_<428>(bp::LevelSoundEvent::Undefined) == 330);

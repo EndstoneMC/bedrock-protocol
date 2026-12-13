@@ -653,7 +653,8 @@ class ActorType(IntEnum, int32):
     LECTERN = 119
     ELDER_GUARDIAN_GHOST = 2936
     FOX = 4985
-    BEE = 378
+    with value(since=389):
+        BEE = 378
     with value(since=407):
         PIGLIN = 379
         HOGLIN = 4988

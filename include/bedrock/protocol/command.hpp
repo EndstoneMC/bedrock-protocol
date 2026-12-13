@@ -12,7 +12,7 @@
 
 namespace bedrock::protocol {
 
-inline auto Serializer<AvailableCommandsPacket::EnumData, 389>::serialize(
+inline auto Serializer<AvailableCommandsPacket::EnumData, 388>::serialize(
     BinaryWriter &stream, const AvailableCommandsPacket::EnumData &value, std::int64_t argument)
     -> std::expected<void, Errc>
 {
@@ -39,7 +39,7 @@ inline auto Serializer<AvailableCommandsPacket::EnumData, 389>::serialize(
     return {};
 }
 
-inline auto Serializer<AvailableCommandsPacket::EnumData, 389>::deserialize(BinaryReader &stream, std::int64_t argument)
+inline auto Serializer<AvailableCommandsPacket::EnumData, 388>::deserialize(BinaryReader &stream, std::int64_t argument)
     -> std::expected<AvailableCommandsPacket::EnumData, Errc>
 {
     AvailableCommandsPacket::EnumData out;
