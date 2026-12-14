@@ -148,8 +148,9 @@ class LevelSettings:
     has_locked_resource_pack: bool
     is_from_locked_template: bool
     use_msa_gamertags_only: bool
-    is_from_world_template: bool
-    is_world_template_option_locked: bool
+    with field(since=313):
+        is_from_world_template: bool
+        is_world_template_option_locked: bool
     spawn_v1_villagers: bool = field(since=361)
     with field(since=544):
         persona_disabled: bool

@@ -39,7 +39,9 @@ class MinecraftPacketIds(IntEnum, int32):
         EXPLODE = 23
     with value(since=388, until=685):
         TICK_SYNC = 23
-    with value(until=786):
+    with value(until=313):
+        LEVEL_SOUND_EVENT = 24
+    with value(since=313, until=786):
         LEVEL_SOUND_EVENT_V1 = 24
     LEVEL_EVENT = 25
     TILE_EVENT = 26
@@ -142,14 +144,16 @@ class MinecraftPacketIds(IntEnum, int32):
     PING = 115
     with value(until=594):
         SCRIPT_CUSTOM_EVENT = 117
-    SPAWN_PARTICLE_EFFECT = 118
-    AVAILABLE_ACTOR_ID_LIST = value(119, cpp_name="AvailableActorIDList")
-    with value(until=332):
+    with value(since=313):
+        SPAWN_PARTICLE_EFFECT = 118
+        AVAILABLE_ACTOR_ID_LIST = value(119, cpp_name="AvailableActorIDList")
+    with value(since=313, until=332):
         LEVEL_SOUND_EVENT = 120
     with value(since=332, until=786):
         LEVEL_SOUND_EVENT_V2 = 120
-    NETWORK_CHUNK_PUBLISHER_UPDATE = 121
-    BIOME_DEFINITION_LIST = 122
+    with value(since=313):
+        NETWORK_CHUNK_PUBLISHER_UPDATE = 121
+        BIOME_DEFINITION_LIST = 122
     LEVEL_SOUND_EVENT = value(123, since=332)
     with value(since=340, until=361):
         LECTERN_UPDATE = 124

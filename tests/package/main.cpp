@@ -24,7 +24,7 @@ concept encodable_at = requires(const T &packet) { bp::encode_<V...>(packet); };
 static_assert(encodable_at<bp::TextPacket, bp::v2259::version>);
 static_assert(!encodable_at<bp::TextPacket>);
 static_assert(encodable_at<bp::v898::TextPacket, 2200>);
-static_assert(!encodable_at<bp::packet_of_t<313, 9>, 312>);
+static_assert(!encodable_at<bp::packet_of_t<291, 9>, 290>);
 static_assert(!encodable_at<bp::TextPacket, 2260>);
 static_assert(bp::version == bp::ProtocolVersion::MAXIMUM_VERSION.getProtocol());
 static_assert(
@@ -46,9 +46,10 @@ static_assert(bp::ProtocolVersion::get(332)->getName() == "1.9.0");
 static_assert(bp::ProtocolVersion::get(313)->getName() == "1.8.0");
 static_assert(bp::ProtocolVersion::get(331)->getProtocol() == 331);
 static_assert(bp::ProtocolVersion::get(331)->getName() == "1.8.0");
-static_assert(!bp::ProtocolVersion::get(312));
+static_assert(bp::ProtocolVersion::get(291)->getName() == "1.7.0");
+static_assert(!bp::ProtocolVersion::get(290));
 static_assert(!bp::ProtocolVersion::get(2260));
-static_assert(bp::ProtocolVersion::MINIMUM_VERSION.getProtocol() == bp::v313::version);
+static_assert(bp::ProtocolVersion::MINIMUM_VERSION.getProtocol() == bp::v291::version);
 static_assert(bp::ProtocolVersion::MAXIMUM_VERSION.getProtocol() == bp::v2259::version);
 
 int main()

@@ -154,7 +154,7 @@ class LevelEventGenericPacket:
     data: CompoundTagData
 
 
-@packet(id=118)
+@packet(id=118, since=313)
 class SpawnParticleEffectPacket:
     vanilla_dimension_id: uint8
     actor_id: ActorUniqueID = field(since=332)

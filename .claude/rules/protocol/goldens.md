@@ -15,6 +15,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Name a case's `id` for the state it reaches, in lower_with_under, as the `<state>` of Google's `test_<method_under_test>_<state>` (`every_optional_absent`, `item_use_arm`), unique within its file; a packet's only case names what it holds (`player_spawn`), never `basic`, `default`, `full` or a number.
 - Hold every packet live at 2168 in `v2168/`, checked by BDS 1.26.40.8; another protocol's folder holds a packet only when its encoding differs from the neighbour's toward 2168, whatever its codec's number, and never a file identical to the neighbour's.
 - Leave a packet out of a folder before 2168 when that build cannot run both its read and its write: a stub, a write of a member its read never fills, a cereal schema the build binds into no packet context, or an id its factory builds nothing for; have the sides it has checked against the DSL statically instead.
+- Check `v291/` with BDS 1.7.0.13.
 - Check `v313/` with BDS 1.8.1.2.
 - Check `v332/` with BDS 1.9.0.15.
 - Check `v340/` with BDS 1.10.0.7.
@@ -148,7 +149,7 @@ A golden is a case BDS agrees with; the `goldens` skill runs BDS over the cases.
 - Make `NpcDialoguePacket.action_json` an array of actions BDS accepts.
 - Make `SpawnParticleEffectPacket.molang_variables` a JSON array of `{"name", "value"}` variables, each value `{"type": "float", "value": N}` or `{"type": "member_array", "value": [...]}`, each name lowercase letters, digits and `_` with at most one `.`.
 - Keep a colour channel in 0..255, an effect duration at 0 or above, and a voxel shape's cell storage at one bit per cell.
-- Set an optional BDS derives from an earlier field exactly when BDS writes it: `InventorySource`'s container id for `CONTAINER_INVENTORY`, `NON_IMPLEMENTED_FEATURE_TODO` and, before 407, `UNTRACKED_INTERACTION_UI` and its flags for `WORLD_INTERACTION`; the legacy set item slots when `raw_id < -1 and raw_id & 1 == 0`; a response slot's item stack net id when its amount is not 0; `PlayerAuthInputPacket`'s optionals from their `input_data` bits; `ItemStackResponseInfo`'s containers only on `SUCCESS`; `MapItemTrackedActor`'s entity id only for `ENTITY` and block position only for `BLOCK_ENTITY`.
+- Set an optional BDS derives from an earlier field exactly when BDS writes it: `InventorySource`'s container id for `CONTAINER_INVENTORY`, `NON_IMPLEMENTED_FEATURE_TODO` and, from 313 to before 407, `UNTRACKED_INTERACTION_UI` and its flags for `WORLD_INTERACTION`; the legacy set item slots when `raw_id < -1 and raw_id & 1 == 0`; a response slot's item stack net id when its amount is not 0; `PlayerAuthInputPacket`'s optionals from their `input_data` bits; `ItemStackResponseInfo`'s containers only on `SUCCESS`; `MapItemTrackedActor`'s entity id only for `ENTITY` and block position only for `BLOCK_ENTITY`.
 - Send `NetworkStackLatencyPacket.create_time` as 0; BDS reads it in milliseconds and writes it in nanoseconds.
 - Before 2168, set an ability layer's `abilities_set` bit 13, 14 or 19 whenever it carries a non-zero fly, walk or vertical fly speed; BDS drops a speed whose bit is clear.
 - Give a case only enum members and flag bits its build has, such as no `molang_version` 13 before 827 and no `abilities_set` bit 19 before 776; BDS rewrites a member it lacks and clears a bit it lacks.

@@ -254,22 +254,23 @@ class LevelSoundEvent(IntEnum, uint32):
     CONDUIT_DEACTIVATE = 236
     CONDUIT_SHORT = 237
     SWOOP = 238
-    BAMBOO_SAPLING_PLACE = 239
-    PRE_SNEEZE = 240
-    SNEEZE = 241
-    AMBIENT_TAME = 242
-    SCARED = 243
-    SCAFFOLDING_CLIMB = 244
-    CROSSBOW_LOADING_START = 245
-    CROSSBOW_LOADING_MIDDLE = 246
-    CROSSBOW_LOADING_END = 247
-    CROSSBOW_SHOOT = 248
-    CROSSBOW_QUICK_CHARGE_START = 249
-    CROSSBOW_QUICK_CHARGE_MIDDLE = 250
-    CROSSBOW_QUICK_CHARGE_END = 251
-    AMBIENT_AGGRESSIVE = 252
-    AMBIENT_WORRIED = 253
-    CANT_BREED = 254
+    with value(since=313):
+        BAMBOO_SAPLING_PLACE = 239
+        PRE_SNEEZE = 240
+        SNEEZE = 241
+        AMBIENT_TAME = 242
+        SCARED = 243
+        SCAFFOLDING_CLIMB = 244
+        CROSSBOW_LOADING_START = 245
+        CROSSBOW_LOADING_MIDDLE = 246
+        CROSSBOW_LOADING_END = 247
+        CROSSBOW_SHOOT = 248
+        CROSSBOW_QUICK_CHARGE_START = 249
+        CROSSBOW_QUICK_CHARGE_MIDDLE = 250
+        CROSSBOW_QUICK_CHARGE_END = 251
+        AMBIENT_AGGRESSIVE = 252
+        AMBIENT_WORRIED = 253
+        CANT_BREED = 254
     with value(since=340):
         SHIELD_BLOCK = 255
         LECTERN_BOOK_PLACE = 256
@@ -913,7 +914,7 @@ class LevelSoundEventPacketV1:
     is_global: bool
 
 
-@packet(id=120, until=786)
+@packet(id=120, since=313, until=786)
 class LevelSoundEventPacketV2:
     event_id: LevelSoundEvent = field(type=uint8)
     pos: Vec3

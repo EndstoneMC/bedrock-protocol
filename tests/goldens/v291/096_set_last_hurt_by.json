@@ -1,0 +1,16 @@
+[
+ {
+  "id": "villager_hurt_by",
+  "value": {
+   "last_hurt_by": 783
+  },
+  "bytes": "9e0c"
+ },
+ {
+  "id": "hurt_by_drowned",
+  "value": {
+   "last_hurt_by": 50531182
+  },
+  "bytes": "dcad9830"
+ }
+]

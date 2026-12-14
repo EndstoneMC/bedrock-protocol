@@ -177,7 +177,7 @@ class LegacyTelemetryEventPacket:
         PATTERN_REMOVED_OBSOLETE = 10
         SLASH_COMMAND = 11
         FISH_BUCKETED_OBSOLETE = 12
-        MOB_BORN = 13
+        MOB_BORN = value(13, since=313)
         PET_DIED_OBSOLETE = value(14, since=332)
         with value(since=354):
             POI_CAULDRON_USED = value(15, cpp_name="POICauldronUsed")
@@ -236,8 +236,9 @@ class LegacyTelemetryEventPacket:
         killed_mob_id: ActorUniqueID
         damage_child_type: ActorType = field(since=388)
         damage_source: varint32
-        trader_tier: varint32
-        trader_name: str
+        with field(since=313):
+            trader_tier: varint32
+            trader_name: str
 
     class CauldronUsed:
         contents_color: uvarint32
@@ -278,6 +279,7 @@ class LegacyTelemetryEventPacket:
         bucketed_entity_type: varint32
         release_event: bool
 
+    @type(since=313)
     class MobBorn:
         baby_type: varint32
         baby_variant: varint32
@@ -386,7 +388,7 @@ class LegacyTelemetryEventPacket:
     pattern_removed: PatternRemoved = field(until=527, when=lambda p: p.type == Type.PATTERN_REMOVED_OBSOLETE)
     slash_command: SlashCommand = field(until=898, when=lambda p: p.type == Type.SLASH_COMMAND)
     fish_bucketed: FishBucketed = field(until=419, when=lambda p: p.type == Type.FISH_BUCKETED_OBSOLETE)
-    mob_born: MobBorn = field(until=898, when=lambda p: p.type == Type.MOB_BORN)
+    mob_born: MobBorn = field(since=313, until=898, when=lambda p: p.type == Type.MOB_BORN)
     pet_died: PetDied = field(since=332, until=527, when=lambda p: p.type == Type.PET_DIED_OBSOLETE)
     poi_cauldron_used: POICauldronUsed = field(since=354, until=898, when=lambda p: p.type == Type.POI_CAULDRON_USED)
     composter_used: ComposterUsed = field(since=354, until=898, when=lambda p: p.type == Type.COMPOSTER_USED)

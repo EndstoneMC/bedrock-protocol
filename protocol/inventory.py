@@ -409,7 +409,7 @@ class UpdateTradePacket:
     type: ContainerType
     size: varint32
     merchant_timer: varint32 = field(until=354)
-    trader_tier: varint32
+    trader_tier: varint32 = field(since=313)
     recipe_added_on_update: bool = field(until=354)
     entity_unique_id: ActorUniqueID
     last_trading_player: ActorUniqueID

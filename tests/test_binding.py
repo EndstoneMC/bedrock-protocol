@@ -10,6 +10,7 @@ import pytest
 import bedrock_protocol as bp
 from bedrock_protocol import (
     _core,
+    v291,
     v313,
     v332,
     v340,
@@ -97,7 +98,7 @@ def test_a_protocol_holds_only_the_types_it_introduced(protocol):
 
 
 def test_a_packet_names_the_protocol_that_introduced_it_as_its_module():
-    assert v313.MovePlayerPacket.__module__ == "bedrock_protocol.v313"
+    assert v291.MovePlayerPacket.__module__ == "bedrock_protocol.v291"
     assert v419.MovePlayerPacket.__module__ == "bedrock_protocol.v419"
 
 
@@ -175,7 +176,7 @@ def test_a_keyword_the_schema_does_not_name_is_rejected():
             id="optional-enum",
         ),
         pytest.param(bp.GameRule, "value", True, id="variant-with-monostate"),
-        pytest.param(v313.DataStoreChange, "new_data", 3, id="dynamic-value"),
+        pytest.param(v291.DataStoreChange, "new_data", 3, id="dynamic-value"),
     ],
 )
 def test_a_nullable_field_takes_none(cls, field, value):
@@ -226,12 +227,12 @@ def test_an_enum_argument_also_takes_an_int():
     ("function", "shown"),
     [
         pytest.param(
-            v313.DataStoreChange.__init__,
+            v291.DataStoreChange.__init__,
             "new_data: bool | int | float | str | list[typing.Any] | dict[str, typing.Any] | None = ...",
             id="argument",
         ),
         pytest.param(
-            v313.DataStoreChange.new_data.fget,
+            v291.DataStoreChange.new_data.fget,
             "-> bool | int | float | str | list[typing.Any] | dict[str, typing.Any] | None",
             id="return",
         ),
@@ -440,11 +441,32 @@ def test_a_piece_type_name_another_protocol_gives_is_an_unknown_value(data, mess
 
 @pytest.mark.parametrize(
     "version",
-    [v313, v332, v340, v354, v361, v388, v389, v390, v407, v408, v419, v422, v428, v431, v440, v448, v465, v471, v475],
+    [
+        v291,
+        v313,
+        v332,
+        v340,
+        v354,
+        v361,
+        v388,
+        v389,
+        v390,
+        v407,
+        v408,
+        v419,
+        v422,
+        v428,
+        v431,
+        v440,
+        v448,
+        v465,
+        v471,
+        v475,
+    ],
     ids=lambda module: module.__name__,
 )
 def test_boss_event_query_requires_protocol_486(version):
-    query = v313.BossEventPacket(boss_id=-3, event_type=bp.BossEventUpdateType.QUERY, player_id=11)
+    query = v291.BossEventPacket(boss_id=-3, event_type=bp.BossEventUpdateType.QUERY, player_id=11)
     with pytest.raises(bp.EncodeError, match=r"^BossEventPacket\.event_type: unknown value$"):
         version.encode(query)
     assert v486.encode(query) == bytes.fromhex("050816")
@@ -485,28 +507,34 @@ def test_354_start_game_rejects_an_extra_byte_after_the_villager_flag():
     "version", [v313, v332, v340, v354, v361, v388, v389, v390], ids=lambda module: module.__name__
 )
 def test_an_untracked_ui_source_carries_its_container_id_before_407(version):
-    source = v313.InventorySource(type=bp.InventorySourceType.UNTRACKED_INTERACTION_UI, container_id=12)
+    source = v291.InventorySource(type=bp.InventorySourceType.UNTRACKED_INTERACTION_UI, container_id=12)
     assert _core.encode(version.VERSION, source) == bytes.fromhex("6418")
-    assert _core.decode(version.VERSION, v313.InventorySource, bytes.fromhex("6418")) == source
+    assert _core.decode(version.VERSION, v291.InventorySource, bytes.fromhex("6418")) == source
+
+
+def test_an_untracked_ui_source_is_absent_at_291():
+    source = v291.InventorySource(type=bp.InventorySourceType.UNTRACKED_INTERACTION_UI, container_id=12)
+    with pytest.raises(bp.EncodeError, match="unknown value"):
+        _core.encode(v291.VERSION, source)
 
 
 def test_an_untracked_ui_source_is_retired_at_407():
-    source = v313.InventorySource(type=bp.InventorySourceType.UNTRACKED_INTERACTION_UI, container_id=12)
+    source = v291.InventorySource(type=bp.InventorySourceType.UNTRACKED_INTERACTION_UI, container_id=12)
     with pytest.raises(bp.EncodeError, match="unknown value"):
         _core.encode(v407.VERSION, source)
 
 
-@pytest.mark.parametrize("version", [v313, v332, v390, v407], ids=lambda module: module.__name__)
+@pytest.mark.parametrize("version", [v291, v313, v332, v390, v407], ids=lambda module: module.__name__)
 def test_an_unimplemented_inventory_source_keeps_its_container_id_across_407(version):
-    source = v313.InventorySource(type=bp.InventorySourceType.NON_IMPLEMENTED_FEATURE_TODO, container_id=12)
+    source = v291.InventorySource(type=bp.InventorySourceType.NON_IMPLEMENTED_FEATURE_TODO, container_id=12)
     assert _core.encode(version.VERSION, source) == bytes.fromhex("9f8d0618")
-    assert _core.decode(version.VERSION, v313.InventorySource, bytes.fromhex("9f8d0618")) == source
+    assert _core.decode(version.VERSION, v291.InventorySource, bytes.fromhex("9f8d0618")) == source
 
 
 def test_an_item_nbt_size_of_ffff_is_a_length_at_313_and_a_marker_at_332():
     tag = bytes.fromhex("0a000008010078f5ff") + b"x" * 65525 + b"\x00"
     legacy = bytes.fromhex("0202ffff") + tag + b"\x00\x00"
-    item = _core.decode(313, v313.ItemInstance, legacy)
+    item = _core.decode(313, v291.ItemInstance, legacy)
     assert item.nbt_size == len(tag) == 65535
     assert _core.encode(313, item) == legacy
 
@@ -518,7 +546,7 @@ def test_an_item_nbt_size_of_ffff_is_a_length_at_313_and_a_marker_at_332():
 
 
 def test_text_object_first_uses_type_nine_at_332():
-    packet = v313.TextPacket(type=bp.TextPacketType.TEXT_OBJECT, message="{}")
+    packet = v291.TextPacket(type=bp.TextPacketType.TEXT_OBJECT, message="{}")
     with pytest.raises(bp.EncodeError, match="unknown value"):
         v313.encode(packet)
     assert v332.encode(packet) == bytes.fromhex("0900027b7d0000")
@@ -526,10 +554,10 @@ def test_text_object_first_uses_type_nine_at_332():
 
 def test_latency_gains_a_direction_at_332():
     timestamp = bytes.fromhex("1100000000000000")
-    assert v313.encode(v313.NetworkStackLatencyPacket(create_time=17)) == timestamp
+    assert v313.encode(v291.NetworkStackLatencyPacket(create_time=17)) == timestamp
     assert v332.encode(bp.NetworkStackLatencyPacket(create_time=17, from_server=True)) == timestamp + b"\x01"
     with pytest.raises(bp.DecodeError, match="trailing bytes"):
-        v313.decode(v313.NetworkStackLatencyPacket, timestamp + b"\x01")
+        v313.decode(v291.NetworkStackLatencyPacket, timestamp + b"\x01")
 
 
 def test_sound_255_keeps_one_byte_at_120_and_uses_two_at_123():
@@ -543,6 +571,20 @@ def test_340_start_game_rejects_the_villager_flag_added_at_354():
     encoded = v354.encode(v354.StartGamePacket(spawn_v1_villagers=False))
     with pytest.raises(bp.DecodeError, match="trailing bytes"):
         v340.decode(v332.StartGamePacket, encoded)
+
+
+def test_sound_239_moves_from_undefined_to_bamboo_at_313():
+    raw = v291.encode(v291.LevelSoundEventPacketV1(event_id=bp.LevelSoundEvent.UNDEFINED))
+    assert raw[0] == 239
+    assert v313.decode(v291.LevelSoundEventPacketV1, raw).event_id is bp.LevelSoundEvent.BAMBOO_SAPLING_PLACE
+
+
+def test_add_actor_uses_a_numeric_type_before_the_identifier_at_313():
+    old = v291.encode(v291.AddActorPacket(actor_type=bp.ActorType.PIG))
+    new = v313.encode(v313.AddActorPacket(actor_type="minecraft:pig"))
+    assert old[:4] == bytes.fromhex("00008c26")
+    assert new[:16] == b"\x00\x00\x0dminecraft:pig"
+    assert old[4:] == new[16:]
 
 
 def test_level_sound_event_255_moves_from_undefined_to_shield_block_at_340():
@@ -653,7 +695,7 @@ def test_level_sound_event_sculk_range_requires_471_and_keeps_undefined_at_371()
         ),
         pytest.param(
             v448,
-            v313.ActorEventPacket(event_id=bp.ActorEvent.ACTOR_GROW_UP),
+            v291.ActorEventPacket(event_id=bp.ActorEvent.ACTOR_GROW_UP),
             r"^ActorEventPacket\.event_id: unknown value$",
             id="actor-event-grow-up-v448",
         ),
@@ -785,7 +827,7 @@ def test_a_piece_type_is_written_as_the_protocol_codes_it(version, value, data):
         pytest.param(bp.DisconnectPacket, bp.DisconnectPacket, id="disconnect"),
         pytest.param(bp.MovementEffectPacket, bp.MovementEffectPacket, id="movement-effect-748"),
         pytest.param(bp.MovementEffectPacket, bp.MovementEffectPacket, id="movement-effect-776"),
-        pytest.param(v313.AnimatePacket, v313.AnimatePacket, id="animate"),
+        pytest.param(v291.AnimatePacket, v291.AnimatePacket, id="animate"),
         pytest.param(bp.SetLastHurtByPacket, bp.SetLastHurtByPacket, id="set-last-hurt-by"),
         pytest.param(bp.CommandRequestPacket, bp.CommandRequestPacket, id="command-request"),
         pytest.param(bp.HurtArmorPacket, bp.HurtArmorPacket, id="hurt-armor"),
@@ -1064,10 +1106,10 @@ def test_the_hand_written_and_the_cereal_form_with_equal_members_share_a_class()
     assert _core.modes[v1001.VERSION][bp.SubChunkPos].keys() == {SerializationMode.CEREAL, SerializationMode.MANUAL}
 
 
-def test_game_rule_forms_with_different_fields_use_distinct_classes_at_313():
-    modes = _core.modes[v313.VERSION]
-    assert dict(modes[v313.GameRule]) == {SerializationMode.MANUAL: 313}
-    assert dict(modes[v313.CerealizedGameRule]) == {SerializationMode.CEREAL: 313}
+def test_game_rule_forms_with_different_fields_use_distinct_classes_at_291():
+    modes = _core.modes[v291.VERSION]
+    assert dict(modes[v291.GameRule]) == {SerializationMode.MANUAL: 291}
+    assert dict(modes[v291.CerealizedGameRule]) == {SerializationMode.CEREAL: 291}
     assert bp.GameRule not in modes
 
 
@@ -1080,12 +1122,12 @@ def test_no_cerealized_sub_chunk_pos_exists(protocol):
 
 
 def test_a_cerealized_game_rule_exists_where_the_forms_hold_different_members():
-    assert hasattr(v313, "CerealizedGameRule")
+    assert hasattr(v291, "CerealizedGameRule")
 
 
 @pytest.mark.parametrize("version", [v844, v975, v1001], ids=lambda module: module.__name__)
 def test_no_cerealized_game_rule_exists_where_the_forms_hold_equal_members(version):
-    assert v313.CerealizedGameRule not in _core.modes[version.VERSION]
+    assert v291.CerealizedGameRule not in _core.modes[version.VERSION]
 
 
 @pytest.mark.parametrize("version", [v729, v844, v975], ids=lambda module: module.__name__)
@@ -1094,7 +1136,7 @@ def test_no_cerealized_inventory_source_exists_where_the_forms_differ_only_in_an
 
 
 def test_a_cerealized_inventory_source_exists_where_the_forms_hold_different_members():
-    assert {v313.InventorySource, bp.InventorySource} <= _core.modes[v1001.VERSION].keys()
+    assert {v291.InventorySource, bp.InventorySource} <= _core.modes[v1001.VERSION].keys()
 
 
 LATE_VERSIONS = [importlib.import_module(f"bedrock_protocol.v{number}") for number in _core.modes if number >= 2168]
@@ -1163,19 +1205,19 @@ def test_a_class_after_the_mixed_range_has_its_default_encoding():
 
 
 def test_a_cerealized_class_belongs_to_the_protocol_that_introduced_it():
-    assert v313.CerealizedGameRule.__module__ == "bedrock_protocol.v313"
+    assert v291.CerealizedGameRule.__module__ == "bedrock_protocol.v291"
 
 
 def test_a_nested_enum_is_shared_by_the_cerealized_class_and_the_plain_one():
-    assert bp.InventorySource.InventorySourceFlags is v313.InventorySource.InventorySourceFlags
+    assert bp.InventorySource.InventorySourceFlags is v291.InventorySource.InventorySourceFlags
 
 
 def test_encode_rejects_a_cerealized_class_of_another_version():
     with pytest.raises(
         TypeError,
-        match=r"^value: <class 'bedrock_protocol\.v313\.CerealizedGameRule'> is not a type at protocol 1001$",
+        match=r"^value: <class 'bedrock_protocol\.v291\.CerealizedGameRule'> is not a type at protocol 1001$",
     ):
-        _core.encode(v1001.VERSION, v313.CerealizedGameRule(), mode=SerializationMode.CEREAL)
+        _core.encode(v1001.VERSION, v291.CerealizedGameRule(), mode=SerializationMode.CEREAL)
 
 
 def test_encode_rejects_a_name_the_schema_does_not_hold():

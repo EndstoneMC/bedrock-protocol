@@ -113,7 +113,7 @@ class ResourcePackStackPacket:
     texture_pack_required: bool
     add_on_ids_and_versions: list[PackInstanceId] = field(until=898)
     texture_pack_ids_and_versions: list[PackInstanceId]
-    experimental: bool = field(until=419)
+    experimental: bool = field(since=313, until=419)
     base_game_version: str = field(since=388)
     experiments: Experiments = field(since=419)
     include_editor_packs: bool = field(since=671, until=2259)

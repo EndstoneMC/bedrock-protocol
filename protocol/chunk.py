@@ -221,7 +221,7 @@ class ChunkRadiusUpdatedPacket:
     chunk_radius: varint32
 
 
-@packet(id=121)
+@packet(id=121, since=313)
 class NetworkChunkPublisherUpdatePacket:
     position: BlockPos
     radius: uvarint32

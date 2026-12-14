@@ -306,7 +306,7 @@ class BiomeStringList:
     strings: list[str]
 
 
-@packet(id=122, until=800)
+@packet(id=122, since=313, until=800)
 class BiomeDefinitionListPacket:
     biome_data: CompoundTag
 

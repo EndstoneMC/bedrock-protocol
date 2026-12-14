@@ -100,16 +100,17 @@ class ActorFlags(IntEnum, int32):
     IS_PREGNANT = auto()
     LAYING_EGG = auto()
     PASSENGER_CAN_PICK = auto()
-    TRANSITION_SITTING = auto()
-    EATING = auto()
-    LAYING_DOWN = auto()
-    SNEEZING = auto()
-    TRUSTING = auto()
-    ROLLING = auto()
-    SCARED = auto()
-    IN_SCAFFOLDING = auto()
-    OVER_SCAFFOLDING = auto()
-    DESCEND_THROUGH_BLOCK = auto()
+    with value(since=313):
+        TRANSITION_SITTING = auto()
+        EATING = auto()
+        LAYING_DOWN = auto()
+        SNEEZING = auto()
+        TRUSTING = auto()
+        ROLLING = auto()
+        SCARED = auto()
+        IN_SCAFFOLDING = auto()
+        OVER_SCAFFOLDING = auto()
+        DESCEND_THROUGH_BLOCK = auto()
     with value(since=340):
         BLOCKING = auto()
         TRANSITION_BLOCKING = auto()
@@ -297,12 +298,13 @@ class ActorDataIDs(IntEnum, uint8):
     PUFFED_STATE = auto()
     BUBBLE_TIME = auto()
     AGENT = auto()
-    SITTING_AMOUNT = auto()
-    SITTING_AMOUNT_PREVIOUS = auto()
-    EATING_COUNTER = auto()
-    RESERVED_092 = auto()
-    LAYING_AMOUNT = auto()
-    LAYING_AMOUNT_PREVIOUS = auto()
+    with value(since=313):
+        SITTING_AMOUNT = auto()
+        SITTING_AMOUNT_PREVIOUS = auto()
+        EATING_COUNTER = auto()
+        RESERVED_092 = auto()
+        LAYING_AMOUNT = auto()
+        LAYING_AMOUNT_PREVIOUS = auto()
     with value(since=332):
         DATA_DURATION = auto()
     with value(since=332, until=354):
@@ -543,7 +545,8 @@ class PassengerOfBlockArguments:
 class AddActorPacket:
     entity_id: ActorUniqueID
     runtime_id: ActorRuntimeID
-    actor_type: str
+    actor_type: ActorType = field(type=uvarint32, until=313)
+    actor_type: str = field(since=313)
     pos: Vec3
     velocity: Vec3
     rot: Vec2
@@ -569,21 +572,25 @@ class ActorType(IntEnum, int32):
     TYPE_MASK = 255
     MOB = 256
     PATHFINDER_MOB = 768
-    MONSTER = 2816
+    MONSTER = value(33557248, until=313)
+    MONSTER = value(2816, since=313)
     ANIMAL = 4864
     TAMABLE_ANIMAL = 21248
     AMBIENT = 33024
     with value(since=924):
         UNDEAD = 65792
-    UNDEAD_MONSTER = 68352
-    ZOMBIE_MONSTER = 199424
+    UNDEAD_MONSTER = value(33622784, until=313)
+    UNDEAD_MONSTER = value(68352, since=313)
+    ZOMBIE_MONSTER = value(33753856, until=313)
+    ZOMBIE_MONSTER = value(199424, since=313)
     ARTHROPOD = 264960
     MINECART = 524288
     SKELETON_MONSTER = 1116928
     EQUINE_ANIMAL = 2118400
     PROJECTILE = 4194304
     ABSTRACT_ARROW = 8388608
-    WATER_ANIMAL = 8960
+    WATER_ANIMAL = value(16786176, until=313)
+    WATER_ANIMAL = value(8960, since=313)
     with value(since=340):
         VILLAGER_BASE = 16777984
     CHICKEN = 4874
@@ -596,9 +603,15 @@ class ActorType(IntEnum, int32):
     with value(since=340):
         VILLAGER = 16777999
     MUSHROOM_COW = 4880
-    SQUID = 8977
+    with value(until=313):
+        SQUID = 16786193
+    with value(since=313):
+        SQUID = 8977
     RABBIT = 4882
-    BAT = 33043
+    with value(until=313):
+        BAT = 33587475
+    with value(since=313):
+        BAT = 33043
     IRON_GOLEM = 788
     SNOW_GOLEM = 789
     OCELOT = 21270
@@ -606,42 +619,79 @@ class ActorType(IntEnum, int32):
     POLAR_BEAR = 4892
     LLAMA = 4893
     PARROT = 21278
-    DOLPHIN = 8991
+    with value(until=313):
+        DOLPHIN = 16786207
+    with value(since=313):
+        DOLPHIN = 8991
     DONKEY = 2118424
     MULE = 2118425
-    with value(until=924):
+    with value(until=313):
+        SKELETON_HORSE = 35740442
+        ZOMBIE_HORSE = 35740443
+    with value(since=313, until=924):
         SKELETON_HORSE = 2186010
         ZOMBIE_HORSE = 2186011
     with value(since=924):
         SKELETON_HORSE = 2183962
         ZOMBIE_HORSE = 2183963
-    ZOMBIE = 199456
-    CREEPER = 2849
-    SKELETON = 1116962
-    SPIDER = 264995
-    PIG_ZOMBIE = 68388
-    SLIME = 2853
-    ENDER_MAN = 2854
-    SILVERFISH = 264999
-    CAVE_SPIDER = 265000
-    GHAST = 2857
-    LAVA_SLIME = 2858
-    BLAZE = 2859
-    ZOMBIE_VILLAGER = 199468
-    WITCH = 2861
-    STRAY = 1116974
-    HUSK = 199471
-    WITHER_SKELETON = 1116976
-    GUARDIAN = 2865
-    ELDER_GUARDIAN = 2866
+    with value(until=313):
+        ZOMBIE = 33753888
+        CREEPER = 33557281
+        SKELETON = 34671394
+        SPIDER = 33819427
+        PIG_ZOMBIE = 33622820
+        SLIME = 33557285
+        ENDER_MAN = 33557286
+        SILVERFISH = 33819431
+        CAVE_SPIDER = 33819432
+        GHAST = 33557289
+        LAVA_SLIME = 33557290
+        BLAZE = 33557291
+        ZOMBIE_VILLAGER = 33753900
+        WITCH = 33557293
+        STRAY = 34671406
+        HUSK = 33753903
+        WITHER_SKELETON = 34671408
+        GUARDIAN = 33557297
+        ELDER_GUARDIAN = 33557298
+    with value(since=313):
+        ZOMBIE = 199456
+        CREEPER = 2849
+        SKELETON = 1116962
+        SPIDER = 264995
+        PIG_ZOMBIE = 68388
+        SLIME = 2853
+        ENDER_MAN = 2854
+        SILVERFISH = 264999
+        CAVE_SPIDER = 265000
+        GHAST = 2857
+        LAVA_SLIME = 2858
+        BLAZE = 2859
+        ZOMBIE_VILLAGER = 199468
+        WITCH = 2861
+        STRAY = 1116974
+        HUSK = 199471
+        WITHER_SKELETON = 1116976
+        GUARDIAN = 2865
+        ELDER_GUARDIAN = 2866
     NPC = 307
-    WITHER_BOSS = 68404
-    DRAGON = 2869
-    SHULKER = 2870
-    ENDERMITE = 265015
+    with value(until=313):
+        WITHER_BOSS = 33622836
+        DRAGON = 33557301
+        SHULKER = 33557302
+        ENDERMITE = 33819447
+    with value(since=313):
+        WITHER_BOSS = 68404
+        DRAGON = 2869
+        SHULKER = 2870
+        ENDERMITE = 265015
     AGENT = 312
-    VINDICATOR = 2873
-    PHANTOM = 68410
+    with value(until=313):
+        VINDICATOR = 33557305
+        PHANTOM = 33622842
+    with value(since=313):
+        VINDICATOR = 2873
+        PHANTOM = 68410
     with value(since=340):
         ILLAGER_BEAST = 2875
     ARMOR_STAND = 317
@@ -658,7 +708,7 @@ class ActorType(IntEnum, int32):
     FIREWORKS_ROCKET = 72
     TRIDENT = 12582985
     TURTLE = 4938
-    CAT = 21323
+    CAT = value(21323, since=313)
     SHULKER_BULLET = 4194380
     FISHING_HOOK = 77
     CHALKBOARD = 78
@@ -680,8 +730,12 @@ class ActorType(IntEnum, int32):
     LINGERING_POTION = 4194405
     LLAMA_SPIT = 4194406
     EVOCATION_FANG = 4194407
-    EVOCATION_ILLAGER = 2920
-    VEX = 2921
+    with value(until=313):
+        EVOCATION_ILLAGER = 33557352
+        VEX = 33557353
+    with value(since=313):
+        EVOCATION_ILLAGER = 2920
+        VEX = 2921
     MINECART_RIDEABLE = 524372
     MINECART_HOPPER = 524384
     MINECART_TNT = value(524385, cpp_name="MinecartTNT")
@@ -690,12 +744,19 @@ class ActorType(IntEnum, int32):
     MINECART_COMMAND_BLOCK = 524388
     ICE_BOMB = 4194410
     BALLOON = 107
-    PUFFERFISH = 9068
-    SALMON = 9069
-    DROWNED = 199534
-    TROPICALFISH = 9071
-    FISH = 9072
-    PANDA = 4977
+    with value(until=313):
+        PUFFERFISH = 16786284
+        SALMON = 16786285
+        DROWNED = 50531182
+        TROPICALFISH = 16786287
+        FISH = 16786288
+    with value(since=313):
+        PUFFERFISH = 9068
+        SALMON = 9069
+        DROWNED = 199534
+        TROPICALFISH = 9071
+        FISH = 9072
+    PANDA = value(4977, since=313)
     PILLAGER = value(2930, since=332)
     with value(since=340):
         VILLAGER_V2 = 16778099
@@ -961,7 +1022,7 @@ class SpawnExperienceOrbPacket:
     xp_value: varint32
 
 
-@packet(id=119)
+@packet(id=119, since=313)
 class AvailableActorIdentifiersPacket:
     identifier_list: CompoundTag
 
