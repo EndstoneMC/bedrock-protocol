@@ -1,0 +1,28 @@
+[
+ {
+  "id": "named_particle_in_the_end",
+  "value": {
+   "vanilla_dimension_id": 2,
+   "pos": {
+    "x": 1.0,
+    "y": 2.0,
+    "z": 3.0
+   },
+   "effect_name": "minecraft:heart_particle"
+  },
+  "bytes": "020000803f0000004000004040186d696e6563726166743a68656172745f7061727469636c65"
+ },
+ {
+  "id": "named_particle_in_the_nether",
+  "value": {
+   "vanilla_dimension_id": 1,
+   "pos": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "effect_name": "minecraft:heart_particle"
+  },
+  "bytes": "01000000000000000000000000186d696e6563726166743a68656172745f7061727469636c65"
+ }
+]

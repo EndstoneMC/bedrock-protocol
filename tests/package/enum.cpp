@@ -53,6 +53,16 @@ static_assert(std::ranges::none_of(bp::enum_values_<2193, bp::ContainerType>(),
                                    [](bp::ContainerType type) { return type == bp::ContainerType::DiscPress; }));
 static_assert(bp::enum_count_<2193, bp::ContainerType>() + 1 == bp::enum_count_<2225, bp::ContainerType>());
 static_assert(bp::enum_count_<2225, bp::ContainerType>() == bp::enum_values_<2225, bp::ContainerType>().size());
+static_assert(bp::enum_cast_<313, bp::MinecraftPacketIds>(120) == bp::MinecraftPacketIds::LevelSoundEvent);
+static_assert(!bp::enum_cast_<313, bp::MinecraftPacketIds>(123));
+static_assert(bp::enum_cast_<332, bp::MinecraftPacketIds>(120) == bp::MinecraftPacketIds::LevelSoundEventV2);
+static_assert(bp::enum_integer_<313>(bp::CurrentCmdVersion::Latest) == 8);
+static_assert(bp::enum_integer_<332>(bp::CurrentCmdVersion::Latest) == 9);
+static_assert(bp::enum_integer_<313>(bp::ActorDataIDs::Count) == 94);
+static_assert(!bp::enum_integer_<313>(bp::ActorDataIDs::DataDuration));
+static_assert(bp::enum_integer_<332>(bp::ActorDataIDs::DataDuration) == 94);
+static_assert(!bp::enum_integer_<313>(bp::ActorType::Pillager));
+static_assert(bp::enum_integer_<313>(bp::InventorySourceType::UntrackedInteractionUi) == 100);
 static_assert(bp::enum_integer_<332>(bp::InventorySourceType::UntrackedInteractionUi) == 100);
 static_assert(bp::enum_cast_<390, bp::InventorySourceType>(100) == bp::InventorySourceType::UntrackedInteractionUi);
 static_assert(!bp::enum_integer_<407>(bp::InventorySourceType::UntrackedInteractionUi));

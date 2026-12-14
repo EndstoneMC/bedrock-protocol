@@ -27,6 +27,7 @@ from bedrock_protocol_compiler.dsl import (
 )
 
 versions = {
+    313: "1.8.0-1.8.1",
     332: "1.9.0",
     340: "1.10.0",
     354: "1.11.0-1.11.4",

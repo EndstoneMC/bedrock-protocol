@@ -138,10 +138,12 @@ class ItemInstance:
 
     with field(when=lambda i: i.id != 0 and i.id != -1):
         aux_value: varint32
-        nbt_size: int16
-        nbt_version: uint8 = field(when=lambda i: i.nbt_size == -1)
-        tag: CompoundTag = field(when=lambda i: i.nbt_size == -1)
-        legacy_tag: LittleEndianCompoundTag = field(when=lambda i: i.nbt_size != -1 and i.nbt_size != 0)
+        nbt_size: uint16 = field(until=332)
+        nbt_size: int16 = field(since=332)
+        nbt_version: uint8 = field(since=332, when=lambda i: i.nbt_size == -1)
+        tag: CompoundTag = field(since=332, when=lambda i: i.nbt_size == -1)
+        legacy_tag: LittleEndianCompoundTag = field(until=332, when=lambda i: i.nbt_size != 0)
+        legacy_tag: LittleEndianCompoundTag = field(since=332, when=lambda i: i.nbt_size != -1 and i.nbt_size != 0)
         can_place_on: list[str] = field(prefix=varint32)
         can_destroy: list[str] = field(prefix=varint32)
         blocking_ticks: varint64 = field(since=340, until=419, when=lambda i: i.id == 513)

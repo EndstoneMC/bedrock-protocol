@@ -178,7 +178,7 @@ class LegacyTelemetryEventPacket:
         SLASH_COMMAND = 11
         FISH_BUCKETED_OBSOLETE = 12
         MOB_BORN = 13
-        PET_DIED_OBSOLETE = 14
+        PET_DIED_OBSOLETE = value(14, since=332)
         with value(since=354):
             POI_CAULDRON_USED = value(15, cpp_name="POICauldronUsed")
             COMPOSTER_USED = 16
@@ -283,7 +283,7 @@ class LegacyTelemetryEventPacket:
         baby_variant: varint32
         baby_color: uint8
 
-    @type(until=527)
+    @type(since=332, until=527)
     class PetDied:
         killed_by_owner: bool
         killer_entity_id: ActorUniqueID
@@ -387,7 +387,7 @@ class LegacyTelemetryEventPacket:
     slash_command: SlashCommand = field(until=898, when=lambda p: p.type == Type.SLASH_COMMAND)
     fish_bucketed: FishBucketed = field(until=419, when=lambda p: p.type == Type.FISH_BUCKETED_OBSOLETE)
     mob_born: MobBorn = field(until=898, when=lambda p: p.type == Type.MOB_BORN)
-    pet_died: PetDied = field(until=527, when=lambda p: p.type == Type.PET_DIED_OBSOLETE)
+    pet_died: PetDied = field(since=332, until=527, when=lambda p: p.type == Type.PET_DIED_OBSOLETE)
     poi_cauldron_used: POICauldronUsed = field(since=354, until=898, when=lambda p: p.type == Type.POI_CAULDRON_USED)
     composter_used: ComposterUsed = field(since=354, until=898, when=lambda p: p.type == Type.COMPOSTER_USED)
     bell_used: BellUsed = field(since=354, until=898, when=lambda p: p.type == Type.BELL_USED)

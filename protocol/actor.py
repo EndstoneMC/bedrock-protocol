@@ -303,8 +303,9 @@ class ActorDataIDs(IntEnum, uint8):
     RESERVED_092 = auto()
     LAYING_AMOUNT = auto()
     LAYING_AMOUNT_PREVIOUS = auto()
-    DATA_DURATION = auto()
-    with value(until=354):
+    with value(since=332):
+        DATA_DURATION = auto()
+    with value(since=332, until=354):
         DATA_SPAWN_TIME_DEPRECATED = value(95, deprecated=True)
     with value(since=354, until=361):
         DATA_SPAWN_TIME_DEPRECATED = value(96, deprecated=True)
@@ -312,9 +313,10 @@ class ActorDataIDs(IntEnum, uint8):
         DATA_SPAWN_TIME_DEPRECATED = value(95, deprecated=True)
     with value(since=428):
         DATA_SPAWN_TIME_DEPRECATED = value(96, deprecated=True)
-    DATA_CHANGE_RATE = auto()
-    DATA_CHANGE_ON_PICKUP = auto()
-    DATA_PICKUP_COUNT = auto()
+    with value(since=332):
+        DATA_CHANGE_RATE = auto()
+        DATA_CHANGE_ON_PICKUP = auto()
+        DATA_PICKUP_COUNT = auto()
     with value(since=340):
         INTERACT_TEXT = auto()
         TRADE_TIER = auto()
@@ -694,7 +696,7 @@ class ActorType(IntEnum, int32):
     TROPICALFISH = 9071
     FISH = 9072
     PANDA = 4977
-    PILLAGER = 2930
+    PILLAGER = value(2930, since=332)
     with value(since=340):
         VILLAGER_V2 = 16778099
         ZOMBIE_VILLAGER_V2 = 199540

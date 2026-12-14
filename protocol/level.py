@@ -121,11 +121,13 @@ class LevelSettings:
     education_product_id: str = field(since=407)
     rain_level: float
     lightning_level: float
-    confirmed_platform_locked_content: bool
+    confirmed_platform_locked_content: bool = field(since=332)
     multiplayer_game_intent: bool
     lan_broadcast_intent: bool
-    xbl_broadcast_intent: GamePublishSetting
-    platform_broadcast_intent: GamePublishSetting
+    has_xbl_broadcast: bool = field(until=332)
+    with field(since=332):
+        xbl_broadcast_intent: GamePublishSetting
+        platform_broadcast_intent: GamePublishSetting
     commands_enabled: bool
     texture_packs_required: bool
     game_rules: list[GameRule] = field(cereal=False)
@@ -134,8 +136,14 @@ class LevelSettings:
         experiments_ever_toggled: bool
     bonus_chest_enabled: bool
     start_with_map_enabled: bool
+    _deprecated: Literal[False] = field(until=332)
     default_permissions: PlayerPermissionLevel = field(type=varint32)
+    xbl_broadcast_mode: GamePublishSetting = field(until=332)
     server_chunk_tick_range: int32
+    with field(until=332):
+        has_platform_broadcast: bool
+        platform_broadcast_mode: GamePublishSetting
+        xbl_broadcast_enabled: bool
     has_locked_behavior_pack: bool
     has_locked_resource_pack: bool
     is_from_locked_template: bool

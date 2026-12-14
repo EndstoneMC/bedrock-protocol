@@ -157,7 +157,7 @@ class LevelEventGenericPacket:
 @packet(id=118)
 class SpawnParticleEffectPacket:
     vanilla_dimension_id: uint8
-    actor_id: ActorUniqueID
+    actor_id: ActorUniqueID = field(since=332)
     pos: Vec3
     effect_name: str
     molang_variables: str | None = field(since=503)

@@ -22,7 +22,7 @@ class TextPacketType(IntEnum, uint8):
     ANNOUNCEMENT = 8
     TEXT_OBJECT_WHISPER = value(9, since=407)
     TEXT_OBJECT = value(10, since=407)
-    TEXT_OBJECT = value(9, until=407)
+    TEXT_OBJECT = value(9, since=332, until=407)
     TEXT_OBJECT_ANNOUNCEMENT = value(11, since=554)
 
 

@@ -795,7 +795,7 @@ class ClientboundUpdateSoundDataPacket:
     event: Stop | SetVolume | SetPitch | Fade | SeekTo | Pause | Resume = field(since=2225)
 
 
-@packet(id=123, until=1001)
+@packet(id=123, since=332, until=1001)
 class LevelSoundEventPacket:
     event_id: LevelSoundEvent
     pos: Vec3

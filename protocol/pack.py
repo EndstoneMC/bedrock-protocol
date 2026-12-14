@@ -33,7 +33,7 @@ class PackInfoData:
     content_key: str
     subpack_name: str
     content_identity: ContentIdentity
-    has_scripts: bool
+    has_scripts: bool = field(since=332)
     is_addon_pack: bool = field(since=712)
     is_ray_tracing_capable: bool = field(since=422)
     cdn_url: str = field(since=748)
@@ -50,7 +50,7 @@ class ResourcePackResponse(IntEnum, int8):
 class ResourcePacksInfoPacket:
     resource_pack_required: bool
     has_addon_packs: bool = field(since=662)
-    has_scripts: bool
+    has_scripts: bool = field(since=332)
     force_server_packs_enabled: bool = field(since=448, until=729)
     force_disable_vibrant_visuals: bool = field(since=818)
     world_template_id_and_version: PackIdVersion = field(since=766)

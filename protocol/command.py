@@ -250,7 +250,7 @@ class CurrentCmdVersion(IntEnum, int32):
     UPDATE_AQUATIC = 6
     ENTITY_SELECTOR_USES_VEC3 = 7
     CONTAINERS_DONT_DROP_ITEMS_ANYMORE = 8
-    FILTERS_OBEY_DIMENSIONS = 9
+    FILTERS_OBEY_DIMENSIONS = value(9, since=332)
     with value(since=388):
         EXECUTE_AND_BLOCK_COMMAND_AND_SELF_SELECTOR_FIXES = 10
     with value(since=407):

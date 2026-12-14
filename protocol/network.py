@@ -144,11 +144,13 @@ class MinecraftPacketIds(IntEnum, int32):
         SCRIPT_CUSTOM_EVENT = 117
     SPAWN_PARTICLE_EFFECT = 118
     AVAILABLE_ACTOR_ID_LIST = value(119, cpp_name="AvailableActorIDList")
-    with value(until=786):
+    with value(until=332):
+        LEVEL_SOUND_EVENT = 120
+    with value(since=332, until=786):
         LEVEL_SOUND_EVENT_V2 = 120
     NETWORK_CHUNK_PUBLISHER_UPDATE = 121
     BIOME_DEFINITION_LIST = 122
-    LEVEL_SOUND_EVENT = 123
+    LEVEL_SOUND_EVENT = value(123, since=332)
     with value(since=340, until=361):
         LECTERN_UPDATE = 124
         VIDEO_STREAM_CONNECT = 125
@@ -626,7 +628,7 @@ class ClientToServerHandshakePacket:
 @packet(id=115)
 class NetworkStackLatencyPacket:
     create_time: uint64
-    from_server: bool
+    from_server: bool = field(since=332)
 
 
 @packet(id=129, since=361)
