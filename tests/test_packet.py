@@ -2,6 +2,7 @@ import pytest
 
 import bedrock_protocol as bp
 from bedrock_protocol import (
+    v340,
     v354,
     v361,
     v388,
@@ -77,6 +78,10 @@ def test_a_packet_whose_enum_changes_its_numbers_resolves_to_one_class(version):
     assert version.packets[packet.ID] is packet
 
 
+def test_protocol_340_matches_the_bds_factory():
+    assert v340.packets.keys() == set(range(1, 126)) - {16, 116}
+
+
 def test_protocol_354_matches_the_bds_factory():
     assert v354.packets.keys() == set(range(1, 128)) - {16, 116}
 
@@ -112,7 +117,7 @@ def test_protocol_407_rejects_the_retired_owner_of_packet_23():
 
 
 def test_packet_23_changes_from_explode_to_tick_sync_at_388():
-    assert v361.packets[23] is v354.ExplodePacket
+    assert v361.packets[23] is v340.ExplodePacket
     assert v388.packets[23] is v388.TickSyncPacket
 
 
@@ -254,6 +259,7 @@ def test_protocol_475_does_not_encode_packet_ids_added_in_486(packet_id):
 @pytest.mark.parametrize(
     ("version", "end_id"),
     [
+        pytest.param(v340, 126, id="v340"),
         pytest.param(v354, 128, id="v354"),
         pytest.param(v361, 137, id="v361"),
         pytest.param(v388, 145, id="v388"),

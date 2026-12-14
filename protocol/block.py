@@ -97,7 +97,7 @@ class UpdateBlockSyncedPacket:
 @packet(id=124, until=361)
 class LecternUpdatePacketV1:
     page: int32 = field(type=uint8)
-    total_pages: int32 = field(type=uint8)
+    total_pages: int32 = field(type=uint8, since=354)
     pos: NetworkBlockPosition
     drop_book: bool
 

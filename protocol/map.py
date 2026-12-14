@@ -127,7 +127,7 @@ class ClientboundMapItemDataPacket:
     map_id: ActorUniqueID
     type: uvarint32
     dimension: uint8
-    locked: bool
+    locked: bool = field(since=354)
     map_origin: BlockPos = field(since=544)
     map_ids: list[ActorUniqueID] = field(when=lambda p: p.type & 8 != 0)
     scale: int8 = field(when=lambda p: p.type & 14 != 0)
@@ -176,7 +176,7 @@ class MapInfoRequestPacket:
     client_pixels: list[ClientPixelsProxy] = field(prefix=uint32, since=544)
 
 
-@packet(id=126, until=361)
+@packet(id=126, since=354, until=361)
 class MapCreateLockedCopyPacketV1:
     original_map_id: ActorUniqueID
     new_map_id: ActorUniqueID

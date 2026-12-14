@@ -194,7 +194,7 @@ class ModalFormResponsePacket:
     form_cancel_reason: ModalFormCancelReason | None = field(since=544)
 
 
-@packet(id=127, until=361)
+@packet(id=127, since=354, until=361)
 class OnScreenTextureAnimationPacketV1:
     effect_id: uint32
 

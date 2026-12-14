@@ -63,6 +63,7 @@ assert(picked && *picked == packet);
 
 | Protocol | Releases |
 | --- | --- |
+| 340 | 1.10.0 |
 | 354 | 1.11.0 to 1.11.4 |
 | 361 | 1.12.0 to 1.12.1 |
 | 388 | 1.13.0 to 1.13.3 |

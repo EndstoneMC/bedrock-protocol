@@ -1,0 +1,310 @@
+[
+ {
+  "id": "shapeless_recipe",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 0,
+     "shapeless_recipe": {
+      "ingredients": [
+       {
+        "id": 17,
+        "aux_value": 1,
+        "nbt_size": 0,
+        "nbt_version": 0,
+        "tag": "{}",
+        "legacy_tag": "{}",
+        "can_place_on": [],
+        "can_destroy": [],
+        "blocking_ticks": 0
+       }
+      ],
+      "results": [
+       {
+        "id": 5,
+        "aux_value": 4,
+        "nbt_size": 0,
+        "nbt_version": 0,
+        "tag": "{}",
+        "legacy_tag": "{}",
+        "can_place_on": [],
+        "can_destroy": [],
+        "blocking_ticks": 0
+       }
+      ],
+      "uuid": "00112233-4455-6677-8899-aabbccddeeff"
+     },
+     "shapeless_chemistry_recipe": {
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shaped_recipe": {
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shaped_chemistry_recipe": {
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "item_data": 0,
+     "item_aux": 0,
+     "item_result": {
+      "id": 0,
+      "aux_value": 0,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     }
+    }
+   ],
+   "clear_recipes": true
+  },
+  "bytes": "010001220200000000010a08000000007766554433221100ffeeddccbbaa998801"
+ },
+ {
+  "id": "shaped_recipe",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 1,
+     "shapeless_recipe": {
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shapeless_chemistry_recipe": {
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shaped_recipe": {
+      "width": 1,
+      "height": 1,
+      "ingredients": [
+       {
+        "id": 5,
+        "aux_value": 1,
+        "nbt_size": 0,
+        "nbt_version": 0,
+        "tag": "{}",
+        "legacy_tag": "{}",
+        "can_place_on": [],
+        "can_destroy": [],
+        "blocking_ticks": 0
+       }
+      ],
+      "results": [
+       {
+        "id": 143,
+        "aux_value": 1,
+        "nbt_size": 0,
+        "nbt_version": 0,
+        "tag": "{}",
+        "legacy_tag": "{}",
+        "can_place_on": [],
+        "can_destroy": [],
+        "blocking_ticks": 0
+       }
+      ],
+      "uuid": "ffeeddcc-bbaa-9988-7766-554433221100"
+     },
+     "shaped_chemistry_recipe": {
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "item_data": 0,
+     "item_aux": 0,
+     "item_result": {
+      "id": 0,
+      "aux_value": 0,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     }
+    }
+   ],
+   "clear_recipes": true
+  },
+  "bytes": "010202020a0200000000019e0202000000008899aabbccddeeff001122334455667701"
+ },
+ {
+  "id": "furnace_recipe",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 2,
+     "shapeless_recipe": {
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shapeless_chemistry_recipe": {
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shaped_recipe": {
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shaped_chemistry_recipe": {
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "item_data": 15,
+     "item_aux": 0,
+     "item_result": {
+      "id": 265,
+      "aux_value": 1,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     }
+    }
+   ],
+   "clear_recipes": false
+  },
+  "bytes": "01041e9204020000000000"
+ },
+ {
+  "id": "furnace_recipe_with_aux",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 3,
+     "shapeless_recipe": {
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shapeless_chemistry_recipe": {
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shaped_recipe": {
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shaped_chemistry_recipe": {
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "item_data": 17,
+     "item_aux": 1,
+     "item_result": {
+      "id": 263,
+      "aux_value": 257,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     }
+    }
+   ],
+   "clear_recipes": false
+  },
+  "bytes": "010622028e0482040000000000"
+ },
+ {
+  "id": "repair_item_special_recipe",
+  "value": {
+   "crafting_entries": [
+    {
+     "entry_type": 4,
+     "shapeless_recipe": {
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shapeless_chemistry_recipe": {
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shaped_recipe": {
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "shaped_chemistry_recipe": {
+      "width": 0,
+      "height": 0,
+      "ingredients": [],
+      "results": [],
+      "uuid": "00000000-0000-0000-0000-000000000000"
+     },
+     "multi_recipe": {
+      "uuid": "00000000-0000-0000-0000-000000000001"
+     },
+     "item_data": 0,
+     "item_aux": 0,
+     "item_result": {
+      "id": 0,
+      "aux_value": 0,
+      "nbt_size": 0,
+      "nbt_version": 0,
+      "tag": "{}",
+      "legacy_tag": "{}",
+      "can_place_on": [],
+      "can_destroy": [],
+      "blocking_ticks": 0
+     }
+    }
+   ],
+   "clear_recipes": false
+  },
+  "bytes": "01080000000000000000010000000000000000"
+ }
+]

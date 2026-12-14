@@ -39,7 +39,7 @@ class StartGamePacket:
     block_properties: list[BlockEntry] = field(since=419)
     items: list[StartGameItemEntry] = field(since=361, until=776)
     multiplayer_correlation_id: str
-    spawn_v1_villagers: bool | None = field(until=361, trailing=True)
+    spawn_v1_villagers: bool | None = field(since=354, until=361, trailing=True)
     enable_item_stack_net_manager: bool = field(since=407)
     server_version: str = field(since=440)
     player_property_data: CompoundTag = field(since=527)

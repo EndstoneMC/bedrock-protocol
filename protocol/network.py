@@ -152,6 +152,7 @@ class MinecraftPacketIds(IntEnum, int32):
     with value(until=361):
         LECTERN_UPDATE = 124
         VIDEO_STREAM_CONNECT = 125
+    with value(since=354, until=361):
         MAP_CREATE_LOCKED_COPY = 126
         ON_SCREEN_TEXTURE_ANIMATION = 127
     with value(since=361):

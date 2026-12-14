@@ -75,9 +75,10 @@ class MinecraftEventing:
         WHERE_HAVE_YOU_BEEN = 84
         TOP_OF_THE_WORLD = 85
         FRUIT_ON_THE_LOOM = 86
-        SOUND_THE_ALARM = 87
-        BUY_LOW_SELL_HIGH = 88
-        DISENCHANTED = 89
+        with value(since=354):
+            SOUND_THE_ALARM = 87
+            BUY_LOW_SELL_HIGH = 88
+            DISENCHANTED = 89
         with value(since=388):
             TIME_FOR_STEW = 90
         with value(since=389):
@@ -129,6 +130,7 @@ class MinecraftEventing:
             WHAT_GOES_AROUND_COMES_AROUND = 127
         COUNT = sentinel()
 
+    @type(since=354)
     class POIBlockInteractionType(IntEnum, uint8):
         NONE = 0
         EXTEND = 1
@@ -176,9 +178,10 @@ class LegacyTelemetryEventPacket:
         FISH_BUCKETED_OBSOLETE = 12
         MOB_BORN = 13
         PET_DIED_OBSOLETE = 14
-        POI_CAULDRON_USED = value(15, cpp_name="POICauldronUsed")
-        COMPOSTER_USED = 16
-        BELL_USED = 17
+        with value(since=354):
+            POI_CAULDRON_USED = value(15, cpp_name="POICauldronUsed")
+            COMPOSTER_USED = 16
+            BELL_USED = 17
         with value(since=388):
             ACTOR_DEFINITION = 18
             RAID_UPDATE = 19
@@ -244,9 +247,9 @@ class LegacyTelemetryEventPacket:
 
     class PlayerDied:
         killer_id: varint32
-        killer_variant: varint32
+        killer_variant: varint32 = field(since=354)
         damage_source: varint32
-        in_raid: bool
+        in_raid: bool = field(since=354)
 
     class BossKilled:
         boss_unique_id: ActorUniqueID
@@ -287,18 +290,21 @@ class LegacyTelemetryEventPacket:
         damage_source: varint32
         pet_entity_type: varint32
 
+    @type(since=354)
     class POICauldronUsed:
         interaction_type: MinecraftEventing.POIBlockInteractionType = field(type=varint32, until=898)
         interaction_type: MinecraftEventing.POIBlockInteractionType = field(since=898)
         item_id: int16 = field(type=varint32, until=898)
         item_id: int16 = field(since=898)
 
+    @type(since=354)
     class ComposterUsed:
         interaction_type: MinecraftEventing.POIBlockInteractionType = field(type=varint32, until=898)
         interaction_type: MinecraftEventing.POIBlockInteractionType = field(since=898)
         item_id: int16 = field(type=varint32, until=898)
         item_id: int16 = field(since=898)
 
+    @type(since=354)
     class BellUsed:
         item_id: int16 = field(type=varint32, until=898)
         item_id: int16 = field(since=898)
@@ -381,9 +387,9 @@ class LegacyTelemetryEventPacket:
     fish_bucketed: FishBucketed = field(until=419, when=lambda p: p.type == Type.FISH_BUCKETED_OBSOLETE)
     mob_born: MobBorn = field(until=898, when=lambda p: p.type == Type.MOB_BORN)
     pet_died: PetDied = field(until=527, when=lambda p: p.type == Type.PET_DIED_OBSOLETE)
-    poi_cauldron_used: POICauldronUsed = field(until=898, when=lambda p: p.type == Type.POI_CAULDRON_USED)
-    composter_used: ComposterUsed = field(until=898, when=lambda p: p.type == Type.COMPOSTER_USED)
-    bell_used: BellUsed = field(until=898, when=lambda p: p.type == Type.BELL_USED)
+    poi_cauldron_used: POICauldronUsed = field(since=354, until=898, when=lambda p: p.type == Type.POI_CAULDRON_USED)
+    composter_used: ComposterUsed = field(since=354, until=898, when=lambda p: p.type == Type.COMPOSTER_USED)
+    bell_used: BellUsed = field(since=354, until=898, when=lambda p: p.type == Type.BELL_USED)
     actor_definition: ActorDefinition = field(since=388, until=898, when=lambda p: p.type == Type.ACTOR_DEFINITION)
     raid_update: RaidUpdate = field(since=388, until=898, when=lambda p: p.type == Type.RAID_UPDATE)
     player_movement_anomaly_obsolete: PlayerMovementAnomalyObsolete = field(

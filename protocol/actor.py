@@ -113,22 +113,25 @@ class ActorFlags(IntEnum, int32):
     BLOCKING = auto()
     TRANSITION_BLOCKING = auto()
     BLOCKED_USING_SHIELD = auto()
-    BLOCKED_USING_DAMAGED_SHIELD = auto()
+    with value(since=354):
+        BLOCKED_USING_DAMAGED_SHIELD = auto()
     SLEEPING = auto()
     WANTS_TO_WAKE = auto()
     TRADE_INTEREST = auto()
     DOOR_BREAKER = auto()
     BREAKING_OBSTRUCTION = auto()
     DOOR_OPENER = auto()
-    IS_ILLAGER_CAPTAIN = auto()
-    STUNNED = auto()
-    ROARING = auto()
-    DELAYED_ATTACK = auto()
-    IS_AVOIDING_MOBS = auto()
+    with value(since=354):
+        IS_ILLAGER_CAPTAIN = auto()
+        STUNNED = auto()
+        ROARING = auto()
+        DELAYED_ATTACK = auto()
+        IS_AVOIDING_MOBS = auto()
     with value(since=407):
         IS_AVOIDING_BLOCK = auto()
-    FACING_TARGET_TO_RANGE_ATTACK = auto()
-    HIDDEN_WHEN_INVISIBLE = auto()
+    with value(since=354):
+        FACING_TARGET_TO_RANGE_ATTACK = auto()
+        HIDDEN_WHEN_INVISIBLE = auto()
     with value(since=388):
         IS_IN_UI = auto()
         STALKING = auto()
@@ -237,7 +240,7 @@ class ActorDataIDs(IntEnum, uint8):
     LEASH_HOLDER = 37
     RESERVED_038 = 38
     HAS_NPC = 39
-    with value(until=361):
+    with value(since=354, until=361):
         SKIN_ID = 40
     NPC_DATA = auto()
     ACTIONS = auto()
@@ -296,7 +299,9 @@ class ActorDataIDs(IntEnum, uint8):
     LAYING_AMOUNT = auto()
     LAYING_AMOUNT_PREVIOUS = auto()
     DATA_DURATION = auto()
-    with value(until=361):
+    with value(until=354):
+        DATA_SPAWN_TIME_DEPRECATED = value(95, deprecated=True)
+    with value(since=354, until=361):
         DATA_SPAWN_TIME_DEPRECATED = value(96, deprecated=True)
     with value(since=361, until=428):
         DATA_SPAWN_TIME_DEPRECATED = value(95, deprecated=True)
@@ -308,7 +313,8 @@ class ActorDataIDs(IntEnum, uint8):
     INTERACT_TEXT = auto()
     TRADE_TIER = auto()
     MAX_TRADE_TIER = auto()
-    TRADE_EXPERIENCE = auto()
+    with value(since=354):
+        TRADE_EXPERIENCE = auto()
     with value(since=361):
         SKIN_ID = auto()
         SPAWNING_FRAMES = auto()

@@ -70,7 +70,7 @@ class ShapedRecipePayload:
     ingredients: list[ItemInstance] = field(count=lambda r: r.width * r.height)
     results: list[ItemInstance]
     uuid: uuid.UUID
-    tag: str
+    tag: str = field(since=354)
 
 
 @type(since=361, until=2168)
@@ -109,7 +109,7 @@ class ShapelessRecipePayload:
     ingredients: list[ItemInstance]
     results: list[ItemInstance]
     uuid: uuid.UUID
-    tag: str
+    tag: str = field(since=354)
 
 
 @type(since=361, until=2168)
@@ -244,7 +244,7 @@ class ShapedChemistryRecipePayload:
     ingredients: list[ItemInstance] = field(count=lambda r: r.width * r.height)
     results: list[ItemInstance]
     uuid: uuid.UUID
-    tag: str
+    tag: str = field(since=354)
 
 
 @type(since=361, until=2168)
@@ -267,7 +267,7 @@ class ShapelessChemistryRecipePayload:
     ingredients: list[ItemInstance]
     results: list[ItemInstance]
     uuid: uuid.UUID
-    tag: str
+    tag: str = field(since=354)
 
 
 @type(since=361, until=2168)
@@ -332,7 +332,7 @@ class CraftingDataEntry:
     ):
         item_result: ItemInstance = field(until=431)
         item_result: SerializedNetworkItemInstanceDescriptor = field(since=431)
-        tag: str
+        tag: str = field(since=354)
 
 
 @type(since=748, until=2168)

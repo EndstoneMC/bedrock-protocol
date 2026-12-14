@@ -1,0 +1,18 @@
+[
+ {
+  "id": "tiered_trade_with_merchant_timer",
+  "value": {
+   "container_id": 1,
+   "type": 15,
+   "size": 3,
+   "merchant_timer": 40,
+   "trader_tier": 2,
+   "recipe_added_on_update": true,
+   "entity_unique_id": 42,
+   "last_trading_player": 7,
+   "display_name": "entity.villager.farmer",
+   "data": "{TierExpRequirements:5}"
+  },
+  "bytes": "010f06500401540e16656e746974792e76696c6c616765722e6661726d65720a00031354696572457870526571756972656d656e74730a00"
+ }
+]

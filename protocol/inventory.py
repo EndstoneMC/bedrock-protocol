@@ -195,11 +195,12 @@ class ContainerType(IntEnum, int8):
     LAB_TABLE = 23, "LAB_TABLE"
     LOOM = 24
     LECTERN = 25
-    GRINDSTONE = 26
-    BLAST_FURNACE = 27, "BLAST_FURNACE"
-    SMOKER = 28
-    STONECUTTER = 29
-    CARTOGRAPHY = 30
+    with value(since=354):
+        GRINDSTONE = 26
+        BLAST_FURNACE = 27, "BLAST_FURNACE"
+        SMOKER = 28
+        STONECUTTER = 29
+        CARTOGRAPHY = 30
     HUD = 31
     JIGSAW_EDITOR = 32, "JIGSAW_EDITOR"
     SMITHING_TABLE = 33, "SMITHING_TABLE"
@@ -406,12 +407,15 @@ class UpdateTradePacket:
     container_id: ContainerID = field(type=uint8)
     type: ContainerType
     size: varint32
+    merchant_timer: varint32 = field(until=354)
     trader_tier: varint32
+    recipe_added_on_update: bool = field(until=354)
     entity_unique_id: ActorUniqueID
     last_trading_player: ActorUniqueID
     display_name: str
-    use_new_trade_screen: bool
-    using_economy_trade: bool
+    with field(since=354):
+        use_new_trade_screen: bool
+        using_economy_trade: bool
     data: CompoundTag
 
 
