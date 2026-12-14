@@ -53,6 +53,15 @@ static_assert(std::ranges::none_of(bp::enum_values_<2193, bp::ContainerType>(),
                                    [](bp::ContainerType type) { return type == bp::ContainerType::DiscPress; }));
 static_assert(bp::enum_count_<2193, bp::ContainerType>() + 1 == bp::enum_count_<2225, bp::ContainerType>());
 static_assert(bp::enum_count_<2225, bp::ContainerType>() == bp::enum_values_<2225, bp::ContainerType>().size());
+static_assert(!bp::enum_cast_<282, bp::MinecraftPacketIds>(117));
+static_assert(bp::enum_integer_<282>(bp::ActorFlags::Leashed) == 29);
+static_assert(bp::enum_integer_<291>(bp::ActorFlags::Leashed) == 30);
+static_assert(!bp::enum_integer_<282>(bp::ActorFlags::Orphaned));
+static_assert(bp::enum_integer_<291>(bp::ActorFlags::Orphaned) == 29);
+static_assert(bp::enum_integer_<282>(bp::ActorFlags::Count) == 60);
+static_assert(bp::enum_integer_<282>(bp::ActorDataIDs::Count) == 87);
+static_assert(!bp::enum_integer_<282>(bp::ActorDataIDs::Agent));
+static_assert(bp::enum_integer_<291>(bp::ActorDataIDs::Agent) == 87);
 static_assert(bp::enum_cast_<291, bp::MinecraftPacketIds>(24) == bp::MinecraftPacketIds::LevelSoundEvent);
 static_assert(!bp::enum_cast_<291, bp::MinecraftPacketIds>(118));
 static_assert(bp::enum_cast_<313, bp::MinecraftPacketIds>(24) == bp::MinecraftPacketIds::LevelSoundEventV1);

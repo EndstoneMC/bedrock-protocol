@@ -2,6 +2,7 @@ import pytest
 
 import bedrock_protocol as bp
 from bedrock_protocol import (
+    v282,
     v291,
     v313,
     v332,
@@ -81,6 +82,10 @@ def test_a_packet_whose_enum_changes_its_numbers_resolves_to_one_class(version):
     assert version.packets[packet.ID] is packet
 
 
+def test_protocol_282_matches_the_bds_factory():
+    assert v282.packets.keys() == set(range(1, 116)) - {16}
+
+
 def test_protocol_291_matches_the_bds_factory():
     assert v291.packets.keys() == set(range(1, 118)) - {16, 116}
 
@@ -99,7 +104,7 @@ def test_protocol_332_matches_the_bds_factory():
 
 
 def test_packet_95_changes_from_ws_connect_to_automation_client_connect_at_340():
-    assert v332.packets[95] is v291.WSConnectPacket
+    assert v332.packets[95] is v282.WSConnectPacket
     assert v340.packets[95] is bp.AutomationClientConnectPacket
 
 
@@ -142,7 +147,7 @@ def test_protocol_407_rejects_the_retired_owner_of_packet_23():
 
 
 def test_packet_23_changes_from_explode_to_tick_sync_at_388():
-    assert v361.packets[23] is v291.ExplodePacket
+    assert v361.packets[23] is v282.ExplodePacket
     assert v388.packets[23] is v388.TickSyncPacket
 
 
@@ -284,6 +289,7 @@ def test_protocol_475_does_not_encode_packet_ids_added_in_486(packet_id):
 @pytest.mark.parametrize(
     ("version", "end_id"),
     [
+        pytest.param(v282, 116, id="v282"),
         pytest.param(v291, 118, id="v291"),
         pytest.param(v313, 123, id="v313"),
         pytest.param(v332, 124, id="v332"),

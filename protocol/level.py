@@ -147,7 +147,7 @@ class LevelSettings:
     has_locked_behavior_pack: bool
     has_locked_resource_pack: bool
     is_from_locked_template: bool
-    use_msa_gamertags_only: bool
+    use_msa_gamertags_only: bool = field(since=291)
     with field(since=313):
         is_from_world_template: bool
         is_world_template_option_locked: bool

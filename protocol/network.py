@@ -142,7 +142,7 @@ class MinecraftPacketIds(IntEnum, int32):
     SET_LOCAL_PLAYER_AS_INIT = 113
     UPDATE_SOFT_ENUM = 114
     PING = 115
-    with value(until=594):
+    with value(since=291, until=594):
         SCRIPT_CUSTOM_EVENT = 117
     with value(since=313):
         SPAWN_PARTICLE_EFFECT = 118

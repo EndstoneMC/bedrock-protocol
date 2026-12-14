@@ -1,0 +1,640 @@
+[
+ {
+  "id": "pattern_removed_event",
+  "value": {
+   "player_unique_id": -5,
+   "type": 10,
+   "use_player_id": true,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 446,
+    "aux_value": 5,
+    "patterns_size": 6,
+    "pattern_index": 3,
+    "pattern_color": 14
+   }
+  },
+  "bytes": "091401fc060a0c061c"
+ },
+ {
+  "id": "mob_killed_event",
+  "value": {
+   "player_unique_id": -5,
+   "type": 4,
+   "use_player_id": true,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 1,
+    "killed_mob_id": 2,
+    "damage_source": 2
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "090801020404"
+ },
+ {
+  "id": "cauldron_used_event",
+  "value": {
+   "player_unique_id": 7,
+   "type": 5,
+   "use_player_id": false,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 5,
+    "contents_type": -2,
+    "fill_level": 300
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "0e0a000503d804"
+ },
+ {
+  "id": "achievement_event",
+  "value": {
+   "player_unique_id": 7,
+   "type": 0,
+   "use_player_id": false,
+   "achievement": {
+    "achievement_id": 20
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "0e000028"
+ },
+ {
+  "id": "interaction_event",
+  "value": {
+   "player_unique_id": 7,
+   "type": 1,
+   "use_player_id": false,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 2,
+    "interacted_entity_type": 4,
+    "interacted_entity_variant": 2,
+    "interacted_entity_color": 3
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "0e020004080403"
+ },
+ {
+  "id": "portal_created_event",
+  "value": {
+   "player_unique_id": 7,
+   "type": 2,
+   "use_player_id": false,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 1
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "0e040002"
+ },
+ {
+  "id": "portal_used_event",
+  "value": {
+   "player_unique_id": 7,
+   "type": 3,
+   "use_player_id": false,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 1
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "0e06000002"
+ },
+ {
+  "id": "player_died_event",
+  "value": {
+   "player_unique_id": 7,
+   "type": 6,
+   "use_player_id": false,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 5,
+    "damage_source": 3
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "0e0c000a06"
+ },
+ {
+  "id": "boss_killed_event",
+  "value": {
+   "player_unique_id": 7,
+   "type": 7,
+   "use_player_id": false,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 12,
+    "party_size": 3,
+    "boss_type": 4
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "0e0e00180608"
+ },
+ {
+  "id": "agent_command_obsolete_event",
+  "value": {
+   "player_unique_id": 7,
+   "type": 8,
+   "use_player_id": false,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "agent",
+    "int_1": 3,
+    "text_2": "move",
+    "text_3": "north",
+    "int_2": 9
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "0e1000056167656e7406046d6f7665056e6f72746812"
+ },
+ {
+  "id": "agent_created_without_payload",
+  "value": {
+   "player_unique_id": 7,
+   "type": 9,
+   "use_player_id": false,
+   "achievement": {
+    "achievement_id": 0
+   },
+   "interaction": {
+    "interaction_type": 0,
+    "interacted_entity_type": 0,
+    "interacted_entity_variant": 0,
+    "interacted_entity_color": 0
+   },
+   "portal_created": {
+    "built_in_dimension": 0
+   },
+   "portal_used": {
+    "from_dimension": 0,
+    "to_dimension": 0
+   },
+   "mob_killed": {
+    "killer_entity_id": 0,
+    "killed_mob_id": 0,
+    "damage_source": 0
+   },
+   "cauldron_used": {
+    "contents_color": 0,
+    "contents_type": 0,
+    "fill_level": 0
+   },
+   "player_died": {
+    "killer_id": 0,
+    "damage_source": 0
+   },
+   "boss_killed": {
+    "boss_unique_id": 0,
+    "party_size": 0,
+    "boss_type": 0
+   },
+   "agent_command_obsolete": {
+    "text_1": "",
+    "int_1": 0,
+    "text_2": "",
+    "text_3": "",
+    "int_2": 0
+   },
+   "pattern_removed": {
+    "item_id": 0,
+    "aux_value": 0,
+    "patterns_size": 0,
+    "pattern_index": 0,
+    "pattern_color": 0
+   }
+  },
+  "bytes": "0e1200"
+ }
+]

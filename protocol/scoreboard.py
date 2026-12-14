@@ -1,5 +1,6 @@
 """Packets and types relating to scoreboards."""
 
+import uuid
 from enum import IntEnum
 from typing import Literal
 
@@ -14,6 +15,7 @@ go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 type ScoreboardId = varint64
 
 
+@type(since=291)
 class PlayerScoreboardId:
     actor_unique_id: ActorUniqueID
 
@@ -76,7 +78,8 @@ class ChangeFakePlayerScore:
 @type(until=2168)
 class ScoreboardIdentityPacketInfo:
     scoreboard_id: ScoreboardId
-    player_id: PlayerScoreboardId
+    player_id: uuid.UUID = field(until=291)
+    player_id: PlayerScoreboardId = field(since=291)
 
 
 @type(since=2168)
@@ -150,6 +153,8 @@ class ScorePacketInfo:
     objective_name: str
     score_value: int32
     identity_type: IdentityDefinition.Type
-    player_id: PlayerScoreboardId = field(when=lambda i: i.identity_type == IdentityDefinition.Type.PLAYER)
+    with field(when=lambda i: i.identity_type == IdentityDefinition.Type.PLAYER):
+        player_id: uuid.UUID = field(until=291)
+        player_id: PlayerScoreboardId = field(since=291)
     entity_id: ActorUniqueID = field(when=lambda i: i.identity_type == IdentityDefinition.Type.ENTITY)
     fake_player_name: str = field(when=lambda i: i.identity_type == IdentityDefinition.Type.FAKE_PLAYER)

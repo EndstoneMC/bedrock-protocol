@@ -4,6 +4,7 @@ from enum import IntEnum
 from typing import Literal
 
 from protocol import field, int32, packet, type, uint8, value, varint32
+from protocol.player import PlayerName
 
 package = "bedrock.protocol"
 java_package = "dev.endstone.protocol"
@@ -30,9 +31,9 @@ class TextPacketType(IntEnum, uint8):
 class TextPacket:
     type: TextPacketType
     localize: bool
-    author: str = field(
-        when=lambda p: p.type in {TextPacketType.CHAT, TextPacketType.WHISPER, TextPacketType.ANNOUNCEMENT}
-    )
+    with field(when=lambda p: p.type in {TextPacketType.CHAT, TextPacketType.WHISPER, TextPacketType.ANNOUNCEMENT}):
+        author: PlayerName = field(until=291)
+        author: str = field(since=291)
     message: str
     params: list[str] = field(
         when=lambda p: p.type in {TextPacketType.TRANSLATE, TextPacketType.POPUP, TextPacketType.JUKEBOX_POPUP}

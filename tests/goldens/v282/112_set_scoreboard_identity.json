@@ -1,0 +1,29 @@
+[
+ {
+  "id": "update_two_identities",
+  "value": {
+   "type": 0,
+   "identity_info": [
+    {
+     "scoreboard_id": 1,
+     "player_id": "00112233-4455-6677-8899-aabbccddeeff"
+    },
+    {
+     "scoreboard_id": 2,
+     "player_id": "00000000-0000-0000-0000-000000000008"
+    }
+   ],
+   "removed_identity_info": []
+  },
+  "bytes": "0002027766554433221100ffeeddccbbaa99880400000000000000000800000000000000"
+ },
+ {
+  "id": "remove_without_player_id",
+  "value": {
+   "type": 1,
+   "identity_info": [],
+   "removed_identity_info": [1]
+  },
+  "bytes": "010102"
+ }
+]

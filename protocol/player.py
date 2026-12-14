@@ -237,6 +237,13 @@ class BuildPlatform(IntEnum, int32):
     UNKNOWN = -1
 
 
+@type(until=291)
+class PlayerName:
+    primary_name: str
+    third_party_name: str
+    platform: BuildPlatform = field(type=varint32)
+
+
 @packet(id=63, until=2168)
 class PlayerListPacket:
     action: PlayerListPacketType
@@ -341,7 +348,8 @@ class PlayerLocationPacket:
 @packet(id=12, until=2168)
 class AddPlayerPacket:
     uuid: uuid.UUID
-    name: str
+    name: PlayerName = field(until=291)
+    name: str = field(since=291)
     entity_id: ActorUniqueID = field(until=534)
     runtime_id: ActorRuntimeID
     platform_online_id: str
@@ -409,7 +417,8 @@ class PlayerPartyInfo:
 class PlayerListEntry:
     uuid: uuid.UUID
     id: ActorUniqueID
-    name: str
+    name: PlayerName = field(until=291)
+    name: str = field(since=291)
     skin_id: str
     skin_data: bytes
     cape_data: bytes

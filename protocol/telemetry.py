@@ -175,8 +175,9 @@ class LegacyTelemetryEventPacket:
         AGENT_COMMAND_OBSOLETE = 8
         AGENT_CREATED = 9
         PATTERN_REMOVED_OBSOLETE = 10
-        SLASH_COMMAND = 11
-        FISH_BUCKETED_OBSOLETE = 12
+        with value(since=291):
+            SLASH_COMMAND = 11
+            FISH_BUCKETED_OBSOLETE = 12
         MOB_BORN = value(13, since=313)
         PET_DIED_OBSOLETE = value(14, since=332)
         with value(since=354):
@@ -216,7 +217,15 @@ class LegacyTelemetryEventPacket:
         interacted_entity_variant: varint32
         interacted_entity_color: uint8
 
-    @type(until=898)
+    @type(until=291)
+    class AgentCommandObsolete:
+        text_1: str
+        int_1: varint32
+        text_2: str
+        text_3: str
+        int_2: varint32
+
+    @type(since=291, until=898)
     class AgentCommandObsolete:
         int_1: varint32
         int_2: varint32
@@ -266,13 +275,14 @@ class LegacyTelemetryEventPacket:
         pattern_index: varint32
         pattern_color: varint32
 
+    @type(since=291)
     class SlashCommand:
         success_count: varint32
         error_count: varint32
         command_name: str
         error_list: str
 
-    @type(until=419)
+    @type(since=291, until=419)
     class FishBucketed:
         pattern: varint32
         preset: varint32
@@ -386,8 +396,8 @@ class LegacyTelemetryEventPacket:
         until=898, when=lambda p: p.type == Type.AGENT_COMMAND_OBSOLETE
     )
     pattern_removed: PatternRemoved = field(until=527, when=lambda p: p.type == Type.PATTERN_REMOVED_OBSOLETE)
-    slash_command: SlashCommand = field(until=898, when=lambda p: p.type == Type.SLASH_COMMAND)
-    fish_bucketed: FishBucketed = field(until=419, when=lambda p: p.type == Type.FISH_BUCKETED_OBSOLETE)
+    slash_command: SlashCommand = field(since=291, until=898, when=lambda p: p.type == Type.SLASH_COMMAND)
+    fish_bucketed: FishBucketed = field(since=291, until=419, when=lambda p: p.type == Type.FISH_BUCKETED_OBSOLETE)
     mob_born: MobBorn = field(since=313, until=898, when=lambda p: p.type == Type.MOB_BORN)
     pet_died: PetDied = field(since=332, until=527, when=lambda p: p.type == Type.PET_DIED_OBSOLETE)
     poi_cauldron_used: POICauldronUsed = field(since=354, until=898, when=lambda p: p.type == Type.POI_CAULDRON_USED)
