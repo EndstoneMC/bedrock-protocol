@@ -480,6 +480,26 @@ def test_354_start_game_rejects_an_extra_byte_after_the_villager_flag():
         v354.decode(v354.StartGamePacket, encoded + b"\x00")
 
 
+@pytest.mark.parametrize("version", [v332, v340, v354, v361, v388, v389, v390], ids=lambda module: module.__name__)
+def test_an_untracked_ui_source_carries_its_container_id_before_407(version):
+    source = v332.InventorySource(type=bp.InventorySourceType.UNTRACKED_INTERACTION_UI, container_id=12)
+    assert _core.encode(version.VERSION, source) == bytes.fromhex("6418")
+    assert _core.decode(version.VERSION, v332.InventorySource, bytes.fromhex("6418")) == source
+
+
+def test_an_untracked_ui_source_is_retired_at_407():
+    source = v332.InventorySource(type=bp.InventorySourceType.UNTRACKED_INTERACTION_UI, container_id=12)
+    with pytest.raises(bp.EncodeError, match="unknown value"):
+        _core.encode(v407.VERSION, source)
+
+
+@pytest.mark.parametrize("version", [v332, v390, v407], ids=lambda module: module.__name__)
+def test_an_unimplemented_inventory_source_keeps_its_container_id_across_407(version):
+    source = v332.InventorySource(type=bp.InventorySourceType.NON_IMPLEMENTED_FEATURE_TODO, container_id=12)
+    assert _core.encode(version.VERSION, source) == bytes.fromhex("9f8d0618")
+    assert _core.decode(version.VERSION, v332.InventorySource, bytes.fromhex("9f8d0618")) == source
+
+
 def test_340_start_game_rejects_the_villager_flag_added_at_354():
     encoded = v354.encode(v354.StartGamePacket(spawn_v1_villagers=False))
     with pytest.raises(bp.DecodeError, match="trailing bytes"):

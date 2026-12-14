@@ -28,6 +28,7 @@ class InventorySourceType(IntEnum, uint32):
     GLOBAL_INVENTORY = 1
     WORLD_INTERACTION = 2
     CREATIVE_INVENTORY = 3
+    UNTRACKED_INTERACTION_UI = value(100, until=407)
     NON_IMPLEMENTED_FEATURE_TODO = 99999
 
 
@@ -45,6 +46,19 @@ class InventorySource:
     type: InventorySourceType
     container_id: ContainerID = field(
         type=varint32,
+        until=407,
+        when=lambda s: (
+            s.type
+            in {
+                InventorySourceType.CONTAINER_INVENTORY,
+                InventorySourceType.UNTRACKED_INTERACTION_UI,
+                InventorySourceType.NON_IMPLEMENTED_FEATURE_TODO,
+            }
+        ),
+    )
+    container_id: ContainerID = field(
+        type=varint32,
+        since=407,
         when=lambda s: (
             s.type in {InventorySourceType.CONTAINER_INVENTORY, InventorySourceType.NON_IMPLEMENTED_FEATURE_TODO}
         ),

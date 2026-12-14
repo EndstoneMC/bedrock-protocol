@@ -235,5 +235,48 @@
    }
   },
   "bytes": "04000104028001000000000000803f0000004000004040"
+ },
+ {
+  "id": "normal_transaction_untracked_interaction_ui",
+  "value": {
+   "transaction": {
+    "__class__": "NormalTransactionData",
+    "transaction": {
+     "actions": [
+      {
+       "source": {
+        "type": 100,
+        "container_id": 12,
+        "flags": 0
+       },
+       "slot": 3,
+       "from_item_descriptor": {
+        "id": 323,
+        "aux_value": 770,
+        "nbt_size": 0,
+        "nbt_version": 0,
+        "tag": "{}",
+        "legacy_tag": "{}",
+        "can_place_on": [],
+        "can_destroy": [],
+        "blocking_ticks": 0
+       },
+       "to_item_descriptor": {
+        "id": 1,
+        "aux_value": 64,
+        "nbt_size": 0,
+        "nbt_version": 0,
+        "tag": "{}",
+        "legacy_tag": "{}",
+        "can_place_on": [],
+        "can_destroy": [],
+        "blocking_ticks": 0
+       }
+      }
+     ]
+    }
+   }
+  },
+  "bytes": "00016418038605840c0000000002800100000000"
  }
 ]

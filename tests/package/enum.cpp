@@ -53,6 +53,10 @@ static_assert(std::ranges::none_of(bp::enum_values_<2193, bp::ContainerType>(),
                                    [](bp::ContainerType type) { return type == bp::ContainerType::DiscPress; }));
 static_assert(bp::enum_count_<2193, bp::ContainerType>() + 1 == bp::enum_count_<2225, bp::ContainerType>());
 static_assert(bp::enum_count_<2225, bp::ContainerType>() == bp::enum_values_<2225, bp::ContainerType>().size());
+static_assert(bp::enum_integer_<332>(bp::InventorySourceType::UntrackedInteractionUi) == 100);
+static_assert(bp::enum_cast_<390, bp::InventorySourceType>(100) == bp::InventorySourceType::UntrackedInteractionUi);
+static_assert(!bp::enum_integer_<407>(bp::InventorySourceType::UntrackedInteractionUi));
+static_assert(bp::enum_integer_<407>(bp::InventorySourceType::NonImplementedFeatureTodo) == 99999);
 static_assert(bp::enum_cast_<332, bp::MinecraftPacketIds>(123) == bp::MinecraftPacketIds::LevelSoundEvent);
 static_assert(!bp::enum_cast_<332, bp::MinecraftPacketIds>(124));
 static_assert(!bp::enum_cast_<332, bp::MinecraftPacketIds>(125));
