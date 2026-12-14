@@ -74,7 +74,8 @@ class MinecraftEventing:
         ECHOLOCATION = 83
         WHERE_HAVE_YOU_BEEN = 84
         TOP_OF_THE_WORLD = 85
-        FRUIT_ON_THE_LOOM = 86
+        with value(since=340):
+            FRUIT_ON_THE_LOOM = 86
         with value(since=354):
             SOUND_THE_ALARM = 87
             BUY_LOW_SELL_HIGH = 88
@@ -288,7 +289,7 @@ class LegacyTelemetryEventPacket:
         killer_entity_id: ActorUniqueID
         pet_entity_id: ActorUniqueID
         damage_source: varint32
-        pet_entity_type: varint32
+        pet_entity_type: varint32 = field(since=340)
 
     @type(since=354)
     class POICauldronUsed:

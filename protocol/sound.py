@@ -270,8 +270,9 @@ class LevelSoundEvent(IntEnum, uint32):
     AMBIENT_AGGRESSIVE = 252
     AMBIENT_WORRIED = 253
     CANT_BREED = 254
-    SHIELD_BLOCK = 255
-    LECTERN_BOOK_PLACE = 256
+    with value(since=340):
+        SHIELD_BLOCK = 255
+        LECTERN_BOOK_PLACE = 256
     with value(since=354):
         GRINDSTONE_USE = 257
         BELL = 258

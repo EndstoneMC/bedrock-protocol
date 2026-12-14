@@ -166,7 +166,7 @@ class ItemUseInventoryTransaction:
     item: NetworkItemStackDescriptor = field(since=431)
     from_pos: Vec3
     click_pos: Vec3
-    target_block_id: BlockRuntimeId
+    target_block_id: BlockRuntimeId = field(since=340)
     client_predicted_result: PredictedResult = field(type=uvarint32, since=712, until=776)
     client_predicted_result: PredictedResult = field(since=776)
 

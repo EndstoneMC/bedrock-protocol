@@ -94,7 +94,7 @@ class UpdateBlockSyncedPacket:
     message: ActorBlockSyncMessage.MessageId = field(type=uvarint64)
 
 
-@packet(id=124, until=361)
+@packet(id=124, since=340, until=361)
 class LecternUpdatePacketV1:
     page: int32 = field(type=uint8)
     total_pages: int32 = field(type=uint8, since=354)

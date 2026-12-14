@@ -55,6 +55,7 @@ class LegacyStructureSettings:
     integrity_seed: RandomSeed = field(type=uvarint32)
     mirror: Mirror = field(type=uvarint32)
     rotation: Rotation = field(type=uvarint32)
+    ignore_entities: bool = field(until=340)
     ignore_structure_blocks: bool
     min: BlockPos
     max: BlockPos

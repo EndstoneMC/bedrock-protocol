@@ -149,7 +149,7 @@ class MinecraftPacketIds(IntEnum, int32):
     NETWORK_CHUNK_PUBLISHER_UPDATE = 121
     BIOME_DEFINITION_LIST = 122
     LEVEL_SOUND_EVENT = 123
-    with value(until=361):
+    with value(since=340, until=361):
         LECTERN_UPDATE = 124
         VIDEO_STREAM_CONNECT = 125
     with value(since=354, until=361):
@@ -640,16 +640,22 @@ class ServerStatsPacket:
     network_time: float
 
 
+@type(since=340)
 class WebSocketPacketData:
     ip: str
 
 
-@packet(id=95)
+@packet(id=95, until=340)
+class WSConnectPacket:
+    ip: str
+
+
+@packet(id=95, since=340)
 class AutomationClientConnectPacket:
     web_socket_data: WebSocketPacketData
 
 
-@packet(id=125, until=361)
+@packet(id=125, since=340, until=361)
 class VideoStreamConnectPacketV1:
     class Action(IntEnum, uint8):
         OPEN = 0

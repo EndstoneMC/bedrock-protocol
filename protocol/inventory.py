@@ -193,8 +193,9 @@ class ContainerType(IntEnum, int8):
     ELEMENT_CONSTRUCTOR = 21, "ELEMENT_CONSTRUCTOR"
     MATERIAL_REDUCER = 22, "MATERIAL_REDUCER"
     LAB_TABLE = 23, "LAB_TABLE"
-    LOOM = 24
-    LECTERN = 25
+    with value(since=340):
+        LOOM = 24
+        LECTERN = 25
     with value(since=354):
         GRINDSTONE = 26
         BLAST_FURNACE = 27, "BLAST_FURNACE"

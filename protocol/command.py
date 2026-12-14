@@ -60,7 +60,7 @@ class AvailableCommandsPacket:
         name: str
         parse_symbol: uint32
         optional: bool
-        param_options: uint8
+        param_options: uint8 = field(since=340)
 
     class OverloadData:
         is_chaining: bool = field(since=594)
