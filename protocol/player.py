@@ -392,11 +392,11 @@ class AddPlayerPacket:
 
 @packet(id=189, since=534)
 class DeathInfoPacket:
-    class DeathCauseMessage:
+    class DeathCauseMessageType:
         attack_name: str
         message_list: list[str]
 
-    death_cause_message: DeathCauseMessage
+    death_cause_message: DeathCauseMessageType
 
 
 @type(since=388)

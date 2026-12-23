@@ -102,7 +102,7 @@ class ChatPacket:
         message_prefix: str | None
         message_postfix: str | None
 
-    signed_chat: SignedChat
+    signed_: SignedChat
     room_id: str | None
     formatting: ChatFormatting | None
 

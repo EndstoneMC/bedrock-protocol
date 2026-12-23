@@ -79,7 +79,7 @@ class ServerConfigurationJoinInfo:
     with field(since=944):
         client_store_entry_point_configuration: ClientStoreEntryPointConfiguration | None
         presence_configuration: PresenceConfiguration | None
-    managed_chat: ManagedChatJoinInfo | None = field(since=2259)
+    managed_chat_configuration: ManagedChatJoinInfo | None = field(since=2259)
 
 
 @packet(id=347, since=975)

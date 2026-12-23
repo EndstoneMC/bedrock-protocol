@@ -15,7 +15,7 @@
      "content_key": "bk",
      "subpack_name": "bs",
      "content_identity": {
-      "identity": "7a1c2e3f-4b5d-4c6e-8f7a-9b0c1d2e3f4a"
+      "uuid": "7a1c2e3f-4b5d-4c6e-8f7a-9b0c1d2e3f4a"
      }
     }
    ],
@@ -31,7 +31,7 @@
      "content_key": "key",
      "subpack_name": "sub",
      "content_identity": {
-      "identity": "6f0b5e2a-1c3d-4e8f-9a7b-2d4c6e8f0a1b"
+      "uuid": "6f0b5e2a-1c3d-4e8f-9a7b-2d4c6e8f0a1b"
      }
     }
    ]

@@ -112,9 +112,7 @@ class SkinImage:
 
 @type(since=388, until=2168)
 class AnimatedImageData:
-    image_width: uint32
-    image_height: uint32
-    image_bytes: bytes
+    image: SkinImage
     type: AnimatedTextureType = field(type=uint32)
     frames: float
     animation_expression: AnimationExpression = field(type=uint32, since=419)
@@ -162,13 +160,9 @@ class SerializedSkinRef:
     id: str
     play_fab_id: str = field(since=428)
     resource_patch: str
-    image_width: uint32
-    image_height: uint32
-    image_bytes: bytes
-    animated_image_data: list[AnimatedImageData] = field(prefix=uint32)
-    cape_image_width: uint32
-    cape_image_height: uint32
-    cape_image_bytes: bytes
+    skin_image: SkinImage
+    skin_animated_images: list[AnimatedImageData] = field(prefix=uint32)
+    cape_image: SkinImage
     geometry_data: str
     animation_data: str
     is_premium: bool
@@ -177,7 +171,7 @@ class SerializedSkinRef:
     cape_id: str
     full_id: str
     with field(since=390):
-        arm_size: ArmSizeType = field(type=str)
+        arm_size_type: ArmSizeType = field(type=str)
         skin_color: Color = field(type=str)
         persona_pieces: list[SerializedPersonaPieceHandle] = field(prefix=uint32)
         piece_tint_colors: list[TintMapColor] = field(prefix=uint32)
@@ -188,19 +182,15 @@ class SerializedSkinRef:
     id: str
     play_fab_id: str
     resource_patch: str
-    image_width: uint32
-    image_height: uint32
-    image_bytes: bytes
-    animated_image_data: list[AnimatedImageData] = field(prefix=uint32)
-    cape_image_width: uint32
-    cape_image_height: uint32
-    cape_image_bytes: bytes
+    skin_image: SkinImage
+    skin_animated_images: list[AnimatedImageData] = field(prefix=uint32)
+    cape_image: SkinImage
     geometry_data: str
     geometry_data_min_engine_version: str
     animation_data: str
     cape_id: str
     full_id: str
-    arm_size: ArmSizeType = field(type=str)
+    arm_size_type: ArmSizeType = field(type=str)
     skin_color: Color = field(type=str)
     persona_pieces: list[SerializedPersonaPieceHandle] = field(prefix=uint32)
     piece_tint_colors: list[TintMapColor] = field(prefix=uint32)

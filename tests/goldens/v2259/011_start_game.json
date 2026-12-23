@@ -253,7 +253,7 @@
      ]
     },
     "experiments": {
-     "toggles": [],
+     "experiment_data": [],
      "experiments_ever_toggled": true
     },
     "bonus_chest_enabled": true,
@@ -568,7 +568,7 @@
      ]
     },
     "experiments": {
-     "toggles": [
+     "experiment_data": [
       {
        "name": "gametest",
        "enabled": true
@@ -649,7 +649,7 @@
     "presence_configuration": {
      "rich_presence_id": "presence"
     },
-    "managed_chat": {
+    "managed_chat_configuration": {
      "enabled": true
     }
    },
@@ -916,7 +916,7 @@
      ]
     },
     "experiments": {
-     "toggles": [],
+     "experiment_data": [],
      "experiments_ever_toggled": true
     },
     "bonus_chest_enabled": true,
@@ -1239,7 +1239,7 @@
      ]
     },
     "experiments": {
-     "toggles": [],
+     "experiment_data": [],
      "experiments_ever_toggled": true
     },
     "bonus_chest_enabled": true,

@@ -12,7 +12,7 @@ An era is one modelled protocol and the BDS build that reports it.
 
 | Aspect | Authority |
 | --- | --- |
-| names, nesting, C++ types, member order | EndstoneMC/bedrock-headers at the era's `android/rNN_uN` branch, never head |
+| names, nesting, C++ types, member order | EndstoneMC/bedrock-headers at the era's `android/rNN_uN` branch, never head; a field's name per `naming.md` |
 | encoding of a packet BDS writes through cereal (type, order, prefix, presence) | the dump: EndstoneMC/protocol-docs at the era's branch |
 | encoding of a packet BDS writes by hand, in any era | the era's hand-written writer, decompiled in that build's IDA database |
 | dating | MemoriesOfTime/Nukkit-MOT and CloudburstMC/Protocol (`versions.md`) |

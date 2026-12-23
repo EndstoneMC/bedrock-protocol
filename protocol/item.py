@@ -23,12 +23,14 @@ class ItemVersion(IntEnum, int32):
     NONE = value(2, since=776)
 
 
+@type(since=361)
 class ItemData:
     name: str
     id: int16
-    is_component_based: bool
-    item_version: ItemVersion
-    component_data: CompoundTag
+    is_component_based: bool = field(since=419)
+    with field(since=776):
+        item_version: ItemVersion
+        component_data: CompoundTag
 
 
 class ItemComponentEntry:
@@ -78,17 +80,16 @@ class Finalize:
 class BookEditPacket:
     action: BookEditAction
     book_slot: int32 = field(type=uint8)
-    page_index: int32 = field(type=uint8, when=lambda p: p.action != BookEditAction.FINALIZE)
-    swap_with_index: int32 = field(type=uint8, when=lambda p: p.action == BookEditAction.SWAP_PAGES)
+    page_index_1: int32 = field(type=uint8, when=lambda p: p.action != BookEditAction.FINALIZE)
+    page_index_2: int32 = field(type=uint8, when=lambda p: p.action == BookEditAction.SWAP_PAGES)
 
-    with field(when=lambda p: p.action in {BookEditAction.REPLACE_PAGE, BookEditAction.ADD_PAGE}):
-        page_text: str
-        photo_name: str
+    with field(
+        when=lambda p: p.action in {BookEditAction.REPLACE_PAGE, BookEditAction.ADD_PAGE, BookEditAction.FINALIZE}
+    ):
+        text_1: str
+        text_2: str
 
-    with field(when=lambda p: p.action == BookEditAction.FINALIZE):
-        title: str
-        author: str
-        xuid: str
+    text_3: str = field(when=lambda p: p.action == BookEditAction.FINALIZE)
 
 
 @packet(id=97, since=924)
@@ -156,7 +157,7 @@ class NetworkItemStackDescriptor:
     with field(when=lambda d: d.id != 0 and d.id != -1):
         stack_size: uint16
         aux_value: uvarint32
-        net_id: ItemStackNetId | None
+        net_id_variant: ItemStackNetId | None
         block_runtime_id: BlockRuntimeId = field(type=varint32)
         user_data_buffer: bytes
 

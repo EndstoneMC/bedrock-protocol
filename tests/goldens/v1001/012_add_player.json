@@ -110,7 +110,7 @@
     "id": 323,
     "stack_size": 1,
     "aux_value": 0,
-    "net_id": {
+    "net_id_variant": {
      "raw_id": 9
     },
     "block_runtime_id": 0,

@@ -146,7 +146,7 @@
         "id": 345,
         "stack_size": 64,
         "aux_value": 0,
-        "net_id": {
+        "net_id_variant": {
          "raw_id": 9
         },
         "block_runtime_id": 0,
@@ -171,7 +171,7 @@
         "id": 345,
         "stack_size": 64,
         "aux_value": 0,
-        "net_id": {
+        "net_id_variant": {
          "raw_id": 9
         },
         "block_runtime_id": 0,
@@ -191,7 +191,7 @@
       "id": 345,
       "stack_size": 64,
       "aux_value": 0,
-      "net_id": {
+      "net_id_variant": {
        "raw_id": 9
       },
       "block_runtime_id": 0,
@@ -371,7 +371,7 @@
         "id": 345,
         "stack_size": 64,
         "aux_value": 0,
-        "net_id": {
+        "net_id_variant": {
          "raw_id": 9
         },
         "block_runtime_id": 0,
@@ -391,7 +391,7 @@
       "id": 345,
       "stack_size": 64,
       "aux_value": 0,
-      "net_id": {
+      "net_id_variant": {
        "raw_id": 9
       },
       "block_runtime_id": 0,
@@ -515,7 +515,7 @@
         "id": 345,
         "stack_size": 64,
         "aux_value": 0,
-        "net_id": {
+        "net_id_variant": {
          "raw_id": 9
         },
         "block_runtime_id": 0,

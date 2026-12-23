@@ -93,7 +93,7 @@ class ExperimentToggle:
 
 
 class Experiments:
-    toggles: list[ExperimentToggle] = field(prefix=uint32)
+    experiment_data: list[ExperimentToggle] = field(prefix=uint32)
     experiments_ever_toggled: bool
 
 
@@ -131,9 +131,7 @@ class LevelSettings:
     commands_enabled: bool
     texture_packs_required: bool
     game_rules: list[GameRule] = field(cereal=False)
-    with field(since=419):
-        experiments: list[ExperimentToggle] = field(prefix=uint32)
-        experiments_ever_toggled: bool
+    experiments: Experiments = field(since=419)
     bonus_chest_enabled: bool
     start_with_map_enabled: bool
     _deprecated: Literal[False] = field(until=332)
@@ -200,8 +198,7 @@ class LevelSettings:
     commands_enabled: bool
     texture_packs_required: bool
     game_rules: list[GameRule] = field(cereal=False)
-    experiments: list[ExperimentToggle] = field(prefix=uint32)
-    experiments_ever_toggled: bool
+    experiments: Experiments
     bonus_chest_enabled: bool
     start_with_map_enabled: bool
     default_permissions: PlayerPermissionLevel = field(type=varint32)

@@ -239,8 +239,10 @@
       "value": false
      }
     ],
-    "experiments": [],
-    "experiments_ever_toggled": true,
+    "experiments": {
+     "experiment_data": [],
+     "experiments_ever_toggled": true
+    },
     "bonus_chest_enabled": true,
     "start_with_map_enabled": true,
     "default_permissions": 1,
@@ -538,13 +540,15 @@
       "value": false
      }
     ],
-    "experiments": [
-     {
-      "name": "gametest",
-      "enabled": true
-     }
-    ],
-    "experiments_ever_toggled": true,
+    "experiments": {
+     "experiment_data": [
+      {
+       "name": "gametest",
+       "enabled": true
+      }
+     ],
+     "experiments_ever_toggled": true
+    },
     "bonus_chest_enabled": true,
     "start_with_map_enabled": true,
     "default_permissions": 1,
@@ -867,8 +871,10 @@
       "value": false
      }
     ],
-    "experiments": [],
-    "experiments_ever_toggled": true,
+    "experiments": {
+     "experiment_data": [],
+     "experiments_ever_toggled": true
+    },
     "bonus_chest_enabled": true,
     "start_with_map_enabled": true,
     "default_permissions": 1,

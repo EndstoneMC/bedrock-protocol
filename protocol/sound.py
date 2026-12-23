@@ -707,7 +707,7 @@ type ServerSoundHandle = uint64
 
 @type(since=2259)
 class SoundAttachOptions:
-    entity_to_attach_to_id: ActorRuntimeID
+    attach_to_id: ActorRuntimeID
 
 
 @packet(id=86, until=944)

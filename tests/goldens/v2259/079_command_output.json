@@ -16,7 +16,7 @@
       "message_id": "commands.tp.success",
       "successful": true,
       "params": ["Alex"],
-      "raw_message": "Teleported Alex"
+      "raw_message_json": "Teleported Alex"
      },
      {
       "message_id": "commands.generic.syntax",

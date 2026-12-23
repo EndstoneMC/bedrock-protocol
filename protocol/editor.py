@@ -13,7 +13,7 @@ go_package = "github.com/EndstoneMC/bedrock-protocol/go/protocol"
 @packet(id=190, since=534, until=944)
 class EditorNetworkPacket:
     route_to_manager: bool = field(since=712)
-    payload: CompoundTag
+    binary_payload: CompoundTag
 
 
 @packet(id=190, since=944)

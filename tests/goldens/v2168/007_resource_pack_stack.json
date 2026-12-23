@@ -12,7 +12,7 @@
    ],
    "base_game_version": "1.26.44",
    "experiments": {
-    "toggles": [
+    "experiment_data": [
      {
       "name": "gametest",
       "enabled": true

@@ -24,7 +24,7 @@
     "playback_position_seconds": 2.5,
     "start_delay_seconds": 0.25,
     "attach_options": {
-     "entity_to_attach_to_id": 77
+     "attach_to_id": 77
     }
    }
   },

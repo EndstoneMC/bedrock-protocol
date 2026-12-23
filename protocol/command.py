@@ -369,7 +369,7 @@ class CommandOutputMessage:
     message_id: str
     successful: bool
     params: list[str]
-    raw_message: str | None = field(since=2259)
+    raw_message_json: str | None = field(since=2259)
 
 
 @type(until=898)

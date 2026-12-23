@@ -17,7 +17,7 @@
      "content_key": "key",
      "subpack_name": "sub",
      "content_identity": {
-      "identity": "6f0b5e2a-1c3d-4e8f-9a7b-2d4c6e8f0a1b"
+      "uuid": "6f0b5e2a-1c3d-4e8f-9a7b-2d4c6e8f0a1b"
      },
      "has_scripts": true,
      "is_addon_pack": true,

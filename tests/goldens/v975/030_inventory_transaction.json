@@ -31,7 +31,7 @@
         "id": 1,
         "stack_size": 64,
         "aux_value": 0,
-        "net_id": {
+        "net_id_variant": {
          "raw_id": 9
         },
         "block_runtime_id": -2144268767,
@@ -71,7 +71,7 @@
         "id": 1,
         "stack_size": 64,
         "aux_value": 0,
-        "net_id": {
+        "net_id_variant": {
          "raw_id": 9
         },
         "block_runtime_id": -2144268767,
@@ -111,7 +111,7 @@
         "id": 1,
         "stack_size": 64,
         "aux_value": 0,
-        "net_id": {
+        "net_id_variant": {
          "raw_id": 9
         },
         "block_runtime_id": -2144268767,
@@ -133,7 +133,7 @@
      "id": 1,
      "stack_size": 64,
      "aux_value": 0,
-     "net_id": {
+     "net_id_variant": {
       "raw_id": 9
      },
      "block_runtime_id": -2144268767,
@@ -173,7 +173,7 @@
      "id": 1,
      "stack_size": 64,
      "aux_value": 0,
-     "net_id": {
+     "net_id_variant": {
       "raw_id": 9
      },
      "block_runtime_id": -2144268767,
@@ -209,7 +209,7 @@
      "id": 1,
      "stack_size": 64,
      "aux_value": 0,
-     "net_id": {
+     "net_id_variant": {
       "raw_id": 9
      },
      "block_runtime_id": -2144268767,

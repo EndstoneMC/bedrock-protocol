@@ -247,7 +247,7 @@
      ]
     },
     "experiments": {
-     "toggles": [],
+     "experiment_data": [],
      "experiments_ever_toggled": true
     },
     "bonus_chest_enabled": true,
@@ -556,7 +556,7 @@
      ]
     },
     "experiments": {
-     "toggles": [
+     "experiment_data": [
       {
        "name": "gametest",
        "enabled": true
@@ -895,7 +895,7 @@
      ]
     },
     "experiments": {
-     "toggles": [],
+     "experiment_data": [],
      "experiments_ever_toggled": true
     },
     "bonus_chest_enabled": true,
@@ -1212,7 +1212,7 @@
      ]
     },
     "experiments": {
-     "toggles": [],
+     "experiment_data": [],
      "experiments_ever_toggled": true
     },
     "bonus_chest_enabled": true,

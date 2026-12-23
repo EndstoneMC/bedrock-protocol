@@ -2,7 +2,7 @@
  {
   "id": "every_optional_present",
   "value": {
-   "signed_chat": {
+   "signed_": {
     "key_id": "key",
     "sender_id": "sender",
     "message_id": "msg-1",
@@ -24,7 +24,7 @@
  {
   "id": "formatting_without_affixes",
   "value": {
-   "signed_chat": {
+   "signed_": {
     "key_id": "key",
     "sender_id": "sender",
     "message_id": "msg-1",
@@ -40,7 +40,7 @@
  {
   "id": "every_optional_absent",
   "value": {
-   "signed_chat": {
+   "signed_": {
     "key_id": "key",
     "sender_id": "sender",
     "message_id": "msg-1",

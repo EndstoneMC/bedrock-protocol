@@ -6,22 +6,28 @@
    "skin": {
     "id": "sid",
     "resource_patch": "{\"geometry\":{\"default\":\"geometry.a\"}}\n",
-    "image_width": 1,
-    "image_height": 1,
-    "image_bytes": "\\x01\\x02\\x03\\x04",
-    "animated_image_data": [
+    "skin_image": {
+     "width": 1,
+     "height": 1,
+     "image_bytes": "\\x01\\x02\\x03\\x04"
+    },
+    "skin_animated_images": [
      {
-      "image_width": 1,
-      "image_height": 1,
-      "image_bytes": "\\x09\\x0a\\x0b\\x0c",
+      "image": {
+       "width": 1,
+       "height": 1,
+       "image_bytes": "\\x09\\x0a\\x0b\\x0c"
+      },
       "type": 1,
       "frames": 2.0,
       "animation_expression": 1
      }
     ],
-    "cape_image_width": 1,
-    "cape_image_height": 1,
-    "cape_image_bytes": "\\x05\\x06\\x07\\x08",
+    "cape_image": {
+     "width": 1,
+     "height": 1,
+     "image_bytes": "\\x05\\x06\\x07\\x08"
+    },
     "geometry_data": "{}\n",
     "animation_data": "[]\n",
     "is_premium": true,
@@ -29,7 +35,7 @@
     "is_persona_cape_on_classic_skin": true,
     "cape_id": "cid",
     "full_id": "fid",
-    "arm_size": "wide",
+    "arm_size_type": "wide",
     "skin_color": "#ff010203",
     "persona_pieces": [
      {

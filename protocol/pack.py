@@ -18,7 +18,7 @@ class SemVersion:
 
 
 class ContentIdentity:
-    identity: str
+    uuid: str
 
 
 class PackIdVersion:

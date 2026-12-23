@@ -234,13 +234,15 @@
       "value": false
      }
     ],
-    "experiments": [
-     {
-      "name": "gametest",
-      "enabled": true
-     }
-    ],
-    "experiments_ever_toggled": true,
+    "experiments": {
+     "experiment_data": [
+      {
+       "name": "gametest",
+       "enabled": true
+      }
+     ],
+     "experiments_ever_toggled": true
+    },
     "bonus_chest_enabled": true,
     "start_with_map_enabled": true,
     "default_permissions": 1,
@@ -287,7 +289,7 @@
      "properties": "{molangVersion:12}"
     }
    ],
-   "items": [
+   "item_data": [
     {
      "name": "minecraft:stick",
      "id": 323,

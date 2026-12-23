@@ -175,7 +175,7 @@
    "level_current_time": 100,
    "enchantment_seed": 12345,
    "block_palette": "[]",
-   "items": [
+   "item_data": [
     {
      "name": "minecraft:stick",
      "id": 325

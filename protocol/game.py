@@ -7,6 +7,7 @@ from protocol import field, int16, int32, packet, type, uint8, uint16, uint64, u
 from protocol.actor import ActorRuntimeID, ActorUniqueID, PlayerInputTick
 from protocol.block import BlockEntry, ServerBlockProperty
 from protocol.common import Vec2, Vec3
+from protocol.item import ItemData
 from protocol.level import Difficulty, GameRulesChangedPacketData, GameType, LevelSettings
 from protocol.nbt import CompoundTag, ListTag
 from protocol.network import NetworkPermissions
@@ -37,7 +38,7 @@ class StartGamePacket:
     block_palette: list[BlockPaletteSerializationData] = field(until=388)
     block_palette: ListTag = field(since=388, until=419)
     block_properties: list[BlockEntry] = field(since=419)
-    items: list[StartGameItemEntry] = field(since=361, until=776)
+    item_data: list[ItemData] = field(since=361, until=776)
     multiplayer_correlation_id: str
     spawn_v1_villagers: bool | None = field(since=354, until=361, trailing=True)
     enable_item_stack_net_manager: bool = field(since=407)
@@ -167,10 +168,3 @@ class BlockPaletteSerializationData:
     name: str
     meta: int16
     id: int16 = field(since=361)
-
-
-@type(since=361, until=776)
-class StartGameItemEntry:
-    name: str
-    id: int16
-    is_component_based: bool = field(since=419)

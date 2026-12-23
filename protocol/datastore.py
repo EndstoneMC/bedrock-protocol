@@ -83,4 +83,4 @@ class ServerboundDataStorePacket:
 
 @packet(id=330, since=859, until=898)
 class DataStoreSyncPacket:
-    updates: list[DataStoreChange | DataStoreRemoval]
+    update: list[DataStoreChange | DataStoreRemoval]

@@ -19,7 +19,7 @@
     "id": 5,
     "stack_size": 1,
     "aux_value": 0,
-    "net_id": {
+    "net_id_variant": {
      "raw_id": 9
     },
     "block_runtime_id": 1921718966,
@@ -47,7 +47,7 @@
     "id": 5,
     "stack_size": 1,
     "aux_value": 0,
-    "net_id": {
+    "net_id_variant": {
      "raw_id": 9
     },
     "block_runtime_id": 1921718966,
