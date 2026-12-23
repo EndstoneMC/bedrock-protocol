@@ -197,10 +197,10 @@ class ActorFlags(IntEnum, int32):
         NAMEPLATE_DEPTH_TESTED = 129
     with value(since=2168):
         NOT_PICKABLE_FROM_INSIDE = 130
-    with value(until=2259):
-        COUNT = auto()
     with value(since=2259):
-        COUNT = 133  # TODO: name 131 and 132
+        USING_ITEM_IN_OFFHAND = 131
+        HIDE_ARMOR = 132
+    COUNT = auto()
 
 
 class ActorDataIDs(IntEnum, uint8):
@@ -387,6 +387,8 @@ class ActorDataIDs(IntEnum, uint8):
         NAMEPLATE_RENDER_DISTANCE_MAX = 140
     with value(since=2225):
         INTERACTION_RESULT = 141
+    with value(since=2259):
+        LAST_COMMAND_OUTPUT_IS_RAW_MESSAGE = 142
     COUNT = auto()
 
 

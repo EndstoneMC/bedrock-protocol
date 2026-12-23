@@ -139,6 +139,8 @@ class PackType(IntEnum, int8):
         RESOURCES = 6
         SKINS = 7
         WORLD_TEMPLATE = 8
+    with value(since=2259):
+        MUSIC_TRACK = 9
     COUNT = sentinel()
 
 
