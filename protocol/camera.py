@@ -3,7 +3,7 @@
 from enum import IntEnum
 
 from protocol import field, int32, int64, packet, sentinel, type, uint8, uint32
-from protocol.actor import ActorUniqueID
+from protocol.actor import ActorLocation, ActorUniqueID
 from protocol.common import EasingType, Vec2, Vec3
 from protocol.nbt import CompoundTag
 
@@ -281,7 +281,7 @@ class FovInstruction:
 
 class AttachToEntityInstruction:
     attach_to_entity_id: ActorUniqueID = field(type=int64)
-    actor_locator: int32 = field(since=924, until=944)
+    actor_locator: ActorLocation = field(type=int32, since=924, until=944)
 
 
 @type(until=924)

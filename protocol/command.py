@@ -156,7 +156,7 @@ class CommandBlockUpdatePacket:
     filtered_name: str = field(since=776)
     track_output: bool
     with field(since=361):
-        tick_delay: uint32
+        tick_delay: int32 = field(type=uint32)
         execute_on_first_tick: bool
 
 
@@ -177,7 +177,7 @@ class CommandBlockUpdatePacket:
     name: str
     filtered_name: str
     track_output: bool
-    tick_delay: uint32
+    tick_delay: int32 = field(type=uint32)
     execute_on_first_tick: bool
 
 

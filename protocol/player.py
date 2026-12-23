@@ -178,11 +178,11 @@ class ArmorSlotAndDamagePair:
 @packet(id=149, since=407, until=844)
 class PlayerArmorDamagePacket:
     slots: uint8
-    head_damage: varint32 = field(when=lambda p: p.slots & 1 != 0)
-    torso_damage: varint32 = field(when=lambda p: p.slots & 2 != 0)
-    legs_damage: varint32 = field(when=lambda p: p.slots & 4 != 0)
-    feet_damage: varint32 = field(when=lambda p: p.slots & 8 != 0)
-    body_damage: varint32 = field(since=712, when=lambda p: p.slots & 16 != 0)
+    head_damage: int16 = field(type=varint32, when=lambda p: p.slots & 1 != 0)
+    torso_damage: int16 = field(type=varint32, when=lambda p: p.slots & 2 != 0)
+    legs_damage: int16 = field(type=varint32, when=lambda p: p.slots & 4 != 0)
+    feet_damage: int16 = field(type=varint32, when=lambda p: p.slots & 8 != 0)
+    body_damage: int16 = field(type=varint32, since=712, when=lambda p: p.slots & 16 != 0)
 
 
 @packet(id=149, since=844)

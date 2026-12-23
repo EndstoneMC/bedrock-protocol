@@ -11,6 +11,7 @@ from protocol import (
     int32,
     int64,
     packet,
+    sentinel,
     type,
     uint8,
     uint64,
@@ -959,6 +960,19 @@ class SetActorLinkPacket:
 class SetPassengerOfBlockPacket:
     passenger: ActorUniqueID
     passenger_of_block_data: PassengerOfBlockArguments | None
+
+
+class ActorLocation(IntEnum, int32):
+    FEET = 0
+    BODY = 1
+    WEAPON_ATTACH_POINT = 2
+    HEAD = 3
+    DROP_ATTACH_POINT = 4
+    EXPLOSION_POINT = 5
+    EYES = 6
+    BREATHING_POINT = 7
+    MOUTH = 8
+    COUNT = sentinel()
 
 
 class ActorSwingSource(IntEnum, uint8):

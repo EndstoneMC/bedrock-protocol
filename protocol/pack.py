@@ -168,7 +168,7 @@ class ResourcePackChunkDataPacket:
 @packet(id=84, until=2168)
 class ResourcePackChunkRequestPacket:
     resource_name: str
-    chunk: uint32
+    chunk: int32 = field(type=uint32)
 
 
 @packet(id=84, since=2168)

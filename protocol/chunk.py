@@ -43,7 +43,9 @@ class LevelChunkPacket:
     pos: ChunkPos
     dimension_id: DimensionType = field(since=649)
     sub_chunks_count: uvarint32
-    client_request_sub_chunk_limit: uint16 = field(since=486, when=lambda p: p.sub_chunks_count == 4294967294)
+    client_request_sub_chunk_limit: int32 = field(
+        type=uint16, since=486, when=lambda p: p.sub_chunks_count == 4294967294
+    )
     cache_enabled: bool
     cache_metadata: list[SubChunkMetadata] = field(when=lambda p: p.cache_enabled)
     serialized_chunk: bytes

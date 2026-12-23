@@ -182,7 +182,7 @@ class ItemUseInventoryTransaction:
     action_type: ActionType = field(type=uvarint32)
     trigger_type: TriggerType = field(type=uvarint32, since=712)
     pos: NetworkBlockPosition
-    face: varint32
+    face: uint8 = field(type=varint32)
     slot: varint32
     item: ItemInstance = field(until=431)
     item: NetworkItemStackDescriptor = field(since=431)
@@ -218,7 +218,7 @@ class ItemUseInventoryTransaction:
     action_type: ActionType = field(type=uvarint32)
     trigger_type: TriggerType = field(type=uvarint32)
     pos: BlockPos
-    face: varint32
+    face: uint8 = field(type=varint32)
     slot: varint32
     item: NetworkItemStackDescriptor
     from_pos: Vec3
@@ -271,7 +271,7 @@ class ItemUseInventoryTransaction:
     action_type: ItemUseInventoryTransaction.ActionType = field(type=uvarint32)
     trigger_type: ItemUseInventoryTransaction.TriggerType = field(type=uvarint32, since=712)
     pos: NetworkBlockPosition
-    face: varint32
+    face: uint8 = field(type=varint32)
     slot: varint32
     item: ItemInstance = field(until=431)
     item: NetworkItemStackDescriptor = field(since=431)
@@ -288,7 +288,7 @@ class ItemUseInventoryTransaction:
     action_type: ItemUseInventoryTransaction.ActionType = field(type=uvarint32)
     trigger_type: ItemUseInventoryTransaction.TriggerType = field(type=uvarint32)
     pos: BlockPos
-    face: varint32
+    face: uint8 = field(type=varint32)
     slot: varint32
     item: NetworkItemStackDescriptor
     from_pos: Vec3
