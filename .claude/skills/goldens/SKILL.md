@@ -76,14 +76,14 @@ G=$PWD/build/goldens/<version>
 mkdir -p $G
 ```
 
-The stock dump comes first. Case files read their enum bindings, limits, items and blocks from it (goldens.md):
+The stock dump comes first. Case files read their enum bindings and limits from its `protocol/`, items from `items/` and blocks from `blocks/` (goldens.md):
 
 ```
 rm -f $G/dump.log && mkfifo $G/console
 (cd $S && exec ./bedrock_server) <> $G/console > $G/dump.log 2>&1 & P=$!
 until grep -qE 'dump (written|failed|crashed)' $G/dump.log || ! kill -0 $P 2>/dev/null; do sleep 5; done
 echo stop 1<> $G/console; wait $P; rm $G/console
-rm -rf $G/dump && cp -r $S/data $G/dump && rm -f $G/dump/bootstrap.json
+rm -rf $G/dump && cp -r $S/bedrock-data $G/dump
 ```
 
 Golden mode, over the folder's current case files. Narrow `'*.json'` to rerun some of them. Each run overwrites `results.json`:
